@@ -48,6 +48,12 @@ class SessionAuthMiddleware
                 exit();
             }
             $_SESSION['last_activity'] = time();
+
+            // Admin routes are restricted to the admin role.
+            if (str_starts_with($request_uri, '/admin') && ($_SESSION['auth_role'] ?? null) !== 'admin') {
+                http_response_code(403);
+                exit('Forbidden');
+            }
         }
 
         return true;
