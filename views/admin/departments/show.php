@@ -16,8 +16,7 @@ $department = $data ? $data->department[0] : null;
             <div class="card">
                 <div class="card-header">
                     <h4>Details
-                        <a class="text-white text-decoration-none btn btn-danger float-end" href="/admin/departments"><-
-                                Back</a>
+                        <a href="/admin/departments" class="btn btn-danger float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
                     </h4>
                 </div>
                 <div class="card-body">
