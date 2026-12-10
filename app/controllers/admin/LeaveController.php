@@ -4,6 +4,7 @@ namespace app\controllers\admin;
 
 use app\Responses\View;
 use app\models\AppliedLeave;
+use app\Services\LeaveDocument;
 use app\controllers\Controller;
 
 class LeaveController extends Controller
@@ -132,5 +133,13 @@ class LeaveController extends Controller
                 }
             }
         }
+    }
+
+    public function printLeave($id)
+    {
+        $leave = AppliedLeave::model()->where(['id' => $id])->get()[0]
+            ?? View::redirect('/admin/appliedleaves', 'appliedLeave not found', 'warning', 302);
+
+        View::standalone('print.leave', ['doc' => LeaveDocument::for($leave), 'backUrl' => "/admin/appliedleave/show/$id"]);
     }
 }

@@ -101,7 +101,7 @@ $(document).ready(function () {
   // Function to handle link clicks
   function handleLinkClick(event) {
     var href = $(this).attr('href');
-    if (href.startsWith('mailto:')) {
+    if (href.startsWith('mailto:') || this.target === '_blank') {
       return;
     }
 

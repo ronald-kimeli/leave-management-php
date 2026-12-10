@@ -3,6 +3,7 @@
 namespace app\controllers\employee;
 
 use app\Auth\Auth;
+use app\Services\LeaveDocument;
 use app\controllers\Controller;
 use app\models\AppliedLeave;
 use app\models\LeaveType;
@@ -147,6 +148,18 @@ class EmployeeController extends Controller
                 View::redirect('/employee/appliedleaves', $response['message'], "success", 302);
             }
         }
+    }
+
+    public function printLeave($id)
+    {
+        $me = User::model()->where(['email' => $_SESSION['auth_user']['user_email']])->get('id')[0]->id;
+        $leave = AppliedLeave::model()->where(['id' => $id])->get()[0] ?? null;
+
+        if (!$leave || (int) $leave->getAttributes()['applied_by'] !== (int) $me) {
+            View::redirect('/employee/appliedleaves', 'Leave not found', 'warning', 302);
+        }
+
+        View::standalone('print.leave', ['doc' => LeaveDocument::for($leave), 'backUrl' => '/employee/appliedleaves']);
     }
 
     public function employeeLogout($data)

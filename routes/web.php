@@ -73,6 +73,7 @@ Route::group(function () {
     Route::get('/admin/appliedleave', ['controller' => LeaveController::class, 'method' => 'appliedLeaves']);
     Route::get('/admin/appliedleave/update/{id}', ['controller' => LeaveController::class, 'method' => 'updateAppliedleaveForm']);
     Route::get('/admin/appliedleave/show/{id}', ['controller' => LeaveController::class, 'method' => 'show']);
+    Route::get('/admin/appliedleave/print/{id}', ['controller' => LeaveController::class, 'method' => 'printLeave']);
     Route::put('/admin/appliedleave/update/{id}', ['controller' => LeaveController::class, 'method' => 'updateAppliedleave']);
 
     // Settings
@@ -92,6 +93,7 @@ Route::group(function () {
     Route::get('/employee/profile', ['controller' => EmployerController::class, 'method' => 'employeeProfile']);
     Route::post('/employee/logout', ['controller' => EmployerController::class, 'method' => 'employeeLogout']);
     Route::get('/employee/appliedleaves', ['controller' => EmployerController::class, 'method' => 'employeeAppliedleaves']);
+    Route::get('/employee/appliedleave/print/{id}', ['controller' => EmployerController::class, 'method' => 'printLeave']);
     Route::get('/employee/leavetypes', ['controller' => EmployerController::class, 'method' => 'employeeLeavetypes']);
     Route::get('/employee/leavetypes/index', ['controller' => EmployerController::class, 'method' => 'leavetypes']);
     Route::get('/employee/leavetypes/show/{id}', ['controller' => EmployerController::class, 'method' => 'show']);
