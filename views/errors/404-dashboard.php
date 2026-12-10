@@ -8,7 +8,7 @@
     <div class="col-xl-12 col-md-6 col-sm-4">
       <div class="card bg-info text-white mb-4">
         <div class="card-header">Requested resource not found
-          <a id="iconLink1" href="/admin/dashboard" class="float-right"><i
+          <a id="iconLink1" href="/<?= $shell['role'] ?>/dashboard" class="float-right"><i
               class="bi bi-cloud-arrow-down bg-dark"></i>Back
           </a>
         </div>
@@ -19,6 +19,3 @@
     </div>
   </div>
 </div>
-
-<?php
-require __DIR__ . "/../layouts/dashboard/footer.php";

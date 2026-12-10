@@ -10,8 +10,17 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 class FrontEndController extends Controller
 {
+    /** Signed-in users have no business on the public pages: send them to their own dashboard. */
+    private function redirectIfSignedIn(): void
+    {
+        if (in_array($_SESSION['auth_role'] ?? null, ['admin', 'employee'], true)) {
+            View::redirect("/{$_SESSION['auth_role']}/dashboard", "Logged in as {$_SESSION['auth_role']}", null);
+        }
+    }
+
     public function index()
     {
+        $this->redirectIfSignedIn();
         $headerTitle = 'Home';
         if (isset($_SESSION['message']) && isset($_SESSION['message_code'])) {
             return View::render('frontend.welcome', null, $headerTitle, $_SESSION['message'], $_SESSION['message_code'], 200);
@@ -22,17 +31,19 @@ class FrontEndController extends Controller
 
     public function registerForm()
     {
+        $this->redirectIfSignedIn();
         $departments = Department::model()->all();
 
         $headerTitle = 'Sign Up';
         if (isset($_SESSION['message']) && isset($_SESSION['message_code'])) {
-            return View::render('frontend.register', ['departments' => $departments], $headerTitle, $_SESSION['message'], $_SESSION['message_code'], 200);
+            return View::render('frontend.register', ['departments' => $departments], $headerTitle, $_SESSION['message'], $_SESSION['message_code'], 200)->withLayout('auth');
         }
 
-        return View::render('frontend.register', ['departments' => $departments], $headerTitle, $message = null, $messageCode = null, 200);
+        return View::render('frontend.register', ['departments' => $departments], $headerTitle, $message = null, $messageCode = null, 200)->withLayout('auth');
     }
     public function showResetPasswordForm($request)
     {
+        $this->redirectIfSignedIn();
         $reset_token = $this->parseInput($request['code']);
         if (empty($reset_token)) {
             return View::redirect('/forgot/password', "Invalid reset token.", "error", 302);
@@ -43,7 +54,7 @@ class FrontEndController extends Controller
 
         if ($user) {
             // Token is valid, show the reset password form
-            return View::render('frontend.reset_password', ['token' => $reset_token]);
+            return View::render('frontend.reset_password', ['token' => $reset_token])->withLayout('auth');
         } else {
             return View::redirect('/forgot/password', "Invalid or expired reset token.", "error", 302);
         }
@@ -172,11 +183,12 @@ class FrontEndController extends Controller
 
     public function login()
     {
+        $this->redirectIfSignedIn();
         $headerTitle = 'Login';
         if (isset($_SESSION['message']) && isset($_SESSION['message_code'])) {
-            return View::render('frontend.login', null, $headerTitle, $_SESSION['message'], $_SESSION['message_code'], 200);
+            return View::render('frontend.login', null, $headerTitle, $_SESSION['message'], $_SESSION['message_code'], 200)->withLayout('auth');
         }
-        return View::render('frontend.login', null, $headerTitle, $message = null, $messageCode = null, 200);
+        return View::render('frontend.login', null, $headerTitle, $message = null, $messageCode = null, 200)->withLayout('auth');
     }
 
     public function signin($request)
@@ -236,12 +248,13 @@ class FrontEndController extends Controller
     }
     public function forgotPassword()
     {
+        $this->redirectIfSignedIn();
         $headerTitle = 'Forgot Password';
         if (isset($_SESSION['message']) && isset($_SESSION['message_code'])) {
-            return View::render('frontend.forgotPassword', null, $headerTitle, $_SESSION['message'], $_SESSION['message_code'], 200);
+            return View::render('frontend.forgotPassword', null, $headerTitle, $_SESSION['message'], $_SESSION['message_code'], 200)->withLayout('auth');
         }
 
-        return View::render('frontend.forgotPassword', null, $headerTitle, $message = null, $messageCode = null, 200);
+        return View::render('frontend.forgotPassword', null, $headerTitle, $message = null, $messageCode = null, 200)->withLayout('auth');
     }
     private function sendemail_resetToken($email, $code)
     {
