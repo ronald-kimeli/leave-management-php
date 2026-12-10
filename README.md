@@ -218,3 +218,7 @@ Make new columns `->nullable()` or give them a `->default(...)`, since the table
 | Page loads without styles | Assets are served from `/assets/`; make sure the server does not rewrite static files to PHP. |
 | No verification or reset email | Fill in `src/smtp.php` and check that your host allows outbound SMTP. |
 | Wrong dates or times | Set `date.timezone` in your PHP config (the Apache `.htaccess` uses `Africa/Nairobi`). |
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2023-2026 Ronald Kimeli.
