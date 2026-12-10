@@ -33,4 +33,5 @@ return [
         ],
     ],
     ['label' => 'Leave Types', 'icon' => 'bi bi-list-ol', 'path' => 'leavetypes', 'roles' => ['employee']],
+    ['label' => 'Settings', 'icon' => 'bi bi-gear-fill', 'path' => 'settings', 'roles' => ['admin']],
 ];

@@ -83,6 +83,26 @@ $migrations = [
             $table->timestamps();
         },
     ],
+    [
+        'id' => '2026_12_10_000002_create_settings_table',
+        'type' => 'create',
+        'table' => 'settings',
+        'up' => function ($table) {
+            $table->increments('id');
+            // Exactly one row (id 1): one typed column per setting instead of loose name/value pairs
+            $table->string('org_name', 120)->required()->default('Leave Management System')->comments("Organisation name on documents");
+            $table->string('org_tagline', 120)->nullable()->comments("Line under the name");
+            $table->string('org_address', 200)->nullable()->comments("Postal or street address");
+            $table->string('org_email', 120)->nullable()->comments("Contact email");
+            $table->string('org_phone', 40)->nullable()->comments("Contact phone");
+            $table->string('logo', 100)->nullable()->comments("Logo file name inside public/uploads");
+            $table->string('ref_prefix', 6)->required()->default('LV')->comments("Leave reference prefix");
+            $table->tinyInteger('ref_digits')->required()->default(5)->comments("Zero-padded length of the reference number");
+            $table->string('doc_title', 60)->required()->default('Leave Certificate')->comments("Title of the leave document");
+            $table->string('doc_footer', 200)->nullable()->comments("Footer note on documents");
+            $table->timestamps();
+        },
+    ],
 ];
 
 $args = array_slice($argv, 1);
