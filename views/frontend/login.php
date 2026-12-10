@@ -1,6 +1,5 @@
 <!-- Login Body -->
 <main id="login" class="auth-page">
-    <?php require __DIR__ . "/messages/message.php"; ?>
     <div class="auth-wrap">
         <div class="auth-card-col">
             <div class="card o-hidden border-0">

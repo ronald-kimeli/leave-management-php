@@ -45,5 +45,3 @@ $department = $data ? $data->department[0] : null;
         </div>
     </div>
 </div>
-
-<?php require __DIR__ . "/../../layouts/dashboard/footer.php"; ?>

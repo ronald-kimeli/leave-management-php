@@ -152,5 +152,3 @@ $departments = $data ? $data->departments : 0;
     }
   });
 </script> -->
-
-<?php require __DIR__ . "/../layouts/dashboard/footer.php"; ?>
