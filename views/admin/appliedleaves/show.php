@@ -1,30 +1,11 @@
 <?php /** @var object|null $data View data supplied by the controller. */ ?>
 <?php
-$appliedleave = $data ? $data->appliedleave[0] : null;
-$from_date = $appliedleave ? $appliedleave->from_date : '';
-$to_date = $appliedleave ? $appliedleave->to_date : '';
-
-$total_days = '';
-$remaining_days = '';
-$expired = false;
-
-if ($from_date && $to_date) {
-    $date1 = new DateTime($from_date);
-    $date2 = new DateTime($to_date);
-    $interval = $date1->diff($date2);
-    $total_days = $interval->days + 1;
-
-    // Calculate remaining days
-    $today = new DateTime();
-    $to_date_dt = new DateTime($to_date);
-    $remaining_interval = $today->diff($to_date_dt);
-    $remaining_days = $remaining_interval->days;
-
-    // Check if the leave has expired
-    if ($today > $to_date_dt) {
-        $expired = true;
-    }
-}
+$appliedleave = $data->appliedleave;
+$from_date = $appliedleave->from_date;
+$to_date = $appliedleave->to_date;
+$total_days = $data->total_days;
+$remaining_days = $data->remaining_days;
+$expired = $data->expired;
 ?>
 
 <div class="container-fluid px-4">

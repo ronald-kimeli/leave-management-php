@@ -69,36 +69,32 @@ class LeaveController extends Controller
 
     public function updateAppliedleaveForm($id)
     {
-        $appliedLeave = appliedLeave::model()->where(['id' => $id])->get();
+        $leave = $this->findOrRedirect($id);
+        $warning = $leave->status === 'pending' && $leave->hasEnded() ? 'The selected dates have passed and cannot be updated.' : '';
 
-        $idCheck = count($appliedLeave);
-
-        if ($idCheck == 0) {
-            View::redirect("/admin/appliedleaves", "appliedLeave not found", "warning", 302);
-        }
-
-        $headerTitle = 'Edit appliedLeave';
-        $message = isset($_SESSION['message']) ? $_SESSION['message'] : null;
-        $messageCode = isset($_SESSION['message_code']) ? $_SESSION['message_code'] : null;
-
-        return View::render('admin.appliedleaves.edit', ['appliedleave' => $appliedLeave], $headerTitle, $message, $messageCode, 200);
+        return View::render('admin.appliedleaves.edit', [
+            'appliedleave' => $leave,
+            'total_days' => $leave->totalDays(),
+            'warning' => $warning,
+        ], 'Edit appliedLeave', $_SESSION['message'] ?? null, $_SESSION['message_code'] ?? null, 200);
     }
 
     public function show($id)
     {
-        $appliedLeave = appliedLeave::model()->where(['id' => $id])->get();
+        $leave = $this->findOrRedirect($id);
 
-        $idCheck = count($appliedLeave);
+        return View::render('admin.appliedleaves.show', [
+            'appliedleave' => $leave,
+            'total_days' => $leave->totalDays(),
+            'expired' => $leave->hasEnded(),
+            'remaining_days' => $leave->daysLeft(),
+        ], 'Show appliedLeave', $_SESSION['message'] ?? null, $_SESSION['message_code'] ?? null, 200);
+    }
 
-        if ($idCheck == 0) {
-            View::redirect("/admin/appliedleaves", "appliedLeave not found", "warning", 302);
-        }
-
-        $headerTitle = 'Show appliedLeave';
-        $message = isset($_SESSION['message']) ? $_SESSION['message'] : null;
-        $messageCode = isset($_SESSION['message_code']) ? $_SESSION['message_code'] : null;
-
-        return View::render('admin.appliedleaves.show', ['appliedleave' => $appliedLeave], $headerTitle, $message, $messageCode, 200);
+    private function findOrRedirect($id): AppliedLeave
+    {
+        return AppliedLeave::model()->where(['id' => $id])->get()[0]
+            ?? View::redirect('/admin/appliedleaves', 'appliedLeave not found', 'warning', 302);
     }
 
     public function updateAppliedleave($id, $data)
