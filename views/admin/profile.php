@@ -44,6 +44,3 @@ $profile = $data ? $data->user[0] : null;
     </div>
   </div>
 </div>
-
-<?php
-require __DIR__ . "/../layouts/dashboard/footer.php";

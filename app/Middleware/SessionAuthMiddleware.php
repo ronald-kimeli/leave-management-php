@@ -49,10 +49,19 @@ class SessionAuthMiddleware
             }
             $_SESSION['last_activity'] = time();
 
+            $role = $_SESSION['auth_role'] ?? null;
+
             // Admin routes are restricted to the admin role.
-            if (str_starts_with($request_uri, '/admin') && ($_SESSION['auth_role'] ?? null) !== 'admin') {
+            if (str_starts_with($request_uri, '/admin') && $role !== 'admin') {
                 http_response_code(403);
                 exit('Forbidden');
+            }
+
+            // Anyone else who opens the employee panel is sent to their own dashboard.
+            if (str_starts_with($request_uri, '/employee') && $role !== 'employee' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+                $_SESSION['message'] = "Already logged in";
+                header("Location: /{$role}/dashboard");
+                exit();
             }
         }
 

@@ -161,7 +161,7 @@ server {
 
 - **Front controller.** Every request passes through `index.php` in the project root (`public/index.php` just loads it for virtual hosts), where routes are declared (`Route::get`, `post`, `put`, `delete`). Routes under the session group go through `SessionAuthMiddleware`.
 - **MVC.** Controllers in `app/controllers` return a `View::render('admin.employees.index', ...)` result. Models in `app/models` extend a small query-builder `BaseModel` (in `app/support`) over PDO. A controller can also return `View::json([...])` or a plain array, and any page returns JSON for a request with `Accept: application/json`.
-- **Layouts.** The public site uses `views/frontend`. Admin and employee pages are wrapped by the one layout in `views/layouts/dashboard`, which also does the role check and builds the menu from `menu.php`.
+- **Layouts and partials.** `views/layouts/` holds only complete page shells: `dashboard` (admin and employee panels), `auth` (login, register, password reset) and `landing` (the public home page). Their fragments (top bar, sidebar, footer, flash message, head) live in `views/partials/`. A controller picks the layout (`View::render(...)->withLayout('auth')`); the default follows the view's folder. The role check is in `SessionAuthMiddleware`, and the menu, bell counts and user name are supplied by `Controller::shell()` (menu items in `config/menu.php`), so views never query the database.
 - **Database tooling.** `bin/migrate.php` builds tables from blueprints in `app/database`; `bin/seed.php` fills them.
 - **Leave statuses.** `pending` until an admin sets it to `accepted` or `rejected`.
 
@@ -177,7 +177,8 @@ app/
   database/          PDO wrapper, migrations, blueprints, seeder
   Middleware/        Session authentication
   Responses/         View rendering, JSON responses and redirects
-views/               Page templates; layouts/ (dashboard shell) and components/ (public site parts)
+views/               Pages (admin/, employee/, frontend/), layouts/ (page shells), partials/ (fragments), errors/
+config/              menu.php: the sidebar entries and the roles that see them
 bin/                 migrate.php, seed.php (command line only)
 src/                 Your local config: database.php, smtp.php
 logs/                Runtime logs and the database-error page

@@ -11,6 +11,13 @@ class View
     private $messageCode;
     private $statusCode;
     private $isJson = false;
+    private $layout = null;
+
+    /** Layout used for each view directory unless the controller picks another with withLayout(). */
+    private const DEFAULT_LAYOUTS = ['admin' => 'dashboard', 'employee' => 'dashboard', 'frontend' => 'landing'];
+
+    /** @var array<string, mixed> data every view may read (a callable is resolved on first use) */
+    private static $shared = [];
 
     public function __construct($viewPath, $viewData,$headerTitle = null, $message = null, $messageCode = null, $statusCode = 200)
     {
@@ -21,6 +28,59 @@ class View
         $this->message = $message;
         $this->messageCode = $messageCode;
         $this->statusCode = $statusCode;
+    }
+
+    /** Pick the layout in views/layouts/ this response is rendered in (default: by view directory). */
+    public function withLayout(string $layout): static
+    {
+        $this->layout = $layout;
+        return $this;
+    }
+
+    public function getLayout(): string
+    {
+        return $this->layout ?? self::DEFAULT_LAYOUTS[$this->viewPath->dir];
+    }
+
+    /** Make a value (or a callable that builds it when first needed) available to the layout and its partials. */
+    public static function share(string $key, $value): void
+    {
+        self::$shared[$key] = $value;
+    }
+
+    public static function shared(string $key)
+    {
+        if (is_callable(self::$shared[$key] ?? null)) {
+            self::$shared[$key] = (self::$shared[$key])();
+        }
+        return self::$shared[$key] ?? null;
+    }
+
+    /** Render the page into its layout and send it. */
+    public function send(): void
+    {
+        $viewResult = $this;
+        $data = $this->viewData;
+        $Title = (string) $this->headerTitle;
+        $description = $Title;
+        $shell = self::shared('shell');
+
+        // AlertMessage::display() reads the flash message from the session
+        $_SESSION['message'] = $this->message;
+        $_SESSION['message_code'] = $this->messageCode;
+
+        $views = __DIR__ . '/../../views';
+        $page = "$views/{$this->viewPath->dir}/{$this->viewPath->viewPath}.php";
+        if (!is_file($page)) {
+            http_response_code(404);
+            $page = $this->getLayout() === 'dashboard' ? "$views/errors/404-dashboard.php" : "$views/errors/404.php";
+        }
+
+        ob_start();
+        require $page;
+        $content = ob_get_clean();
+
+        require "$views/layouts/{$this->getLayout()}.php";
     }
 
     public function getviewPath()
