@@ -67,7 +67,7 @@ class BaseModel
             $fillableData = array_diff_key($data, array_flip($this->guarded));
 
             // Prepare SQL statement
-            $columns = implode(',', array_keys($fillableData));
+            $columns = implode(',', array_map(fn($c) => "`$c`", array_keys($fillableData)));
             $values = implode(',', array_fill(0, count($fillableData), '?'));
             $stmt = $this->db->getConnection()->prepare("INSERT INTO {$this->tableName} ({$columns}) VALUES ({$values})");
 
@@ -183,7 +183,7 @@ class BaseModel
 
         $set = [];
         foreach ($fillableData as $column => $value) {
-            $set[] = "{$column} = ?";
+            $set[] = "`{$column}` = ?";
         }
         $set = implode(',', $set);
 
@@ -206,7 +206,7 @@ class BaseModel
         }
 
         // Check if the new value already exists in the database
-        $stmt = $this->db->getConnection()->prepare("SELECT COUNT(*) FROM {$this->tableName} WHERE {$column} = ? AND id != ?");
+        $stmt = $this->db->getConnection()->prepare("SELECT COUNT(*) FROM {$this->tableName} WHERE `{$column}` = ? AND id != ?");
         $stmt->execute([$value, $this->attributes['id']]);
         return $stmt->fetchColumn() > 0;
     }
