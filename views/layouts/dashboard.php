@@ -15,7 +15,7 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="session-idle-timeout" content="<?= \app\Middleware\SessionAuthMiddleware::IDLE_TIMEOUT ?>">
+  <meta name="session-idle-timeout" content="<?= \app\Auth\Auth::IDLE_TIMEOUT ?>">
   <meta name="session-role" content="<?= htmlspecialchars($shell['role']) ?>">
   <script src="/assets/js/theme.js"></script>
   <?php require __DIR__ . '/../partials/head.php'; ?>

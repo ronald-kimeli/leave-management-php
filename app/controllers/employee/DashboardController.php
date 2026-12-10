@@ -2,6 +2,7 @@
 
 namespace app\controllers\employee;
 
+use app\Auth\Auth;
 use app\Responses\View;
 use app\models\LeaveType;
 use app\models\Department;
@@ -14,7 +15,7 @@ class DashboardController extends Controller
     public function employeeDashboard()
     {
 
-        $email = $_SESSION['auth_user']['user_email'];
+        $email = Auth::email();
         $user = User::model()->where(['email' => $email])->get()[0];
         $departments = Department::model()->where(['id' => $user->department_id])->count();        
         $apply_leave = AppliedLeave::model()->where(['applied_by' => $user->id])->count();
@@ -34,8 +35,8 @@ class DashboardController extends Controller
 
     public function logout($data)
     {
-        if (isset($data['logout_btn']) && isset($_SESSION['auth_user']['user_email'])) {
-            $this->destroySession();
+        if (isset($data['logout_btn'])) {
+            Auth::logout();
             View::redirect("/", "Logged out successfully", "success", 302);
         }
     }
