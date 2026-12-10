@@ -1,3 +1,27 @@
+/* Typography: Inter, self-hosted (public/assets/fonts) so it looks the same on every OS and works offline.
+   Small base size (14px); buttons, inputs and tables follow it instead of Bootstrap's 16px. */
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/fonts/Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("/assets/fonts/Inter-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("/assets/fonts/Inter-Bold.woff2") format("woff2"); }
+
+:root {
+  --bs-body-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-body-font-size: 0.875rem;
+}
+
+.btn {
+  --bs-btn-font-size: 0.875rem;
+}
+
+.form-control,
+.form-select {
+  font-size: 0.875rem;
+}
+
+.table {
+  font-size: 0.8125rem;
+}
+
 /*
  * Single source of truth for colours, shared by the public site and the dashboards.
  * Light values live on :root; dark values are applied through Bootstrap's data-bs-theme="dark".

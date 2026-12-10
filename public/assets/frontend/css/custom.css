@@ -7,7 +7,7 @@ html body {
 # General
 --------------------------------------------------------------*/
 body {
-  font-family: "Open Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   color: var(--app-text);
 }
 
@@ -19,13 +19,6 @@ a {
 a:hover {
   color: #73c5eb;
   text-decoration: none;
-}
-
-h1,
-h2,
-h4,
-h5 {
-  font-family: "Jost", sans-serif;
 }
 
 /*--------------------------------------------------------------
@@ -665,7 +658,7 @@ section {
 .faq .faq-list a {
   display: block;
   position: relative;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
