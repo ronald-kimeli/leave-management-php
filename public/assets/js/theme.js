@@ -1,6 +1,7 @@
-// Light/dark mode. Loaded in <head> so the saved theme is applied before first paint.
+// Light/dark mode. Loaded in <head> so the saved theme is applied before first paint,
+// then wires the #darkModeToggle switch (views/partials/theme-toggle.php).
 (function () {
-  var KEY = 'app-theme';
+  var KEY = 'bsTheme';
   var root = document.documentElement;
 
   function stored() {
@@ -13,16 +14,27 @@
 
   function apply(theme) {
     root.setAttribute('data-bs-theme', theme);
+
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b3d91' : '#0d6efd');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#1d2c4a' : '#243a63');
+
+    var toggle = document.getElementById('darkModeToggle');
+    var icon = document.getElementById('darkModeIcon');
+    if (toggle) toggle.checked = theme === 'dark';
+    if (icon) icon.className = theme === 'dark' ? 'bi bi-cloud-moon-fill' : 'bi bi-brightness-high';
   }
 
   apply(preferred());
 
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('[data-theme-toggle]')) return;
-    var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem(KEY, next); } catch (err) { /* storage unavailable: theme lasts for this page only */ }
-    apply(next);
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.getElementById('darkModeToggle');
+    apply(root.getAttribute('data-bs-theme')); // the switch exists now: sync it
+    if (!toggle) return;
+
+    toggle.addEventListener('change', function () {
+      var next = toggle.checked ? 'dark' : 'light';
+      try { localStorage.setItem(KEY, next); } catch (e) { /* storage unavailable: theme lasts for this page only */ }
+      apply(next);
+    });
   });
 })();

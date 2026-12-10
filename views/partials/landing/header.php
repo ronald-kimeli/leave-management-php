@@ -9,6 +9,7 @@
                 <li><a class="nav-link scrollto" href="#about">About</a></li>
                 <li><a class="nav-link bg-red-500" href="/login">Login</a></li>
                 <li><a class="getstarted scrollto" href="/register">Get Started</a></li>
+                <li class="ms-4"><?php $themeToggleClass = 'text-white'; require __DIR__ . '/../theme-toggle.php'; ?></li>
             </ul>
             <i class="bi bi-list mobile-nav-toggle"></i>
         </nav>
