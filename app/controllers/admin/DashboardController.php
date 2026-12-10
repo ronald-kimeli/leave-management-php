@@ -1,6 +1,7 @@
 <?php
 namespace app\controllers\admin;
 
+use app\Auth\Auth;
 use app\controllers\Controller;
 use app\models\AppliedLeave;
 use app\models\Department;
@@ -12,7 +13,7 @@ class DashboardController extends Controller
 {
     public function profile()
     {
-        $email = $_SESSION['auth_user']['user_email'];
+        $email = Auth::email();
         $user = User::model()->where(['email' => $email])->get('first_name,last_name,email');
    
         $headerTitle = 'Admin Profile';
@@ -67,11 +68,8 @@ class DashboardController extends Controller
 
     public function logout()
     {
-        if (isset($_SESSION['auth_user']['user_email'])) {
-            $this->destroySession();
-            echo json_encode(['status' => 'success', 'message' => 'Logged out successfully', 'redirect' => '/login']);
-            exit;
-            // View::redirect("/", "Logged out successfully", "success", 302);
-        }
+        Auth::logout();
+        echo json_encode(['status' => 'success', 'message' => 'Logged out successfully', 'redirect' => '/login']);
+        exit;
     }
 }

@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\Auth\Auth;
 use app\models\User;
 use app\Responses\View;
 use app\models\Department;
@@ -67,7 +68,6 @@ class FrontEndController extends Controller
             $email = $this->parseInput($request['email']);
             $emailErr = "";
 
-            // Check for empty fields
             if (empty($email)) {
                 $emailErr = "Email is required";
                 return View::redirect('/forgot/password', $emailErr, "error", 302);
@@ -197,7 +197,6 @@ class FrontEndController extends Controller
             $password = $this->parseInput($request['password']);
             $email = $this->parseInput($request['email']);
 
-            // Check for empty fields
             if ($password === "" && $email !== "") {
                 return View::redirect('/login', "Password is required", "warning", 302);
             } elseif ($password !== "" && $email === "") {
@@ -218,21 +217,12 @@ class FrontEndController extends Controller
                             return View::redirect('/login', "incorrect username or password!", "warning", 302);
                         }
 
-                        $_SESSION['auth'] = true;
-                        $_SESSION['auth_role'] = $data->role->name;
-                        $_SESSION['auth_user'] = [
-                            'user_email' => $data->email,
-                            'user_name' => $data->first_name . ' ' . $data->last_name,
-                        ];
-                        
-                        $_SESSION['session_start_time'] = time();
-                        $_SESSION['last_activity'] = time();
+                        Auth::login($data->email, $data->first_name . ' ' . $data->last_name, $data->role->name);
 
-                        // lets redirect to Admin or normal user
-                        if ($_SESSION['auth_role'] == "admin") // admin
+                        if (Auth::role() === "admin") // admin
                         {
                             return View::redirect('/admin/dashboard', "Welcome to admin dashboard", "success", 302);
-                        } elseif ($_SESSION['auth_role'] == "employee") {
+                        } elseif (Auth::role() === "employee") {
                             return View::redirect('/employee/dashboard', "Welcome to employee dashboard", "success", 302);
                         } else {
                             return View::redirect('/login', "Unauthorized! contact the administrator", "error", 302);

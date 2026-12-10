@@ -5,6 +5,7 @@
 use app\support\Route;
 use app\controllers\FrontEndController;
 use app\controllers\SessionController;
+use app\Middleware\GuestMiddleware;
 use app\Middleware\SessionAuthMiddleware;
 use app\controllers\admin\LeaveController;
 use app\controllers\admin\EmployeeController;
@@ -14,20 +15,22 @@ use app\controllers\admin\DepartmentController;
 use app\controllers\employee\EmployeeController as EmployerController;
 use app\controllers\employee\DashboardController as EmployeeDashboardController;
 
-// Public Routes
-Route::get('/', ['controller' => FrontEndController::class, 'method' => 'index']);
-Route::get('/register', ['controller' => FrontEndController::class, 'method' => 'registerForm']);
+Route::group(function () {
+    Route::middleware(GuestMiddleware::class);
+    Route::get('/', ['controller' => FrontEndController::class, 'method' => 'index']);
+    Route::get('/register', ['controller' => FrontEndController::class, 'method' => 'registerForm']);
+    Route::get('/login', ['controller' => FrontEndController::class, 'method' => 'login']);
+    Route::get('/forgot/password', ['controller' => FrontEndController::class, 'method' => 'forgotPassword']);
+    Route::get('/reset_password', ['controller' => FrontEndController::class, 'method' => 'showResetPasswordForm']);
+});
+
 Route::post('/register', ['controller' => FrontEndController::class, 'method' => 'register']);
-Route::get('/login', ['controller' => FrontEndController::class, 'method' => 'login']);
-Route::get('/forgot/password', ['controller' => FrontEndController::class, 'method' => 'forgotPassword']);
 Route::post('/signin', ['controller' => FrontEndController::class, 'method' => 'signin']);
 Route::get('/verify_email', ['controller' => FrontEndController::class, 'method' => 'verifyEmail']);
 Route::post('/reset_password', ['controller' => FrontEndController::class, 'method' => 'resetPassword']);
-Route::get('/reset_password', ['controller' => FrontEndController::class, 'method' => 'showResetPasswordForm']);
 Route::post('/new_password', ['controller' => FrontEndController::class, 'method' => 'processPasswordReset']);
 
-// Define routes using static methods in Route class
-Route::group('sessionAuth', function () {
+Route::group(function () {
     Route::middleware(SessionAuthMiddleware::class);
     Route::get('/session/ping', ['controller' => SessionController::class, 'method' => 'ping']);
     Route::get('/apply-leave', ['controller' => FrontEndController::class, 'method' => 'applyLeave']);
@@ -91,3 +94,4 @@ Route::group('sessionAuth', function () {
     Route::post('/employee/applyleave', ['controller' => EmployerController::class, 'method' => 'employeeApplyleave']);
 });
 
+Route::notFound();
