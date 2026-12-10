@@ -17,6 +17,7 @@ window.addEventListener('DOMContentLoaded', () => {
         // Sidebar links click event listeners
         sidebarLinks.forEach(link => {
             link.addEventListener('click', () => {
+             if (link.dataset.bsToggle === 'collapse') return;
              // Check if the screen size matches 'sm' or 'xs'
              if (window.matchMedia('(max-width: 576px)').matches || window.matchMedia('(max-width: 768px)').matches) {
                 toggleSidebar(); // Close sidebar
