@@ -106,10 +106,3 @@
 ]);
 
 </script>
-
-<?php
-
-require __DIR__ . "/../../layouts/dashboard/footer.php";
-
-
-

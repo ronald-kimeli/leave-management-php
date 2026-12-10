@@ -132,7 +132,3 @@ if ($from_date && $to_date) {
 
   calculateDays();
 </script>
-
-<?php
-require __DIR__ . "/../../layouts/dashboard/footer.php";
-?>

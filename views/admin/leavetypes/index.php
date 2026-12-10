@@ -1,4 +1,4 @@
-<?php require __DIR__ . "/../confirmation_modal.php"; ?>
+<?php require __DIR__ . "/../../partials/confirm-delete-modal.php"; ?>
 
 <div class="container-fluid px-4">
     <h4 class="mt-4">Leave Type</h4>
@@ -84,5 +84,3 @@
     }
     ]);
 </script>
-
-<?php require __DIR__ . "/../../layouts/dashboard/footer.php"; ?>
