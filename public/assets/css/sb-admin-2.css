@@ -2489,24 +2489,12 @@ a:focus {
   line-height: 1.5;
 }
 
-.bg-login-image {
-  background: url("/assets/frontend/images/home2.webp");
-  background-position: center;
-  background-size: cover;
-}
-
-.bg-register-image {
-  background: url("/assets/frontend/images/home2.webp");
-  background-position: center;
-  background-size: cover;
-}
-
+.bg-login-image,
+.bg-register-image,
 .bg-password-image {
-  background: url("/assets/frontend/images/home2.webp");
-  background-position: center;
-  background-size: cover;
+  /* contain: the whole illustration shows, nothing is cropped in a narrow panel */
+  background: url("/assets/frontend/images/home2.webp") center / contain no-repeat;
 }
-
 
 form.user .custom-checkbox.small label {
   line-height: 1.5rem;

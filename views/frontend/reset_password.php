@@ -3,12 +3,12 @@
     <?php require __DIR__ ."/messages/message.php"; ?>
     <div class="auth-wrap">
         <div class="auth-card-col">
-            <div class="card o-hidden border-0 shadow-lg my-5">
+            <div class="card o-hidden border-0">
                 <div class="card-body p-0">
                     <div class="row">
                         <div class="col-lg-6 d-none d-lg-block bg-password-image bg-blue"></div>
                         <div class="col-lg-6">
-                            <div class="p-5">
+                            <div class="p-4">
                                 <div class="text-center">
                                     <h1 class="h4 text-gray-900 mb-2">Create New Password</h1>
                                     <p class="mb-4 text-success">Reset your password before reset link expires!</p>
