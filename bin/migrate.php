@@ -103,6 +103,15 @@ $migrations = [
             $table->timestamps();
         },
     ],
+    [
+        'id' => '2026_12_10_000001_add_approval_to_appliedleaves',
+        'type' => 'add_columns',
+        'table' => 'appliedleaves',
+        'up' => function ($table) {
+            $table->foreign('approved_by')->nullable()->comments("Admin who accepted the leave; NULL once that user is deleted")->references('users', 'id', 'SET NULL');
+            $table->datetime('approved_at')->nullable()->comments("When the leave was accepted");
+        },
+    ],
 ];
 
 $args = array_slice($argv, 1);

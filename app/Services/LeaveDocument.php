@@ -2,44 +2,51 @@
 
 namespace app\Services;
 
-use app\models\AppliedLeave;
+use app\database\Database;
 
-/** What the printed leave form says, worked out once so the template only has to print it. */
+/** The printed leave certificate, read in one query. Only accepted leaves have one. */
 final class LeaveDocument
 {
-    public static function for(AppliedLeave $leave): array
+    /** Pass the employee's email to limit the lookup to their own leaves. */
+    public static function for(int $id, ?string $ownerEmail = null): ?array
     {
-        $h = fn(?string $text): string => htmlspecialchars((string) $text, ENT_QUOTES);
-        $user = $leave->applied_by;
-        $from = new \DateTimeImmutable($leave->from_date);
-        $to = new \DateTimeImmutable($leave->to_date);
-        $days = $from->diff($to)->days + 1;
-        $name = trim("$user->first_name $user->last_name");
+        $query = (new Database())->getConnection()->prepare(<<<'SQL'
+            SELECT l.id, l.description AS reason, l.from_date, l.`to_date`, l.created_at,
+                   COALESCE(l.approved_at, l.updated_at) AS approved_on,
+                   t.name AS type, d.name AS department, u.email,
+                   CONCAT_WS(' ', u.first_name, u.last_name) AS employee,
+                   CONCAT_WS(' ', a.first_name, a.last_name) AS approver
+            FROM appliedleaves l
+            JOIN users u ON u.id = l.applied_by
+            JOIN leavetypes t ON t.id = l.leavetype_id
+            LEFT JOIN departments d ON d.id = u.department_id
+            LEFT JOIN users a ON a.id = l.approved_by
+            WHERE l.id = ? AND l.status = 'accepted' AND (? IS NULL OR u.email = ?)
+            SQL);
+        $query->execute([$id, $ownerEmail, $ownerEmail]);
 
-        $who = "<b>{$h($name)}</b>";
-        $what = "<b>$days " . ($days === 1 ? 'day' : 'days') . "</b> of <b>{$h($leave->leavetype->name)}</b> leave, from {$from->format('j M Y')} to {$to->format('j M Y')}";
+        if (!$row = $query->fetch(\PDO::FETCH_ASSOC)) {
+            return null;
+        }
+
+        [$from, $to] = [new \DateTimeImmutable($row['from_date']), new \DateTimeImmutable($row['to_date'])];
+        $day = fn(?string $when): string => date('Y-m-d', strtotime($when ?? 'now'));
 
         return [
-            'ref' => sprintf('LV-%05d', $leave->id),
-            'status' => ucfirst($leave->status),
-            'title' => $leave->status === 'accepted' ? 'Leave Certificate' : 'Leave Application',
-            'lead' => match ($leave->status) {
-                'accepted' => "This is to certify that $who has been granted $what.",
-                'rejected' => "$who applied for $what. The application was not approved.",
-                default => "$who has applied for $what. The application is waiting for a decision.",
-            },
-            'facts' => [
-                'Employee' => $name,
-                'Email' => $user->email,
-                'Department' => $user->department?->name,
-                'Leave type' => $leave->leavetype->name,
-                'From' => $from->format('j M Y'),
-                'To' => $to->format('j M Y'),
-                'Total days' => $days,
-                'Applied on' => $leave->created_at ? (new \DateTimeImmutable($leave->created_at))->format('j M Y') : '',
-            ],
-            'reason' => $leave->description,
-            'employee' => $name,
+            'ref' => sprintf('LV-%05d', $row['id']),
+            'employee' => $row['employee'],
+            'email' => $row['email'],
+            'department' => $row['department'],
+            'type' => $row['type'],
+            'reason' => $row['reason'],
+            'from' => $from->format('Y-m-d'),
+            'to' => $to->format('Y-m-d'),
+            'days' => $from->diff($to)->days + 1,
+            'resume' => $to->modify('+1 weekday')->format('Y-m-d'),
+            'applied_on' => $day($row['created_at']),
+            'approver' => $row['approver'] ?: 'Administrator',
+            'approved_on' => $day($row['approved_on']),
+            'issued' => $day(null),
         ];
     }
 }

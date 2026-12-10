@@ -75,12 +75,12 @@ class Migration
         // Generate constraint name
         $constraintName = $this->generateConstraintName($tableName, $columnName);
 
-        // Add the foreign key constraint with ON DELETE CASCADE
+        // CASCADE unless the migration asked for something else, e.g. SET NULL for an optional link
         $sql = "ALTER TABLE $tableName 
                 ADD CONSTRAINT $constraintName 
                 FOREIGN KEY ($columnName) 
                 REFERENCES $refTableName($refColumnName) 
-                ON DELETE CASCADE";
+                ON DELETE " . ($key['onDelete'] ?? 'CASCADE');
         $this->db->getConnection()->exec($sql);
     }
 

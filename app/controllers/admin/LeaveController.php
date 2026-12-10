@@ -2,8 +2,10 @@
 
 namespace app\controllers\admin;
 
+use app\Auth\Auth;
 use app\Responses\View;
 use app\models\AppliedLeave;
+use app\models\User;
 use app\Services\LeaveDocument;
 use app\controllers\Controller;
 
@@ -104,6 +106,11 @@ class LeaveController extends Controller
             $leave = AppliedLeave::model()->find($id);
 
             if ($leave) {
+                $accepted = $data['status'] === 'accepted';
+                if (!$accepted || !$leave->approved_by) {
+                    $leave->approved_by = $accepted ? User::model()->where(['email' => Auth::email()])->get('id')[0]->id : null;
+                    $leave->approved_at = $accepted ? date('Y-m-d H:i:s') : null;
+                }
                 $leave->status = $data['status'];
                 $leave->from_date = $data['from_date'];
                 $leave->to_date = $data['to_date'];
@@ -137,9 +144,9 @@ class LeaveController extends Controller
 
     public function printLeave($id)
     {
-        $leave = AppliedLeave::model()->where(['id' => $id])->get()[0]
-            ?? View::redirect('/admin/appliedleaves', 'appliedLeave not found', 'warning', 302);
+        $doc = LeaveDocument::for((int) $id)
+            ?? View::redirect('/admin/appliedleaves', 'Only approved leaves have a document', 'warning', 302);
 
-        View::standalone('print.leave', ['doc' => LeaveDocument::for($leave), 'backUrl' => "/admin/appliedleave/show/$id"]);
+        View::standalone('print.leave', ['doc' => $doc, 'backUrl' => "/admin/appliedleave/show/$id"]);
     }
 }
