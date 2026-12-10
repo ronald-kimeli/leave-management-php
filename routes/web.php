@@ -1,30 +1,6 @@
 <?php
-// Front controller: every request passes through here. Under `php -S localhost:8088` run from
-// the project root it also serves the static files in public/, so no -t flag is needed.
-// With a real virtual host, point the document root at public/ (its index.php loads this file).
-if (PHP_SAPI === 'cli-server') {
-    $publicDir = __DIR__ . '/public';
-    $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
-    $file = realpath($publicDir . $path);
-
-    if ($file !== false && is_file($file)
-        && str_starts_with($file, $publicDir . DIRECTORY_SEPARATOR)
-        && !str_starts_with(basename($file), '.')
-        && pathinfo($file, PATHINFO_EXTENSION) !== 'php') {
-        $types = [
-            'css' => 'text/css', 'js' => 'application/javascript', 'svg' => 'image/svg+xml',
-            'webp' => 'image/webp', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg',
-            'gif' => 'image/gif', 'ico' => 'image/x-icon', 'json' => 'application/json',
-            'woff' => 'font/woff', 'woff2' => 'font/woff2', 'ttf' => 'font/ttf',
-        ];
-        header('Content-Type: ' . ($types[strtolower(pathinfo($file, PATHINFO_EXTENSION))] ?? 'application/octet-stream'));
-        header('Content-Length: ' . filesize($file));
-        readfile($file);
-        return;
-    }
-}
-
-require_once __DIR__ . '/vendor/autoload.php';
+// Main router: every route of the app, in one table. Public pages first, then the signed-in area behind SessionAuthMiddleware.
+// To split it later, move the '/admin/...' routes into routes/admin.php and `require __DIR__ . '/admin.php';` them from here.
 
 use app\support\Route;
 use app\controllers\FrontEndController;
