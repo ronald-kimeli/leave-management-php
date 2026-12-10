@@ -177,3 +177,18 @@ html body {
 .modal-footer {
     border-top: 1px solid var(--app-border);
 }
+
+.chart-box {
+  position: relative;
+  height: clamp(200px, 40dvh, 300px);
+}
+
+.dash-table th:first-child,
+.dash-table td:first-child {
+  padding-left: 1rem;
+}
+
+.dash-table th:last-child,
+.dash-table td:last-child {
+  padding-right: 1rem;
+}
