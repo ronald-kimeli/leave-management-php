@@ -1,13 +1,12 @@
 <section id="hero" class="d-flex align-items-center">
     <div class="container">
         <div class="row">
-            <div class="col-lg-6 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-2 order-lg-1"
-                data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-6 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-2 order-lg-1">
                 <h1>Better Solution For Managing and Applying Leave</h1>
                 <h2>Welcome to Leave Management System. Apply and track the progress at your own
                     time.</h2>
             </div>
-            <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-in" data-aos-delay="200">
+            <div class="col-lg-6 order-1 order-lg-2 hero-img">
                 <img src="/assets/frontend/images/home2.webp" class="img-fluid animated" alt="">
             </div>
         </div>
@@ -18,7 +17,7 @@
 
     <!-- ======= About Us Section ======= -->
     <section id="about" class="about">
-        <div class="container" data-aos="fade-up">
+        <div class="container">
 
             <div class="section-title">
                 <h2>Importance</h2>
@@ -51,7 +50,7 @@
 
     <!-- ======= Frequently Asked Questions Section ======= -->
     <section id="faq" class="faq section-bg">
-        <div class="container" data-aos="fade-up">
+        <div class="container">
 
             <div class="section-title">
                 <h2>Frequently Asked Questions</h2>
@@ -61,7 +60,7 @@
 
             <div class="faq-list">
                 <ul>
-                    <li data-aos="fade-up" data-aos-delay="100">
+                    <li>
                         <i class="bi bi-question-circle icon-help"></i> <a data-bs-toggle="collapse" class="collapse"
                             data-bs-target="#faq-list-1">What are the key features of a leave management system? <i
                                 class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></a>
@@ -73,7 +72,7 @@
                         </div>
                     </li>
 
-                    <li data-aos="fade-up" data-aos-delay="200">
+                    <li>
                         <i class="bi bi-question-circle icon-help"></i> <a data-bs-toggle="collapse"
                             data-bs-target="#faq-list-2" class="collapsed"> How does it benefit employees?
                             <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></a>
@@ -91,7 +90,7 @@
                             </p>
                         </div>
                     </li>
-                    <li data-aos="fade-up" data-aos-delay="300">
+                    <li>
                         <i class="bi bi-question-circle icon-help"></i> <a data-bs-toggle="collapse"
                             data-bs-target="#faq-list-3" class="collapsed">How does it benefit managers/HR?
                             <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></a>
@@ -109,7 +108,7 @@
                             </p>
                         </div>
                     </li>
-                    <li data-aos="fade-up" data-aos-delay="500">
+                    <li>
                         <i class="bi bi-question-circle icon-help"></i> <a data-bs-toggle="collapse"
                             data-bs-target="#faq-list-5" class="collapsed"> Is a leave management system secure?
                             <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></a>
