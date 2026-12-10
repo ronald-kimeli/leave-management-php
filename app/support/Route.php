@@ -237,10 +237,7 @@ class Route
             exit();
         }
 
-        $dirName = $viewResult->getViewPath()->dir;
-        
-         // Include the index.php file dynamically(acts as slot layout)
-        require __DIR__ . "/../../views/$dirName/index.php";
+        $viewResult->send();
         exit();
     }
     protected static function extractRouteParams(string $route, string $path): array

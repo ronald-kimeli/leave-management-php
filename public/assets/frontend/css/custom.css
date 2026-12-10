@@ -373,7 +373,7 @@ a:hover {
   --------------------------------------------------------------*/
 #hero {
   width: 100%;
-  height: 80vh;
+  min-height: 70vh;
   background: var(--app-nav);
 }
 
@@ -390,8 +390,8 @@ a:hover {
 }
 
 #hero h2 {
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 50px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 30px;
   font-size: 24px;
 }
 
@@ -455,7 +455,7 @@ a:hover {
   # Sections General
   --------------------------------------------------------------*/
 section {
-  padding: 60px 0;
+  padding: 40px 0;
   overflow: hidden;
 }
 
@@ -465,15 +465,15 @@ section {
 
 .section-title {
   text-align: center;
-  padding-bottom: 30px;
+  padding-bottom: 20px;
 }
 
 .section-title h2 {
   font-size: 32px;
   font-weight: bold;
   text-transform: uppercase;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
+  margin-bottom: 12px;
+  padding-bottom: 14px;
   position: relative;
   color: var(--app-nav);
 }
@@ -537,50 +537,7 @@ section {
 
 .about .content p:last-child {
   margin-bottom: 0;
-}
-
-/*--------------------------------------------------------------
-  # Why Us
-  --------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
-  # Skills
-  --------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
-  # Services
-  --------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
-  # Cta
-  --------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
-  # Portfolio
-  --------------------------------------------------------------*/
-
-/*--------------------------------------------------------------
-  # Portfolio Details
-  --------------------------------------------------------------*/
-
-.portfolio-details .portfolio-details-slider .swiper-pagination {
-  margin-top: 20px;
-  position: relative;
-}
-
-.portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet {
-  width: 12px;
-  height: 12px;
-  background-color: var(--app-surface);
-  opacity: 1;
-  border: 1px solid var(--app-primary);
-}
-
-.portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: var(--app-primary);
-}
-
-/*--------------------------------------------------------------
+}/*--------------------------------------------------------------
   # Team
   --------------------------------------------------------------*/
 .team .member {
@@ -785,20 +742,54 @@ section {
   --------------------------------------------------------------*/
 #footer {
   font-size: 14px;
-  background: var(--app-nav);
+  background: linear-gradient(to right, #6b7b8b, #4b555f);
+  padding: 30px 0 16px;
 }
 
+#footer .footer-box {
+  padding: 10px 20px;
+}
+
+#footer .footer-box img {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+#footer .footer-box p {
+  margin-bottom: 6px;
+}
+
+#footer .footer-box .fa {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  margin-right: 8px;
+  font-size: 15px;
+  text-align: center;
+  border-radius: 2px;
+  background-image: linear-gradient(to left, var(--app-primary), var(--app-primary-dark));
+}
+
+hr {
+  background-color: var(--app-surface);
+}
+
+.bg-blue {
+  background-color: var(--app-nav) !important;
+}
+
+#footer .footer-copy {
+  margin: 0;
+  text-align: center;
+}
 
 .section {
-  padding-top: 54px;
-  padding-bottom: 54px;
-
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
 .section-title {
-
   font-weight: 600;
-
 }
 
 #section p {

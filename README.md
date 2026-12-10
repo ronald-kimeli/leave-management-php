@@ -72,7 +72,7 @@ Composer libraries (installed for you): `phpmailer/phpmailer` ^6.6 and `fakerphp
 5. **Run it** from the project root.
 
    ```bash
-   php -S localhost:8088
+   php -S localhost:8088 -t public public/index.php
    ```
 
    Open <http://localhost:8088>. For a real server, see below.
@@ -155,21 +155,22 @@ server {
 
 **Apache**: set `DocumentRoot` to `public/` and enable `mod_rewrite`. The bundled `public/.htaccess` sends every non-file request to `index.php`, redirects HTTP to HTTPS, and sets the Nairobi time zone.
 
-**Anything else**: keep `app/`, `src/`, `views/`, `vendor/`, `logs/` and `bin/` outside the web root or unreachable. Only `public/` should be exposed.
+**Anything else**: keep `app/`, `bootstrap/`, `routes/`, `src/`, `views/`, `vendor/`, `logs/` and `bin/` outside the web root or unreachable. Only `public/` should be exposed, and `public/index.php` is the only PHP file that runs.
 
 ## How it works
 
-- **Front controller.** Every request passes through `index.php` in the project root (`public/index.php` just loads it for virtual hosts), where routes are declared (`Route::get`, `post`, `put`, `delete`). Routes under the session group go through `SessionAuthMiddleware`.
+- **One entry point.** Every request passes through `public/index.php`, the only PHP file inside the web root. It loads `bootstrap/app.php`, which loads the main router, `routes/web.php`, where routes are declared (`Route::get`, `post`, `put`, `delete`). Routes under the session group go through `SessionAuthMiddleware`.
 - **MVC.** Controllers in `app/controllers` return a `View::render('admin.employees.index', ...)` result. Models in `app/models` extend a small query-builder `BaseModel` (in `app/support`) over PDO. A controller can also return `View::json([...])` or a plain array, and any page returns JSON for a request with `Accept: application/json`.
-- **Layouts.** The public site uses `views/frontend`. Admin and employee pages are wrapped by the one layout in `views/layouts/dashboard`, which also does the role check and builds the menu from `menu.php`.
+- **Layouts and partials.** `views/layouts/` holds only complete page shells: `dashboard` (admin and employee panels), `auth` (login, register, password reset) and `landing` (the public home page). Their fragments (top bar, sidebar, footer, flash message, head) live in `views/partials/`. A controller picks the layout (`View::render(...)->withLayout('auth')`); the default follows the view's folder. The role check is in `SessionAuthMiddleware`, and the menu, bell counts and user name are supplied by `Controller::shell()` (menu items in `config/menu.php`), so views never query the database.
 - **Database tooling.** `bin/migrate.php` builds tables from blueprints in `app/database`; `bin/seed.php` fills them.
 - **Leave statuses.** `pending` until an admin sets it to `accepted` or `rejected`.
 
 ## Project layout
 
 ```
-index.php            Front controller and route table
-public/              Static files and the virtual-host entry: .htaccess, assets/, images/
+public/              The only web-facing folder: index.php (the one entry point), .htaccess, assets/, images/
+bootstrap/           app.php: autoload and load the router
+routes/              web.php: the main router (all routes)
 app/
   controllers/       Controller base, FrontEnd, Session, admin/ and employee/ controllers
   models/            User, Role, Department, LeaveType, AppliedLeave
@@ -177,7 +178,8 @@ app/
   database/          PDO wrapper, migrations, blueprints, seeder
   Middleware/        Session authentication
   Responses/         View rendering, JSON responses and redirects
-views/               Page templates; layouts/ (dashboard shell) and components/ (public site parts)
+views/               Pages (admin/, employee/, frontend/), layouts/ (page shells), partials/ (fragments), errors/
+config/              menu.php: the sidebar entries and the roles that see them
 bin/                 migrate.php, seed.php (command line only)
 src/                 Your local config: database.php, smtp.php
 logs/                Runtime logs and the database-error page
@@ -212,7 +214,11 @@ Make new columns `->nullable()` or give them a `->default(...)`, since the table
 |---|---|
 | "Database connection failure" page | Check `src/database.php`; confirm the user can connect and create the database. Details are in `logs/database_error.log`. |
 | `Failed opening required .../vendor/autoload.php` | Run `composer install`. |
-| Blank or 404 on every route | Run `php -S localhost:8088` from the project root; on nginx or Apache the document root must be `public/` with a fallback to `index.php`. |
+| Blank or 404 on every route | Run `php -S localhost:8088 -t public public/index.php` from the project root; on nginx or Apache the document root must be `public/` with a fallback to `index.php`. |
 | Page loads without styles | Assets are served from `/assets/`; make sure the server does not rewrite static files to PHP. |
 | No verification or reset email | Fill in `src/smtp.php` and check that your host allows outbound SMTP. |
 | Wrong dates or times | Set `date.timezone` in your PHP config (the Apache `.htaccess` uses `Africa/Nairobi`). |
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2023-2026 Ronald Kimeli.
