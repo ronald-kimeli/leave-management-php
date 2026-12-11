@@ -42,6 +42,9 @@
   --app-link: #3652b0;
   --app-link-rgb: 54, 82, 176;
   --app-danger-text: #b02a37;
+  --status-ok: #0f6a3b;
+  --status-bad: #a5222f;
+  --status-wait: #7d5200;
   --app-border: #dee2e6;
   --app-overlay: rgba(255, 255, 255, 0.7);
 }
@@ -62,6 +65,9 @@
   --app-link: #8aa4f0;
   --app-link-rgb: 138, 164, 240;
   --app-danger-text: #f1808c;
+  --status-ok: #4ade80;
+  --status-bad: #ff7b86;
+  --status-wait: #fbbf24;
   --app-border: #2f353b;
   --app-overlay: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
@@ -159,11 +165,32 @@ body {
   --pill: var(--app-danger-text);
 }
 
-.shimmer-datatable-wrapper td .badge {
-  --bs-badge-font-size: 0.78rem;
-  --bs-badge-padding-x: 0.7em;
-  --bs-badge-padding-y: 0.35em;
+.status-pill {
+  --tone: var(--status-wait);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.85em;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  border-radius: 50rem;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: capitalize;
 }
+
+.status-pill::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill-ok { --tone: var(--status-ok); }
+.status-pill-bad { --tone: var(--status-bad); }
 
 [data-bs-theme="dark"] .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle):hover {
   color: var(--app-body);

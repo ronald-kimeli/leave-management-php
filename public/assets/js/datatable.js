@@ -2,9 +2,7 @@
 window.fetchWithRetry = (url, options = {}) =>
   fetch(url, { credentials: 'same-origin', ...options, headers: { 'X-Requested-With': 'XMLHttpRequest', ...options.headers } });
 
-const tones = { accepted: 'success', verified: 'success', rejected: 'danger', disabled: 'danger' };
+const tones = { accepted: 'ok', verified: 'ok', rejected: 'bad', disabled: 'bad' };
 
-ShimmerDataTable.renderer('status-pill', (status) => {
-  const tone = tones[status] ?? 'warning';
-  return ShimmerDataTable.html`<span class="badge rounded-pill border bg-${tone}-subtle text-${tone}-emphasis border-${tone}-subtle text-capitalize">${status}</span>`;
-});
+ShimmerDataTable.renderer('status-pill', (status) =>
+  ShimmerDataTable.html`<span class="status-pill status-pill-${tones[status] ?? 'wait'}">${status}</span>`);
