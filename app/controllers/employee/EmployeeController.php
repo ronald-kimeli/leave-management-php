@@ -71,11 +71,8 @@ class EmployeeController extends Controller
     {
         try {
             $perPage = isset($_GET['perPage']) ? (int) $_GET['perPage'] : 5;
-            if (isset($_GET['search']) && $_GET['search'] === '') {
-                $query = LeaveType::model()->paginate($perPage);
-            } else {
-                $query = LeaveType::model()->whereLike(['name' => $_GET['search']])->paginate($perPage);
-            }
+            $search = $_GET['search'] ?? '';
+            $query = ($search === '' ? LeaveType::model() : LeaveType::model()->whereLike(['name' => $search]))->paginate($perPage);
 
             $query['data'] = array_map(function ($entity) {
                 return $entity->getAttributes();
