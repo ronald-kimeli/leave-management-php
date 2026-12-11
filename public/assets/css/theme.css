@@ -43,6 +43,7 @@
   --app-text-muted: #5c636a;
   --app-link: #3652b0;
   --app-link-rgb: 54, 82, 176;
+  --app-danger-text: #b02a37;
   --app-border: #dee2e6;
   --app-overlay: rgba(255, 255, 255, 0.7);
 }
@@ -64,6 +65,7 @@
   --app-text-muted: #9aa5b1;
   --app-link: #8aa4f0;
   --app-link-rgb: 138, 164, 240;
+  --app-danger-text: #f1808c;
   --app-border: #2f353b;
   --app-overlay: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
@@ -146,6 +148,19 @@ body {
   border-color: var(--app-border);
 }
 
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-info,
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-warning {
+  --pill: var(--app-link);
+}
+
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-danger {
+  --pill: var(--app-danger-text);
+}
+
+[data-bs-theme="dark"] .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle):hover {
+  color: var(--app-body);
+}
+
 .form-control,
 .form-select {
   background-color: var(--app-surface);
@@ -153,29 +168,15 @@ body {
   color: var(--app-text);
 }
 
-.btn-primary,
-.search-container .left button {
+.btn-primary {
   background-color: var(--app-btn);
   border-color: var(--app-btn);
   color: var(--app-primary-contrast);
 }
 
-.btn-primary:hover,
-.search-container .left button:hover {
+.btn-primary:hover {
   background-color: var(--app-btn-hover);
   border-color: var(--app-btn-hover);
-  color: var(--app-primary-contrast);
-}
-
-.pagination button {
-  background-color: var(--app-surface-muted);
-  border-color: var(--app-border);
-  color: var(--app-text);
-}
-
-.pagination button.active {
-  background-color: var(--app-primary);
-  border-color: var(--app-primary);
   color: var(--app-primary-contrast);
 }
 
@@ -193,10 +194,6 @@ body {
 .dropdown-item:hover,
 .dropdown-item:focus {
   background-color: var(--app-surface-muted);
-}
-
-.loading-overlay {
-  background-color: var(--app-overlay);
 }
 
 /* Dark-mode switch: on the blue top bar and landing header it is drawn in white */
@@ -309,8 +306,7 @@ textarea::placeholder {
   color: var(--app-text-muted) !important;
 }
 
-.btn:disabled,
-.pagination button:disabled {
+.btn:disabled {
   opacity: 0.65;
   color: var(--app-text-muted);
 }
