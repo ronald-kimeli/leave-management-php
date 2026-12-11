@@ -2,6 +2,7 @@
 
 namespace app\support;
 
+use app\controllers\ErrorController;
 use app\Responses\View;
 
 class Route
@@ -19,52 +20,62 @@ class Route
     /** Middleware that belongs to each route: [method][path] => list. */
     protected static $routeMiddleware = [];
 
-    public static function get(string $path, array $handler)
+    public static function get(string $path, array $handler): void
     {
-        return self::add('GET', $path, $handler);
+        self::add('GET', $path, $handler);
     }
 
-    public static function post(string $path, array $handler)
+    public static function post(string $path, array $handler): void
     {
-        return self::add('POST', $path, $handler);
+        self::add('POST', $path, $handler);
     }
 
-    public static function put(string $path, array $handler)
+    public static function put(string $path, array $handler): void
     {
-        return self::add('PUT', $path, $handler);
+        self::add('PUT', $path, $handler);
     }
 
-    public static function delete(string $path, array $handler)
+    public static function delete(string $path, array $handler): void
     {
-        return self::add('DELETE', $path, $handler);
+        self::add('DELETE', $path, $handler);
     }
 
-    private static function add(string $method, string $path, array $handler)
+    private static function add(string $method, string $path, array $handler): void
     {
         self::$routes[$method][$path] = $handler;
         self::$routeMiddleware[$method][$path] = self::$middleware;
-        return new static();
     }
 
-    public static function middleware($middleware): void
-    {
-        self::$middleware[] = $middleware;
-    }
-
-    /** Routes registered inside the callback also get any middleware added there; it is dropped again afterwards. */
-    public static function group(callable $callback)
+    /** Routes registered inside the callback run behind the middleware; it is dropped again afterwards. */
+    public static function middleware(string|object $middleware, callable $routes): void
     {
         $outer = self::$middleware;
-        $callback();
+        self::$middleware[] = $middleware;
+        $routes();
         self::$middleware = $outer;
     }
 
-    public function __construct()
+    /** Called once, after all routes are registered: runs the route that matches the request, or answers 404. A crash answers 500. */
+    public static function dispatch(): void
     {
-        $this->handleRequest();
+        try {
+            self::handle();
+        } catch (\Throwable $e) {
+            error_log((string) $e);
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+            self::abort((new ErrorController())->serverError());
+        }
     }
 
-    protected function handleRequest()
+    /** Sends an error page (JSON for a client that asks for JSON) and stops. */
+    public static function abort(View $view): never
+    {
+        self::forwardViewToIndex($view, $_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
+    }
+
+    private static function handle(): void
     {
         $parsed_url = parse_url($_SERVER['REQUEST_URI']);
         $path = $parsed_url['path'];
@@ -73,7 +84,7 @@ class Route
         $request_method = isset($_POST['_method']) ? strtoupper($_POST['_method']) : $_SERVER['REQUEST_METHOD'];
 
         if (!isset(self::$routes[$request_method])) {
-            self::showErrorPage(404);
+            self::notFound();
             return;
         }
 
@@ -87,14 +98,13 @@ class Route
             self::executeRoute($handler, $params, $query_params, $path, $request_method);
             return;
         }
+
+        self::notFound();
     }
 
-    /** Called after every route is registered: nothing matched, so answer 404. */
-    public static function notFound(): void
+    private static function notFound(): void
     {
-        http_response_code(404);
-        $page = View::render('frontend.404', null, 'Page not found', null, null, 404);
-        self::forwardViewToIndex($page, $_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
+        self::abort((new ErrorController())->notFound());
     }
 
     private static function runMiddleware(array $stack, string $path, string $method): void

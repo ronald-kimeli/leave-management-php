@@ -24,11 +24,8 @@ class EmployeeController extends Controller
         try {
             $itemsPerPage = isset($_GET['perPage']) ? (int) $_GET['perPage'] : 10;
 
-            if (isset($_GET['search']) && $_GET['search'] === '') {
-                $query = User::model()->paginate($itemsPerPage);
-            } else {
-                $query = User::model()->whereLike(['name' => $_GET['search']])->paginate($itemsPerPage);
-            }
+            $search = $_GET['search'] ?? '';
+            $query = ($search === '' ? User::model() : User::model()->whereLike(['first_name' => $search]))->paginate($itemsPerPage);
 
             $query['data'] = array_map(function ($employee) {
 
@@ -89,7 +86,7 @@ class EmployeeController extends Controller
             $employee->email = $this->parseInput($request['email']);
             $password = $this->parseInput($request['password']);
             $confirm_password = $this->parseInput($request['confirm_password']);
-            $employee->password = password_hash($password, PASSWORD_DEFAULT);
+            $employee->password = $password;
             $employee->role_id = $this->parseInput($request['role_id']);
             $employee->status = isset($request['status']) == true ? 'active' : 'disabled';
             // Dummy way for verify token 
@@ -169,7 +166,9 @@ class EmployeeController extends Controller
                 $employee->department_id = $this->parseInput($request['department_id']);
                 $employee->email = $this->parseInput($request['email']);
                 $password = $this->parseInput($request['password']);
-                $employee->password = password_hash($password, PASSWORD_BCRYPT);
+                if ($password !== '') {
+                    $employee->password = $password;
+                }
                 $employee->role_id = $this->parseInput($request['role_id']);
                 $employee->status = isset($request['status']) == true ? 'active' : 'disabled';
                 $employee->verify_status = $this->parseInput($request['verify_status']);

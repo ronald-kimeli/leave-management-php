@@ -5,12 +5,13 @@ namespace app\support;
 use PDO;
 use app\database\Database;
 
-class BaseModel
+class BaseModel implements \JsonSerializable
 {
     protected $db;
     protected $tableName;
     protected $attributes = [];
     protected $guarded = ['id'];
+    protected $hidden = [];
     protected $where = '';
     protected $whereLike = '';
     protected $params = [];
@@ -67,7 +68,7 @@ class BaseModel
             $fillableData = array_diff_key($data, array_flip($this->guarded));
 
             // Prepare SQL statement
-            $columns = implode(',', array_keys($fillableData));
+            $columns = implode(',', array_map(fn($c) => "`$c`", array_keys($fillableData)));
             $values = implode(',', array_fill(0, count($fillableData), '?'));
             $stmt = $this->db->getConnection()->prepare("INSERT INTO {$this->tableName} ({$columns}) VALUES ({$values})");
 
@@ -183,7 +184,7 @@ class BaseModel
 
         $set = [];
         foreach ($fillableData as $column => $value) {
-            $set[] = "{$column} = ?";
+            $set[] = "`{$column}` = ?";
         }
         $set = implode(',', $set);
 
@@ -206,7 +207,7 @@ class BaseModel
         }
 
         // Check if the new value already exists in the database
-        $stmt = $this->db->getConnection()->prepare("SELECT COUNT(*) FROM {$this->tableName} WHERE {$column} = ? AND id != ?");
+        $stmt = $this->db->getConnection()->prepare("SELECT COUNT(*) FROM {$this->tableName} WHERE `{$column}` = ? AND id != ?");
         $stmt->execute([$value, $this->attributes['id']]);
         return $stmt->fetchColumn() > 0;
     }
@@ -318,12 +319,23 @@ class BaseModel
 
     public function __toString()
     {
-        return json_encode($this->getAttributes());
+        return json_encode($this);
     }
 
     public function __debugInfo()
     {
-        return $this->getAttributes();
+        return $this->toArray();
+    }
+
+    /** The attributes that may leave the server: everything except $hidden. */
+    public function toArray(): array
+    {
+        return array_diff_key($this->attributes, array_flip($this->hidden));
+    }
+
+    public function jsonSerialize(): array
+    {
+        return $this->toArray();
     }
 
     public function hasOne($relatedModel, $foreignKey = null, $localKey = 'id')

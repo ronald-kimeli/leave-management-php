@@ -115,7 +115,7 @@ class TableBlueprint
         return $this;
     }
 
-    public function references($tableName, $columnName)
+    public function references($tableName, $columnName, $onDelete = 'CASCADE')
     {
         if (!empty($this->currentColumn)) {
             // Add foreign key constraint to the current column
@@ -123,6 +123,7 @@ class TableBlueprint
                 'columnName' => $this->currentColumn,
                 'refTableName' => $tableName,
                 'refColumnName' => $columnName,
+                'onDelete' => $onDelete,
             ];
             // Reset current column after adding the foreign key
             $this->currentColumn = null;

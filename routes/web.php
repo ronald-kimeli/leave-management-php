@@ -11,12 +11,12 @@ use app\controllers\admin\LeaveController;
 use app\controllers\admin\EmployeeController;
 use app\controllers\admin\DashboardController;
 use app\controllers\admin\LeaveTypeController;
+use app\controllers\admin\SettingsController;
 use app\controllers\admin\DepartmentController;
 use app\controllers\employee\EmployeeController as EmployerController;
 use app\controllers\employee\DashboardController as EmployeeDashboardController;
 
-Route::group(function () {
-    Route::middleware(GuestMiddleware::class);
+Route::middleware(GuestMiddleware::class, function () {
     Route::get('/', ['controller' => FrontEndController::class, 'method' => 'index']);
     Route::get('/register', ['controller' => FrontEndController::class, 'method' => 'registerForm']);
     Route::get('/login', ['controller' => FrontEndController::class, 'method' => 'login']);
@@ -30,8 +30,7 @@ Route::get('/verify_email', ['controller' => FrontEndController::class, 'method'
 Route::post('/reset_password', ['controller' => FrontEndController::class, 'method' => 'resetPassword']);
 Route::post('/new_password', ['controller' => FrontEndController::class, 'method' => 'processPasswordReset']);
 
-Route::group(function () {
-    Route::middleware(SessionAuthMiddleware::class);
+Route::middleware(SessionAuthMiddleware::class, function () {
     Route::get('/session/ping', ['controller' => SessionController::class, 'method' => 'ping']);
     Route::get('/apply-leave', ['controller' => FrontEndController::class, 'method' => 'applyLeave']);
     Route::post('/allcode', ['controller' => FrontEndController::class, 'method' => 'allcode']);
@@ -72,7 +71,12 @@ Route::group(function () {
     Route::get('/admin/appliedleave', ['controller' => LeaveController::class, 'method' => 'appliedLeaves']);
     Route::get('/admin/appliedleave/update/{id}', ['controller' => LeaveController::class, 'method' => 'updateAppliedleaveForm']);
     Route::get('/admin/appliedleave/show/{id}', ['controller' => LeaveController::class, 'method' => 'show']);
+    Route::get('/admin/appliedleave/print/{id}', ['controller' => LeaveController::class, 'method' => 'printLeave']);
     Route::put('/admin/appliedleave/update/{id}', ['controller' => LeaveController::class, 'method' => 'updateAppliedleave']);
+
+    // Settings
+    Route::get('/admin/settings', ['controller' => SettingsController::class, 'method' => 'index']);
+    Route::post('/admin/settings', ['controller' => SettingsController::class, 'method' => 'update']);
 
     // dashboard admin
     Route::get('/admin/profile', ['controller' => DashboardController::class, 'method' => 'profile']);
@@ -87,11 +91,10 @@ Route::group(function () {
     Route::get('/employee/profile', ['controller' => EmployerController::class, 'method' => 'employeeProfile']);
     Route::post('/employee/logout', ['controller' => EmployerController::class, 'method' => 'employeeLogout']);
     Route::get('/employee/appliedleaves', ['controller' => EmployerController::class, 'method' => 'employeeAppliedleaves']);
+    Route::get('/employee/appliedleave/print/{id}', ['controller' => EmployerController::class, 'method' => 'printLeave']);
     Route::get('/employee/leavetypes', ['controller' => EmployerController::class, 'method' => 'employeeLeavetypes']);
     Route::get('/employee/leavetypes/index', ['controller' => EmployerController::class, 'method' => 'leavetypes']);
     Route::get('/employee/leavetypes/show/{id}', ['controller' => EmployerController::class, 'method' => 'show']);
     Route::get('/employee/applyleave', ['controller' => EmployerController::class, 'method' => 'employeeApplyleaveForm']);
     Route::post('/employee/applyleave', ['controller' => EmployerController::class, 'method' => 'employeeApplyleave']);
 });
-
-Route::notFound();

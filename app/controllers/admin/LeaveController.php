@@ -2,8 +2,11 @@
 
 namespace app\controllers\admin;
 
+use app\Auth\Auth;
 use app\Responses\View;
 use app\models\AppliedLeave;
+use app\models\User;
+use app\Services\LeaveDocument;
 use app\controllers\Controller;
 
 class LeaveController extends Controller
@@ -22,11 +25,8 @@ class LeaveController extends Controller
     {
         try {
             $itemsPerPage = isset($_GET['perPage']) ? (int) $_GET['perPage'] : 10;
-            if (isset($_GET['search']) && $_GET['search'] === '') {
-                $query = AppliedLeave::model()->paginate($itemsPerPage);
-            } else {
-                $query = AppliedLeave::model()->whereLike(['description' => $_GET['search']])->paginate($itemsPerPage);
-            }
+            $search = $_GET['search'] ?? '';
+            $query = ($search === '' ? AppliedLeave::model() : AppliedLeave::model()->whereLike(['description' => $search]))->paginate($itemsPerPage);
 
             $query['data'] = array_map(function ($leave) {
 
@@ -103,6 +103,11 @@ class LeaveController extends Controller
             $leave = AppliedLeave::model()->find($id);
 
             if ($leave) {
+                $accepted = $data['status'] === 'accepted';
+                if (!$accepted || !$leave->approved_by) {
+                    $leave->approved_by = $accepted ? User::model()->where(['email' => Auth::email()])->get('id')[0]->id : null;
+                    $leave->approved_at = $accepted ? date('Y-m-d H:i:s') : null;
+                }
                 $leave->status = $data['status'];
                 $leave->from_date = $data['from_date'];
                 $leave->to_date = $data['to_date'];
@@ -132,5 +137,13 @@ class LeaveController extends Controller
                 }
             }
         }
+    }
+
+    public function printLeave($id)
+    {
+        $doc = LeaveDocument::for((int) $id)
+            ?? View::redirect('/admin/appliedleaves', 'Only approved leaves have a document', 'warning', 302);
+
+        View::standalone('print.leave', ['doc' => $doc, 'backUrl' => "/admin/appliedleave/show/$id"]);
     }
 }

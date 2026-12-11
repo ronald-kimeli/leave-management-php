@@ -18,3 +18,6 @@ if (PHP_SAPI === 'cli-server') {
 }
 
 require dirname(__DIR__) . '/bootstrap/app.php';
+require dirname(__DIR__) . '/routes/web.php';
+
+app\support\Route::dispatch();

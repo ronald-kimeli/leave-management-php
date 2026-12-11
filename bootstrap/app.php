@@ -1,7 +1,4 @@
 <?php
-// Boots the app. Reached only through public/index.php.
 
+// The one place the class autoloader is loaded; the web entry point and bin/ scripts all start here.
 require_once __DIR__ . '/../vendor/autoload.php';
-
-// Route::get() and friends answer the request as soon as the matching route is registered.
-require __DIR__ . '/../routes/web.php';

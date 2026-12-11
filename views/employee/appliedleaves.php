@@ -26,6 +26,7 @@
                   <th class="column3">From</th>
                   <th class="column4">To</th>
                   <th class="column5">Status</th>
+                  <th class="column6"></th>
                 </tr>
               </thead>
               <tbody>
@@ -58,13 +59,18 @@
                           </div>
                         <?php endif; ?>
                       </td>
+                      <td>
+                        <?php if ($row->status == 'accepted'): ?>
+                          <a href="/employee/appliedleave/print/<?= $row->id; ?>" target="_blank" class="btn btn-sm btn-secondary" title="Print"><i class="bi bi-printer"></i></a>
+                        <?php endif; ?>
+                      </td>
                     </tr>
                     <?php
                   }
                 } else {
                   ?>
                   <tr>
-                    <td colspan="6">No application yet</td>
+                    <td colspan="7">No application yet</td>
                   </tr>
                   <?php
                 }

@@ -21,94 +21,6 @@ html body {
     background-color: var(--app-table-head);
 }
 
-/* Pagination Styling */
-.pagination {
-    margin-top: 20px;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.pagination p {
-    margin: 0;
-}
-
-.pagination .pagination-links {
-    text-align: right;
-}
-
-.pagination button {
-    margin-left: 4px;
-    background-color: var(--app-table-head);
-    border: 1px solid var(--app-border);
-    padding: 8px 12px;
-    cursor: pointer;
-    font-size: 0.875rem;
-}
-
-.pagination button.active {
-    background-color: var(--app-primary);
-    color: #fff;
-    border: 1px solid var(--app-primary);
-}
-
-/* Search Container Styling */
-.search-container {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    margin-bottom: 10px !important;
-    gap: 1rem !important;
-}
-
-.search-container .left {
-    display: flex !important;
-    align-items: center !important;
-}
-
-.search-container .left input[type=text] {
-    padding: 8px !important;
-    width: 100% !important;
-    max-width: 300px !important;
-    border: 1px solid var(--app-border) !important;
-    border-radius: 4px !important;
-}
-
-.search-container .left button {
-    padding: 8px 12px !important;
-    background-color: var(--app-btn) !important;
-    color: #fff !important;
-    border: none !important;
-    border-radius: 4px !important;
-    cursor: pointer !important;
-    margin-left: 5px !important;
-}
-
-/* Loading Overlay Styling */
-.loading-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--app-overlay);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    border-radius: 10px;
-}
-
-.loading-overlay .spinner {
-    border: 4px solid rgba(0, 0, 0, 0.1);
-    border-top: 4px solid var(--app-primary);
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
-}
-
 /* Action Icons Styling (e.g., for delete buttons) */
 .action-icons {
     text-align: center;
@@ -136,59 +48,33 @@ html body {
         right: auto;
         left: 0;
     }
-
-    .pagination {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .pagination .pagination-links {
-        margin-top: 10px;
-    }
-
-    .pagination button {
-        margin-left: 0;
-        margin-bottom: 4px;
-    }
 }
 
-/* Keyframes for Spinner Animation */
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
+.nav-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    width: 100%;
+    height: 3px;
+    background-color: var(--app-primary);
+    transform-origin: left;
+    animation: nav-progress 8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes nav-progress {
+    from {
+        transform: scaleX(0.05);
     }
 
-    100% {
-        transform: rotate(360deg);
+    to {
+        transform: scaleX(0.9);
     }
 }
 
-/* Modal Styling (Bootstrap overrides) */
-.modal-content {
-    border-radius: 8px;
-    padding: 20px;
-}
-
-.modal-header {
-    border-bottom: 1px solid var(--app-border);
-}
-
-.modal-footer {
-    border-top: 1px solid var(--app-border);
-}
-
-.chart-box {
-  position: relative;
-  height: clamp(200px, 40dvh, 300px);
-}
-
-.dash-table th:first-child,
-.dash-table td:first-child {
-  padding-left: 1rem;
-}
-
-.dash-table th:last-child,
-.dash-table td:last-child {
-  padding-right: 1rem;
+@media (prefers-reduced-motion: reduce) {
+    .nav-progress {
+        animation: none;
+        transform: scaleX(0.6);
+    }
 }

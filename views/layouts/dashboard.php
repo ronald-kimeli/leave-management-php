@@ -23,8 +23,9 @@
   <link href="/assets/css/styles.css" rel="stylesheet">
   <link href="/assets/css/sb-admin-2.css" rel="stylesheet">
   <link href="/assets/css/dashboard.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/assets/css/ShimmerDataTable.css" rel="stylesheet">
   <link href="/assets/css/theme.css" rel="stylesheet">
 </head>
 

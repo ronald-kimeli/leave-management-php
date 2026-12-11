@@ -3,6 +3,7 @@
 namespace app\controllers\employee;
 
 use app\Auth\Auth;
+use app\Services\LeaveDocument;
 use app\controllers\Controller;
 use app\models\AppliedLeave;
 use app\models\LeaveType;
@@ -70,11 +71,8 @@ class EmployeeController extends Controller
     {
         try {
             $perPage = isset($_GET['perPage']) ? (int) $_GET['perPage'] : 5;
-            if (isset($_GET['search']) && $_GET['search'] === '') {
-                $query = LeaveType::model()->paginate($perPage);
-            } else {
-                $query = LeaveType::model()->whereLike(['name' => $_GET['search']])->paginate($perPage);
-            }
+            $search = $_GET['search'] ?? '';
+            $query = ($search === '' ? LeaveType::model() : LeaveType::model()->whereLike(['name' => $search]))->paginate($perPage);
 
             $query['data'] = array_map(function ($entity) {
                 return $entity->getAttributes();
@@ -147,6 +145,14 @@ class EmployeeController extends Controller
                 View::redirect('/employee/appliedleaves', $response['message'], "success", 302);
             }
         }
+    }
+
+    public function printLeave($id)
+    {
+        $doc = LeaveDocument::for((int) $id, Auth::email())
+            ?? View::redirect('/employee/appliedleaves', 'Only your approved leaves have a document', 'warning', 302);
+
+        View::standalone('print.leave', ['doc' => $doc, 'backUrl' => '/employee/appliedleaves']);
     }
 
     public function employeeLogout($data)
