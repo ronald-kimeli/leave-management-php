@@ -123,6 +123,14 @@ $migrations = [
             $table->datetime('expires_at'); // last: the builder's date types take no modifiers; the code always sets it
         },
     ],
+    [
+        'id' => '2026_12_12_000001_add_seen_to_appliedleaves',
+        'type' => 'add_columns',
+        'table' => 'appliedleaves',
+        'up' => function ($table) {
+            $table->datetime('seen_at')->nullable()->comments("When the person this leave's current state is for last saw it: an admin for a pending request, the employee for a decision");
+        },
+    ],
 ];
 
 $args = array_slice($argv, 1);

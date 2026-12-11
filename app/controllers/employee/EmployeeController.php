@@ -38,6 +38,8 @@ class EmployeeController extends Controller
 
     public function employeeAppliedleaves()
     {
+        AppliedLeave::markDecisionsSeen(User::model()->where(['email' => Auth::email()])->get('id')[0]->id);
+
         return View::render('employee.appliedleaves', null, 'Appliedleaves', $_SESSION['message'] ?? null, $_SESSION['message_code'] ?? null, 200);
     }
 
