@@ -50,7 +50,7 @@ $(document).ready(function () {
       spinnerContainer.appendChild(loadingSpinner);
     });
 
-    $.ajax({
+    const request = {
       url: url,
       type: 'GET',
       beforeSend: () => {
@@ -85,11 +85,15 @@ $(document).ready(function () {
           callback();
         }
       },
-      error: function (error) {
-        // console.error("Error:", error);
-        window.location.href = '/';
+      error: function (xhr) {
+        if (xhr.status === 404 && xhr.responseText.includes('id="main"')) {
+          request.success(xhr.responseText);
+        } else {
+          window.location.href = '/';
+        }
       },
-    });
+    };
+    $.ajax(request);
   }
 
   // Function to set active sidebar link
