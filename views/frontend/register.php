@@ -70,9 +70,6 @@ $departments = $data ? $data->departments : null;
                                     <a href="#" class="btn btn-google btn-user btn-block">
                                         <i class="fab fa-google fa-fw"></i> Register with Google
                                     </a>
-                                    <a href="#" class="btn btn-facebook btn-user btn-block">
-                                        <i class="fab fa-facebook-f fa-fw"></i> Register with Facebook
-                                    </a>
                                 </form>
                                 <hr>
                                 <div class="text-center">
