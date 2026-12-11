@@ -144,6 +144,6 @@ class LeaveController extends Controller
         $doc = LeaveDocument::for((int) $id)
             ?? View::redirect('/admin/appliedleaves', 'Only approved leaves have a document', 'warning', 302);
 
-        View::standalone('print.leave', ['doc' => $doc, 'backUrl' => "/admin/appliedleave/show/$id"]);
+        return View::render('admin.appliedleaves.certificate', ['doc' => $doc, 'backUrl' => "/admin/appliedleave/show/$id"], $doc['title'] . ' ' . $doc['ref']);
     }
 }

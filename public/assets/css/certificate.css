@@ -1,0 +1,274 @@
+/* The leave certificate: a white A4 sheet inside the dashboard, whatever the theme. Printing hides the dashboard around it. */
+/* The sheet sits on a quiet stage in the card, like a document in a viewer */
+.cert-stage {
+  padding: 1.5rem 1rem 0.5rem;
+  background-color: var(--app-surface-muted);
+}
+
+.cert {
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --brand: #1e3a5f;
+  --ok: #2f6f55;
+  --rule: #d5dbe3;
+  --tint: #f4f6fa;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 210mm);
+  margin: 0 auto 1.5rem;
+  padding: clamp(1rem, 4vw, 16mm) clamp(1rem, 5vw, 18mm) clamp(0.75rem, 3vw, 12mm);
+  border-top: 5mm solid var(--brand);
+  background: #fff;
+  color: var(--ink);
+  font: 10pt/1.5 Inter, system-ui, sans-serif;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  page: cert;
+}
+
+.cert *,
+.cert *::before,
+.cert *::after {
+  box-sizing: border-box;
+}
+
+.cert .head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cert .head img {
+  width: 46px;
+}
+
+.cert .head b {
+  font-size: 12pt;
+  color: var(--brand);
+}
+
+.cert .head small {
+  display: block;
+  color: var(--muted);
+  font-size: 8pt;
+  line-height: 1.4;
+}
+
+.cert .head .r {
+  margin-left: auto;
+  text-align: right;
+}
+
+.cert .head .r span {
+  display: block;
+  color: var(--muted);
+  font-size: 7.5pt;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cert .head .r b {
+  font-size: 13pt;
+  letter-spacing: 1px;
+}
+
+.cert h1 {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 1.6rem 0 1.3rem;
+  color: var(--brand);
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.cert h1::before,
+.cert h1::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+.cert .lede {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--brand);
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 10.5pt;
+  line-height: 1.8;
+}
+
+.cert .lede b {
+  color: var(--brand);
+}
+
+.cert .sec {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.7rem;
+  color: var(--brand);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.cert .sec::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+.cert dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem 1.4rem;
+  margin: 0 0 1.4rem;
+}
+
+.cert dt {
+  color: var(--muted);
+  font-size: 7.5pt;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.cert dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cert .wide {
+  grid-column: 1 / -1;
+}
+
+.cert dd.ok {
+  color: var(--ok);
+}
+
+.cert .sign {
+  display: grid;
+  grid-template-columns: 1fr 46mm 1fr;
+  align-items: end;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
+}
+
+.cert .sign .who {
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--ink);
+}
+
+.cert .sign .who b {
+  display: block;
+}
+
+.cert .sign .who span {
+  display: block;
+  color: var(--muted);
+  font-size: 8pt;
+}
+
+.cert .sign .pad {
+  height: 20mm;
+}
+
+.cert .stamp {
+  display: block;
+  width: 44mm;
+  margin: 0 auto;
+  color: var(--ok);
+  transform: rotate(-6deg);
+}
+
+.cert .note {
+  margin: 1.6rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 7.5pt;
+  text-align: center;
+}
+
+.cert .note b {
+  color: var(--ink);
+}
+
+/* A narrow content area (a phone, a half window): two columns of facts, the signatures stacked */
+@container (max-width: 34rem) {
+  .cert dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cert .sign {
+    grid-template-columns: 1fr;
+  }
+
+  .cert .stamp {
+    order: 3;
+    margin-top: 0.5rem;
+  }
+}
+
+@page cert {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .sb-topnav,
+  #layoutSidenav_nav,
+  #layoutSidenav_content > footer,
+  .cert-page > h4,
+  .cert-page > .breadcrumb,
+  .cert-page .card-header,
+  .alert {
+    display: none !important;
+  }
+
+  body,
+  #layoutSidenav_content,
+  #layoutSidenav_content main {
+    background: #fff !important;
+    min-width: 0 !important;
+  }
+
+  #layoutSidenav_content {
+    margin: 0 !important;
+    padding: 0 !important;
+    top: 0 !important;
+  }
+
+  .cert-page,
+  .cert-stage {
+    padding: 0 !important;
+    background: none !important;
+  }
+
+  .cert-page .card {
+    border: 0;
+    background: none;
+  }
+
+  .cert {
+    width: 210mm;
+    height: 296mm;
+    margin: 0;
+    padding: 16mm 18mm 12mm;
+    box-shadow: none;
+    overflow: hidden;
+  }
+}
