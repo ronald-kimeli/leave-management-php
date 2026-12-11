@@ -348,6 +348,16 @@ body {
   box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4), 0 0 0 1px var(--app-border);
 }
 
+/* Sign-in buttons: no light outline at rest, on hover or after a click; keyboard focus still gets a ring in the theme blue */
+.btn-user {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.btn-user:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(var(--app-link-rgb), 0.45) !important;
+}
+
 /* The illustration panel: a soft tint of the brand blue in light mode, deep navy in dark mode */
 .bg-blue {
   background-color: var(--app-panel) !important;
