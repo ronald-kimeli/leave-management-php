@@ -16,7 +16,7 @@ $leavetype = $data ? $data->leavetype[0] : null;
             <div class="card">
                 <div class="card-header">
                     <h4>Update LType
-                        <a href="/admin/leavetypes" class="btn btn-danger float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
+                        <a href="/admin/leavetypes" class="btn btn-danger btn-back float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left"></i></a>
                     </h4>
                 </div>
                 <div class="card-body">
