@@ -498,17 +498,6 @@ textarea::placeholder {
   font-size: 0.85rem;
 }
 
-.sb-sidenav .sb-sidenav-menu-nested .nav-link.active::before {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: 0.35rem;
-  bottom: 0.35rem;
-  width: 2px;
-  border-radius: 2px;
-  background-color: var(--app-link);
-}
-
 /* Public site: landing sections that hard-code light values. --app-nav is a dark navy in dark mode, so headings use --app-primary */
 .section-bg {
   background-color: var(--app-surface-muted);
