@@ -98,7 +98,6 @@ body {
 }
 
 .sb-topnav .navbar-brand {
-  border-right: 1px solid var(--app-border);
   color: var(--app-text);
   font-weight: 600;
 }
