@@ -1,0 +1,427 @@
+/* ShimmerDataTable — all styling the table/toolbar needs, shipped with the package so a host app has nothing to copy. */
+.shimmer-datatable-wrapper { position: relative; }
+
+/* Search Container Styling */
+.search-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-block-end: 1rem !important; /* the same space under the toolbar as the card leaves above it */
+    gap: 0.5rem 1rem !important;
+}
+
+.search-container .right {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+}
+
+.search-container .left {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.search-container .left input[type=text] {
+    padding: 8px !important;
+    inline-size: 100% !important;
+    max-inline-size: 300px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+}
+
+.search-container .left button {
+    background-color: #007bff !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    margin-inline-start: 5px !important;
+}
+
+/* Loading Overlay Styling — scoped to .shimmer-datatable-wrapper
+   (position:relative, styles.css), NOT the viewport. This used to
+   be `position: fixed` covering the whole screen, so every table
+   fetch (page click, search keystroke) flashed the entire page
+   dark/light — jarring and a real photosensitivity risk. Opacity
+   fades in/out instead of an instant cut, and ShimmerDataTable.js
+   only shows it at all once a request has been pending a beat
+   (see showLoadingOverlay), so fast local responses never flash. */
+.loading-overlay {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    border-radius: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease-in-out, visibility 0s linear 0.15s;
+}
+
+.loading-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.15s ease-in-out;
+}
+
+.loading-overlay .spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-block-start: 4px solid #007bff;
+    border-radius: 50%;
+    inline-size: 50px;
+    block-size: 50px;
+    animation: spin 1s linear infinite;
+}
+
+/* ---- ShimmerDataTable toolbar: fluid at every width, tighter the smaller it gets ---- */
+.shimmer-datatable-wrapper .search-container { gap: .5rem .75rem !important; }
+.shimmer-datatable-wrapper .search-container .left { gap: .5rem; flex: 1 1 320px; min-width: 0; }
+.shimmer-datatable-wrapper .search-container .left .shimmer-search { flex: 0 1 340px; min-width: 0; }
+.shimmer-datatable-wrapper .search-container .left input[type=text] { max-inline-size: none !important; inline-size: 100% !important; }
+.shimmer-datatable-wrapper .search-container .left #searchButton { margin: 0 !important; flex: 0 0 auto; }
+.shimmer-datatable-wrapper .search-container .right { flex: 0 1 auto; }
+.shimmer-datatable-wrapper .shimmer-pdf-menu { min-width: 13rem; max-width: calc(100vw - 1.5rem); }
+.shimmer-datatable-wrapper .shimmer-pdf-menu .form-select { width: 100%; }
+
+@media (max-width: 575.98px) {
+  .shimmer-datatable-wrapper th,
+  .shimmer-datatable-wrapper td { padding: .3rem .4rem !important; }
+}
+
+@media (max-width: 399.98px) {
+  .shimmer-datatable-wrapper .shimmer-perpage label,
+  .shimmer-datatable-wrapper .search-container .left #searchButton { display: none; }
+  .shimmer-datatable-wrapper th,
+  .shimmer-datatable-wrapper td { padding: .25rem .3rem !important; }
+}
+
+/* The clear (×) button inside the search box: an explicit icon that reads on both themes. */
+.shimmer-datatable-wrapper #searchClear {
+  background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23495057'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 0.8em no-repeat;
+  opacity: .75;
+  border: 0;
+}
+.shimmer-datatable-wrapper #searchClear:hover { opacity: 1; }
+[data-bs-theme="dark"] .shimmer-datatable-wrapper #searchClear { filter: invert(1) brightness(1.4); }
+
+/* Export icons keep enough contrast in dark mode. */
+[data-bs-theme="dark"] .shimmer-datatable-wrapper .shimmer-export-group .btn .bi { color: #c9d1d9; }
+
+@media (max-width: 767.98px) {
+  .shimmer-datatable-wrapper .search-container .left .shimmer-search { flex: 1 1 140px; }
+}
+
+/* Beats the generic ".left button" fill above — the clear button is an icon, not a filled button. */
+.shimmer-datatable-wrapper .search-container .left #searchClear {
+  background-color: transparent !important;
+  margin: 0 .6rem 0 0 !important;
+  padding: .3em !important;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: 4px !important;
+}
+.shimmer-datatable-wrapper .search-container .left #searchClear:hover { background-color: rgba(127, 127, 127, .25) !important; }
+
+/* ---- Sticky glass header and scroll box ---------------------------------
+   Rows slide under a translucent, blurred header (same look as the login
+   audit log dialog). The header sticks to the table's own scroll box
+   (.shimmer-scroll, from the max_height / infinite_scroll options). */
+.shimmer-datatable-wrapper .shimmer-scroll {
+  overflow: auto;
+  border-radius: 0.5rem;
+  scrollbar-width: thin;
+}
+.shimmer-datatable-wrapper .shimmer-scroll > table { margin-block-end: 0; }
+.shimmer-datatable-wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  /* Keeps whatever header colour the page's table styling gives it; only adds the frosted blur. */
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+
+/* ==========================================================================================================
+   Everything below used to live in the host app (its theme.css and layout headers). The table owns its own
+   look now; an app restyles it by overriding these variables, not by copying rules.
+   ========================================================================================================== */
+:root {
+  --dt-accent: #4b6ed6;        /* active page, info/primary row buttons, grouped-row bar */
+  --dt-success: #198754;
+  --dt-danger: #dc3545;
+  --dt-surface: var(--app-surface, var(--bs-body-bg, #fff));
+  --dt-surface-2: var(--app-surface-2, var(--bs-tertiary-bg, #f4f6f8));
+  --dt-border: var(--app-border, var(--bs-border-color, rgba(0, 0, 0, .1)));
+  --dt-text: var(--app-text, var(--bs-body-color, #1c1f26));
+  --dt-muted: var(--app-text-muted, var(--bs-secondary-color, #5b6570));
+}
+
+/* ---- header cells ---- */
+.shimmer-datatable-wrapper .table-header th {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+[data-bs-theme="dark"] .shimmer-datatable-wrapper .table-header th,
+[data-bs-theme="dark"] .shimmer-datatable-wrapper .thead-light th {
+  background-color: var(--dt-surface-2) !important;
+  color: var(--dt-muted) !important;
+  border-color: var(--dt-border) !important;
+}
+[data-bs-theme="dark"] .shimmer-datatable-wrapper .loading-overlay { background-color: rgba(0, 0, 0, 0.6); }
+
+/* ---- cells: one line each, cut with an ellipsis (the full text is the cell's tooltip) ---- */
+.shimmer-datatable-wrapper tbody td:not(.text-center) { max-width: 20rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a cell holding a dropdown (the Payslip / Receipt paper-size menu) must not clip it like a text cell does */
+.shimmer-datatable-wrapper tbody td:has(.dropdown-toggle) { overflow: visible; }
+/* several row actions sit side by side on one line, not stacked */
+.shimmer-datatable-wrapper td:has(> .btn) { white-space: nowrap; }
+
+/* ---- row actions: soft, icon-led pills instead of loud solid blocks ---- */
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle) {
+  --pill: var(--bs-secondary-color, #6c757d);
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .22rem .65rem; border: 1px solid color-mix(in srgb, var(--pill) 35%, transparent);
+  border-radius: 999px; font-weight: 500; font-size: .78rem; line-height: 1.3;
+  color: var(--pill); background: color-mix(in srgb, var(--pill) 12%, transparent);
+  transition: background .15s, color .15s, transform .15s;
+}
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle):hover { color: #fff; background: var(--pill); transform: translateY(-1px); }
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-info,
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-primary,
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-warning { --pill: var(--dt-accent); }
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-danger { --pill: var(--dt-danger); }
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-success { --pill: var(--dt-success); }
+.shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle) i { font-size: .85em; } /* real icon elements (bi bi-eye ...): the user's original icons, drawn by bootstrap-icons itself, never by a ::before on the button */
+
+/* ---- footer: "Showing …" and the page buttons ---- */
+.shimmer-datatable-wrapper .pagination {
+  margin-block-start: 6px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.shimmer-datatable-wrapper .pagination p { margin: 0; }
+.shimmer-datatable-wrapper .pagination .pagination-links { text-align: end; }
+.shimmer-datatable-wrapper .pagination button {
+  float: center;
+  background-color: #f2f2f2;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.shimmer-datatable-wrapper .pagination button.active,
+.shimmer-datatable-wrapper .pagination-links button.active,
+.shimmer-datatable-wrapper .pagination .page-item.active button {
+  background-color: var(--dt-accent);
+  color: #fff;
+  font-weight: bold;
+  border: 1px solid var(--dt-accent);
+}
+[data-bs-theme="dark"] .shimmer-datatable-wrapper .pagination button {
+  background-color: var(--dt-surface-2);
+  border: 1px solid var(--dt-border);
+  color: var(--dt-text);
+}
+[data-bs-theme="dark"] .shimmer-datatable-wrapper .pagination button.active,
+[data-bs-theme="dark"] .shimmer-datatable-wrapper .pagination .page-item.active button {
+  background-color: var(--dt-accent);
+  border-color: var(--dt-accent);
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .shimmer-datatable-wrapper .pagination { margin-block-start: 20px; }
+  .shimmer-datatable-wrapper .pagination .pagination-links { margin-block-start: 10px; }
+  .shimmer-datatable-wrapper .pagination button { margin-inline-start: 0; margin-block-end: 4px; }
+}
+
+/* ---- grouped rows (options: groupable): only the opened row is marked, with a soft tint ---- */
+tr.group-open > td { background-color: color-mix(in srgb, var(--dt-accent) 10%, transparent) !important; }
+
+/* Rows below the fold are not laid out or painted until they scroll near the viewport (native virtualisation). */
+.shimmer-datatable-wrapper tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 48px;
+}
+
+/* no spinner: while rows load the table just dims a little, so nothing blinks over it */
+.loading-overlay .spinner { display: none; }
+.loading-overlay, [data-bs-theme="dark"] .shimmer-datatable-wrapper .loading-overlay { background-color: transparent; backdrop-filter: none; pointer-events: none; }
+.shimmer-datatable-wrapper:has(.loading-overlay.show) table { opacity: .6; transition: opacity .15s; }
+
+/* Row windowing (very large pages): the spacer rows that hold the height of the rows not in the page take no part in the look. */
+.shimmer-datatable-wrapper tr.shimmer-vspacer > td { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+.shimmer-datatable-wrapper .table-hover > tbody > tr.shimmer-vspacer:hover > * { background: transparent !important; --bs-table-accent-bg: transparent; }
+
+/* ---- Trimmed text cells ---------------------------------------------------
+   One line, cut by the cell's width with an ellipsis (not at a fixed number of characters, which left wide columns
+   half empty). The full text is the tooltip; a click opens it in a popover (see the end of ShimmerDataTable.js). */
+.shimmer-datatable-wrapper .sdt-trim {
+  display: block;
+  max-width: clamp(14rem, 38vw, 46rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shimmer-datatable-wrapper .sdt-trim.is-clipped { cursor: pointer; }
+.shimmer-datatable-wrapper .sdt-trim:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; border-radius: 2px; }
+.sdt-trim-pop {
+  position: fixed;
+  z-index: 2000;
+  max-width: min(32rem, calc(100vw - 16px));
+  max-height: 50vh;
+  max-height: 50dvh;
+  overflow: auto;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The not-yet-loaded stretch of a long infinite list (older pages trimmed away): a faint row pattern while it loads,
+   not a blank gap under the header. */
+.shimmer-datatable-wrapper td.shimmer-top-spacer {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 20px, var(--bs-tertiary-bg) 20px, var(--bs-tertiary-bg) 36px, transparent 36px, transparent 60px);
+  opacity: 0.7;
+}
+
+
+
+/* Row actions: one row of buttons at every width, just as on a big screen (no menu, no stacking). On a phone the table scrolls sideways to
+   reach them, and each button is a comfortable finger target. */
+.shimmer-datatable-wrapper td.sdt-actions { white-space: nowrap; }
+.shimmer-datatable-wrapper td.sdt-actions > div { flex-wrap: nowrap !important; justify-content: center; }
+@media (max-width: 767.98px) {
+  .shimmer-datatable-wrapper td.sdt-actions > div { gap: .25rem !important; }
+  .shimmer-datatable-wrapper td.sdt-actions .btn.btn-sm:not(.group-expand-toggle) { min-block-size: 1.8rem; display: inline-flex; align-items: center; justify-content: center; gap: .2rem; padding: .12rem .38rem !important; font-size: .78rem; }
+}
+
+
+/* Only the table swipes sideways. The toolbar (page size, search, export, "+") and the pagination stay put: the table sits in its own horizontal
+   scroller, and the page's .table-responsive card (which used to scroll everything inside it) no longer does. A table with a max-height already
+   has its own scroll box (.shimmer-scroll), which scrolls both ways. */
+.shimmer-datatable-wrapper .sdt-x-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-inline-size: 100%; }
+.shimmer-datatable-wrapper .sdt-x-scroll > table { margin-block-end: 0; }
+.table-responsive:has(.shimmer-datatable-wrapper) { overflow-x: visible; }
+
+/* Small screens: the toolbar is the desktop one, only smaller. Search row first; under it the export group (CSV | Excel | PDF, joined, with
+   their labels) at the start and the "+" (or a labelled button) at the end. Everything is one height. */
+@media (max-width: 767.98px) {
+  .shimmer-datatable-wrapper .search-container { --sdt-h: 1.875rem; }
+  .shimmer-datatable-wrapper .search-container .left { flex: 1 1 100%; }
+  .shimmer-datatable-wrapper .search-container .right { flex: 1 1 100%; flex-wrap: nowrap !important; justify-content: space-between !important; align-items: center !important; gap: .5rem !important; }
+  .shimmer-datatable-wrapper .shimmer-export-group { flex: 0 0 auto; inline-size: auto; }
+  .shimmer-datatable-wrapper .search-container .right > :not(.shimmer-export-group) { flex: 0 0 auto; margin-inline-start: auto; }
+  .shimmer-datatable-wrapper .search-container .left select,
+  .shimmer-datatable-wrapper .search-container .left input[type=text],
+  .shimmer-datatable-wrapper .search-container .right .btn {
+    block-size: var(--sdt-h) !important; min-block-size: var(--sdt-h) !important; line-height: 1 !important; font-size: .75rem !important;
+  }
+  .shimmer-datatable-wrapper .search-container .left select { padding-block: 0 !important; }
+  .shimmer-datatable-wrapper .search-container .left input[type=text] { padding: 0 .6rem !important; }
+  .shimmer-datatable-wrapper .search-container .right .btn { padding: 0 .55rem !important; display: inline-flex; align-items: center; justify-content: center; gap: .25rem; white-space: nowrap; }
+  .shimmer-datatable-wrapper .search-container .right .btn .bi { font-size: .8rem; }
+  .shimmer-datatable-wrapper .shimmer-export-group .btn > span { display: inline !important; }
+  /* an icon-only button (the "+") is a square of the same height */
+  .shimmer-datatable-wrapper .search-container .right .btn[aria-label]:not(:has(span)):not(.dropdown-toggle) { inline-size: var(--sdt-h); padding: 0 !important; }
+  /* a labelled button keeps its label inside itself, and shrinks (trimmed) before it would ever push past the card */
+  .shimmer-datatable-wrapper .search-container .right > * { min-inline-size: 0; max-inline-size: 100%; }
+  .shimmer-datatable-wrapper .search-container .right > .btn { overflow: hidden; text-overflow: ellipsis; }
+  .shimmer-datatable-wrapper .shimmer-pdf-menu .btn { inline-size: 100%; block-size: auto !important; padding: .3rem .6rem !important; }
+}
+
+/* Pagination links: one joined bar (‹‹ first, ‹ previous, numbers, › next, ›› last). Only the list of links is styled here: the row that
+   holds "Showing x to y" on the left and the links on the right (#paginationSection, which also carries the class "pagination") is left as it was. */
+.shimmer-datatable-wrapper .pagination-links ul.pagination { flex-wrap: nowrap; margin: 0; gap: 0; }
+.shimmer-datatable-wrapper .pagination-links .page-item + .page-item .page-link { margin-inline-start: -1px; }
+.shimmer-datatable-wrapper .pagination-links .page-link { min-inline-size: 2.4rem; text-align: center; padding: 8px 12px; border-radius: 0; }
+.shimmer-datatable-wrapper .pagination-links .pg-far { letter-spacing: -.08em; padding-inline-end: .08em; font-weight: 600; }
+.shimmer-datatable-wrapper .pagination-links .pg-gap .page-link { opacity: 1; cursor: default; }
+/* The pagination row has the same space above it (to the table) as below it (to the card's edge). */
+.shimmer-datatable-wrapper #paginationSection { margin-block: 1rem 0; }
+@media (max-width: 575.98px) { .shimmer-datatable-wrapper #paginationSection { margin-block: .75rem 0; } }
+
+/* Phone: "Showing x to y" on its own line, then ONE row of links: first, previous, the three pages near you, next, last. The "…" and the
+   last three are left out (the last-page arrow gets you there). Every cell is 40px high and equally wide; a very long page number is trimmed
+   rather than pushing the row off the screen. */
+@media (max-width: 575.98px) {
+  .shimmer-datatable-wrapper #paginationSection { flex-direction: column; align-items: stretch; gap: .5rem; text-align: center; }
+  .shimmer-datatable-wrapper #paginationSection > div { inline-size: 100%; }
+  .shimmer-datatable-wrapper #paginationSection > div:has(.pagination-links:empty) { display: none !important; }
+  .shimmer-datatable-wrapper #paginationSection .pagination-links { margin: 0; text-align: center; flex: 1 1 100%; inline-size: 100%; }
+  .shimmer-datatable-wrapper .pagination-links ul.pagination { flex-wrap: nowrap; justify-content: center; inline-size: 100%; }
+  .shimmer-datatable-wrapper .pagination-links .page-item { flex: 1 1 0; min-inline-size: 0; }
+  .shimmer-datatable-wrapper .pagination-links .page-item:is(.pg-tail, .pg-gap) { display: none; }
+  .shimmer-datatable-wrapper .pagination-links .page-link {
+    inline-size: 100%; min-inline-size: 0; block-size: 2.5rem; padding: 0 .15rem; font-size: .85rem; margin-block-end: 0 !important;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+}
+
+/* Phones: cards are padded .75rem, so the toolbar keeps that same space under it. */
+@media (max-width: 767.98px) { .shimmer-datatable-wrapper .search-container { margin-block-end: .75rem !important; } }
+
+/* The standard header, on every table and every screen: page size + search, then the export group, then the add button. The right-hand box
+   dissolves into the toolbar's own wrapping row, so whatever does not fit moves to the next line instead of overflowing; and anything extra a
+   page adds (a menu such as "Claim form") always starts a line of its own under the header, at the end. */
+.shimmer-datatable-wrapper .search-container { justify-content: flex-end !important; }
+.shimmer-datatable-wrapper .search-container > .right { display: contents !important; }
+.shimmer-datatable-wrapper .search-container > .right > * { flex: 0 0 auto; margin-inline-end: 0 !important; }
+.shimmer-datatable-wrapper .search-container:has(> .right > :is(.btn-group:not(.shimmer-export-group), .dropdown, form, .sdt-extra))::after { content: ""; flex: 0 0 100%; order: 4; margin-block-start: calc(-1 * .5rem); }
+.shimmer-datatable-wrapper .search-container > .right > :is(.btn-group:not(.shimmer-export-group), .dropdown, form, .sdt-extra) { order: 5; margin-inline-start: 0 !important; }
+
+/* Phones: an add button that carries a label ("New settlement") is too wide to share the export row, so it takes the next line, at the end.
+   The icon-only "+" stays where it is. */
+@media (max-width: 767.98px) {
+  .shimmer-datatable-wrapper .search-container:has(> .right > .btn:not([aria-label]))::after { content: ""; flex: 0 0 100%; order: 4; margin-block-start: calc(-1 * .5rem); }
+  .shimmer-datatable-wrapper .search-container > .right > .btn:not([aria-label]) { order: 5; margin-inline-start: auto !important; }
+}
+@media (max-width: 767.98px) {
+  /* the export group always starts its row, whatever else is (or is not) beside it */
+  .shimmer-datatable-wrapper .search-container > .right > .shimmer-export-group { margin-inline-end: auto !important; }
+}
+
+/* Grouped rows. The arrow's whole cell opens and closes the group (a comfortable target, not a 20px arrow), an open group and the
+   rows under it are marked with the accent down the left edge so it is clear where the group ends, and a long group ends with a
+   "Hide these entries" line. */
+.shimmer-datatable-wrapper td.sdt-group-cell { cursor: pointer; padding: 0 !important; }
+.shimmer-datatable-wrapper td.sdt-group-cell .group-expand-toggle { min-block-size: 2.5rem; min-inline-size: 3.25rem; padding-inline: .5rem !important; justify-content: center; border-radius: .5rem; }
+.shimmer-datatable-wrapper td.sdt-group-cell:hover .group-expand-toggle { background: color-mix(in srgb, var(--dt-accent) 14%, transparent); }
+.shimmer-datatable-wrapper tr.group-open > td:first-child,
+.shimmer-datatable-wrapper tr.group-detail-row > td:first-child { box-shadow: inset 3px 0 0 var(--dt-accent); }
+.shimmer-datatable-wrapper tr.group-detail-row > td { background-color: color-mix(in srgb, var(--dt-accent) 4%, transparent) !important; }
+.shimmer-datatable-wrapper tr.group-detail-end > td { padding-block: .15rem !important; }
+
+/* Every pagination link is the same height: the arrow links (‹‹ ‹ › ››) stretch to the height of the numbers beside them and
+   centre their arrows, instead of sitting shorter. */
+.shimmer-datatable-wrapper .pagination-links ul.pagination { align-items: stretch; }
+.shimmer-datatable-wrapper .pagination-links .page-item { display: flex; }
+.shimmer-datatable-wrapper .pagination-links .page-link { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-block-size: 2.4rem; line-height: 1.2; }
+.shimmer-datatable-wrapper .pagination-links .pg-far { line-height: 1; }
+
+/* PDF options: directly under the PDF button, right edges together; on a phone the panel never leaves the screen. */
+.shimmer-datatable-wrapper .btn-group:has(> .shimmer-pdf-menu) { position: relative; }
+.shimmer-datatable-wrapper .shimmer-pdf-menu.show { position: absolute !important; inset: 100% 0 auto auto !important; transform: none !important; margin: .35rem 0 0 !important; z-index: 1060; }
+/* On a narrow screen the export buttons sit at the start of their line, so the panel hangs from the start of the group instead
+   (right-aligned to the PDF button it would run off the left edge). */
+@media (max-width: 767.98px) {
+  .shimmer-datatable-wrapper .shimmer-export-group { position: relative; }
+  .shimmer-datatable-wrapper .shimmer-export-group .btn-group:has(> .shimmer-pdf-menu) { position: static; }
+  .shimmer-datatable-wrapper .shimmer-pdf-menu.show { inset: 100% auto auto 0 !important; }
+}

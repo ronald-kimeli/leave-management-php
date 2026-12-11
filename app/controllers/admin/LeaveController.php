@@ -25,11 +25,8 @@ class LeaveController extends Controller
     {
         try {
             $itemsPerPage = isset($_GET['perPage']) ? (int) $_GET['perPage'] : 10;
-            if (isset($_GET['search']) && $_GET['search'] === '') {
-                $query = AppliedLeave::model()->paginate($itemsPerPage);
-            } else {
-                $query = AppliedLeave::model()->whereLike(['description' => $_GET['search']])->paginate($itemsPerPage);
-            }
+            $search = $_GET['search'] ?? '';
+            $query = ($search === '' ? AppliedLeave::model() : AppliedLeave::model()->whereLike(['description' => $search]))->paginate($itemsPerPage);
 
             $query['data'] = array_map(function ($leave) {
 

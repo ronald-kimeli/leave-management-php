@@ -5,7 +5,7 @@ $href = fn(string $path) => "/$role/$path";
 $under = fn(array $stems) => array_filter($stems, fn($s) => str_starts_with($current, "/$role/$s")) !== [];
 ?>
 <div id="layoutSidenav_nav">
-    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+    <nav class="sb-sidenav accordion" id="sidenavAccordion">
         <div class="sb-sidenav-menu">
             <div class="nav">
                 <div class="sb-sidenav-menu-heading">MENU</div>
