@@ -561,9 +561,16 @@ textarea::placeholder {
   padding: 0.65rem 1rem;
 }
 
-/* Back: the red button is wide with softly rounded corners, and the arrow is a plain one */
-.btn-back {
+/* Header buttons (Back, Print): one size, wide with softly rounded corners, side by side they line up */
+.btn-back,
+.btn-print {
   padding: 0.3rem 1.25rem;
   border-radius: 0.4rem;
   line-height: 1.4;
+}
+
+/* Outlined buttons: Bootstrap's grey text and border sit at 4:1 on a dark page and are faint on a light one, so they take the palette's text and muted colours */
+.btn-outline-secondary {
+  --bs-btn-color: var(--app-text);
+  --bs-btn-border-color: var(--app-text-muted);
 }
