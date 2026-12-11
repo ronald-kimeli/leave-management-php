@@ -1,9 +1,5 @@
-<div class="container">
-    <div class="row">
-        <h4>404 Not Found
-            <a id="iconLink1" href="/" class="nav-link"><i class="bi bi-cloud-arrow-down bg-dark"></i>Back
-                Home
-            </a>
-        </h4>
-    </div>
+<div class="container-fluid px-4 py-5 my-5 text-center">
+  <h1 class="display-3 fw-bold">404</h1>
+  <p class="text-muted mb-4">That page does not exist.</p>
+  <a href="<?= htmlspecialchars($data->home) ?>" class="btn btn-danger" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
 </div>

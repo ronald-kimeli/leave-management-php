@@ -24,11 +24,8 @@ class EmployeeController extends Controller
         try {
             $itemsPerPage = isset($_GET['perPage']) ? (int) $_GET['perPage'] : 10;
 
-            if (isset($_GET['search']) && $_GET['search'] === '') {
-                $query = User::model()->paginate($itemsPerPage);
-            } else {
-                $query = User::model()->whereLike(['name' => $_GET['search']])->paginate($itemsPerPage);
-            }
+            $search = $_GET['search'] ?? '';
+            $query = ($search === '' ? User::model() : User::model()->whereLike(['first_name' => $search]))->paginate($itemsPerPage);
 
             $query['data'] = array_map(function ($employee) {
 

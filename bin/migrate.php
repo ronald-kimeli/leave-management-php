@@ -1,7 +1,6 @@
 <?php
 
-// Autoload classes
-require_once __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../bootstrap/app.php';
 
 use app\database\Migration;
 

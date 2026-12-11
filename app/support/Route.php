@@ -2,6 +2,7 @@
 
 namespace app\support;
 
+use app\controllers\ErrorController;
 use app\Responses\View;
 
 class Route
@@ -46,16 +47,12 @@ class Route
         return new static();
     }
 
-    public static function middleware($middleware): void
-    {
-        self::$middleware[] = $middleware;
-    }
-
-    /** Routes registered inside the callback also get any middleware added there; it is dropped again afterwards. */
-    public static function group(callable $callback)
+    /** Routes registered inside the callback run behind the middleware; it is dropped again afterwards. */
+    public static function middleware(string|object $middleware, callable $routes): void
     {
         $outer = self::$middleware;
-        $callback();
+        self::$middleware[] = $middleware;
+        $routes();
         self::$middleware = $outer;
     }
 
@@ -92,9 +89,7 @@ class Route
     /** Called after every route is registered: nothing matched, so answer 404. */
     public static function notFound(): void
     {
-        http_response_code(404);
-        $page = View::render('frontend.404', null, 'Page not found', null, null, 404);
-        self::forwardViewToIndex($page, $_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
+        self::forwardViewToIndex((new ErrorController())->notFound(), $_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
     }
 
     private static function runMiddleware(array $stack, string $path, string $method): void
