@@ -152,7 +152,7 @@ class EmployeeController extends Controller
         $doc = LeaveDocument::for((int) $id, Auth::email())
             ?? View::redirect('/employee/appliedleaves', 'Only your approved leaves have a document', 'warning', 302);
 
-        View::standalone('print.leave', ['doc' => $doc, 'backUrl' => '/employee/appliedleaves']);
+        return View::render('employee.certificate', ['doc' => $doc, 'backUrl' => '/employee/appliedleaves'], $doc['title'] . ' ' . $doc['ref']);
     }
 
     public function employeeLogout($data)

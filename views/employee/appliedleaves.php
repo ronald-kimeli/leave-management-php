@@ -61,7 +61,7 @@
                       </td>
                       <td>
                         <?php if ($row->status == 'accepted'): ?>
-                          <a href="/employee/appliedleave/print/<?= $row->id; ?>" target="_blank" class="btn btn-sm btn-secondary" title="Print"><i class="bi bi-printer"></i></a>
+                          <a href="/employee/appliedleave/print/<?= $row->id; ?>" class="btn btn-sm btn-secondary" title="Print"><i class="bi bi-printer"></i></a>
                         <?php endif; ?>
                       </td>
                     </tr>
