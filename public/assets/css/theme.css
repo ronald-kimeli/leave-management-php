@@ -156,6 +156,11 @@ body {
   opacity: 1;
 }
 
+/* Until the first rows arrive the card keeps its height, so the page does not collapse to a header and spring back */
+.shimmer-datatable-wrapper:not(:has(#dynamicTableBody > tr)) {
+  min-height: 60vh;
+}
+
 .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-info,
 .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-warning {
   --pill: var(--app-link);
