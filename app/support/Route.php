@@ -20,31 +20,30 @@ class Route
     /** Middleware that belongs to each route: [method][path] => list. */
     protected static $routeMiddleware = [];
 
-    public static function get(string $path, array $handler)
+    public static function get(string $path, array $handler): void
     {
-        return self::add('GET', $path, $handler);
+        self::add('GET', $path, $handler);
     }
 
-    public static function post(string $path, array $handler)
+    public static function post(string $path, array $handler): void
     {
-        return self::add('POST', $path, $handler);
+        self::add('POST', $path, $handler);
     }
 
-    public static function put(string $path, array $handler)
+    public static function put(string $path, array $handler): void
     {
-        return self::add('PUT', $path, $handler);
+        self::add('PUT', $path, $handler);
     }
 
-    public static function delete(string $path, array $handler)
+    public static function delete(string $path, array $handler): void
     {
-        return self::add('DELETE', $path, $handler);
+        self::add('DELETE', $path, $handler);
     }
 
-    private static function add(string $method, string $path, array $handler)
+    private static function add(string $method, string $path, array $handler): void
     {
         self::$routes[$method][$path] = $handler;
         self::$routeMiddleware[$method][$path] = self::$middleware;
-        return new static();
     }
 
     /** Routes registered inside the callback run behind the middleware; it is dropped again afterwards. */
@@ -56,12 +55,8 @@ class Route
         self::$middleware = $outer;
     }
 
-    public function __construct()
-    {
-        $this->handleRequest();
-    }
-
-    protected function handleRequest()
+    /** Called once, after all routes are registered: runs the route that matches the request, or answers 404. */
+    public static function dispatch(): void
     {
         $parsed_url = parse_url($_SERVER['REQUEST_URI']);
         $path = $parsed_url['path'];
@@ -70,7 +65,7 @@ class Route
         $request_method = isset($_POST['_method']) ? strtoupper($_POST['_method']) : $_SERVER['REQUEST_METHOD'];
 
         if (!isset(self::$routes[$request_method])) {
-            self::showErrorPage(404);
+            self::notFound();
             return;
         }
 
@@ -84,10 +79,11 @@ class Route
             self::executeRoute($handler, $params, $query_params, $path, $request_method);
             return;
         }
+
+        self::notFound();
     }
 
-    /** Called after every route is registered: nothing matched, so answer 404. */
-    public static function notFound(): void
+    private static function notFound(): void
     {
         self::forwardViewToIndex((new ErrorController())->notFound(), $_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
     }

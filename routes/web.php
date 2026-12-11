@@ -98,5 +98,3 @@ Route::middleware(SessionAuthMiddleware::class, function () {
     Route::get('/employee/applyleave', ['controller' => EmployerController::class, 'method' => 'employeeApplyleaveForm']);
     Route::post('/employee/applyleave', ['controller' => EmployerController::class, 'method' => 'employeeApplyleave']);
 });
-
-Route::notFound();
