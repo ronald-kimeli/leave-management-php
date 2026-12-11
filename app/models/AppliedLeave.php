@@ -30,6 +30,12 @@ class AppliedLeave extends BaseModel
         return $this->belongsTo(LeaveType::class, 'leavetype_id');
     }
 
+    /** The word shown for a stored status: an accepted leave is called approved. */
+    public static function label(string $status): string
+    {
+        return ucfirst($status === 'accepted' ? 'approved' : $status);
+    }
+
     public function totalDays(): int
     {
         return (new \DateTime($this->from_date))->diff(new \DateTime($this->to_date))->days + 1;

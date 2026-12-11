@@ -8,7 +8,11 @@ $table = [
         ['key' => 'leavetype.name', 'label' => 'Leave Type'],
         ['key' => 'description', 'label' => 'Description', 'truncate' => true],
         ['key' => 'status', 'label' => 'Status', 'render' => 'status-pill'],
+        ['key' => 'actions', 'label' => 'Actions', 'render' => 'row-actions', 'buttons' => [
+            ['icon' => 'eye', 'tone' => 'info', 'text' => 'View', 'url' => '/admin/appliedleave/show/'],
+            ['icon' => 'pencil-square', 'tone' => 'warning', 'text' => 'Edit', 'url' => '/admin/appliedleave/update/'],
+            ['icon' => 'printer', 'tone' => 'secondary', 'text' => 'Print', 'url' => '/admin/appliedleave/print/', 'only' => ['status' => 'accepted']],
+        ]],
     ],
-    'links' => ['show' => '/admin/appliedleave/show/', 'update' => '/admin/appliedleave/update/'],
 ];
 require __DIR__ . '/../../partials/datatable.php';

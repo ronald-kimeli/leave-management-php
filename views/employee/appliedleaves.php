@@ -50,7 +50,7 @@
                         <?php elseif ($row->status == 'accepted'): ?>
                           <div class="alert alert-success d-flex align-items-center m-0" role="alert">
                             <i class="bi bi-check-circle-fill me-2" style="font-size: 1.25rem;"></i>
-                            <div>Accepted</div>
+                            <div>Approved</div>
                           </div>
                         <?php elseif ($row->status == 'rejected'): ?>
                           <div class="alert alert-danger d-flex align-items-center m-0" role="alert">

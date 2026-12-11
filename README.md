@@ -1,6 +1,6 @@
 # Leave Management System
 
-Leave requests without spreadsheets or email chains. An employee applies in a few clicks, an administrator decides in one, and every accepted leave becomes a printable certificate with your letterhead on it.
+Leave requests without spreadsheets or email chains. An employee applies in a few clicks, an administrator decides in one, and every approved leave becomes a printable certificate with your letterhead on it.
 
 <img width="100%" alt="Administrator dashboard" src="public/images/dashboard.webp">
 
@@ -11,15 +11,15 @@ Plain PHP 8.5 (OOP, MVC), MySQL/MariaDB through PDO, jQuery and Bootstrap. No fr
 ```mermaid
 flowchart LR
     A[Employee applies] --> B{Pending}
-    B -->|Admin accepts| C[Accepted]
+    B -->|Admin approves| C[Approved]
     B -->|Admin rejects| D[Rejected]
     C --> E[Certificate to print]
 ```
 
 1. **Apply.** The employee picks a leave type and dates and gives a reason.
 2. **Review.** The request reaches the administrator's bell and dashboard as *pending*.
-3. **Decide.** The administrator accepts or rejects it. An acceptance records who approved it and when; the employee's bell tells them it was decided.
-4. **Print.** An accepted leave has a certificate with the letterhead, reference number, approval seal and signature blocks you set once under **Settings**. Nothing on it can be edited: every date and name comes from the saved record. A leave that was not accepted has no certificate.
+3. **Decide.** The administrator approves or rejects it. An approval records who approved it and when; the employee's bell tells them it was decided.
+4. **Print.** An approved leave has a certificate with the letterhead, reference number, approval stamp and signature blocks you set once under **Settings**. Nothing on it can be edited: every date and name comes from the saved record. A leave that was not accepted has no certificate.
 
 Under the hood:
 
@@ -117,7 +117,7 @@ erDiagram
 
 **Employees**
 - Apply for leave: choose a leave type and dates, add a reason.
-- Follow each request as pending, accepted or rejected, and print the certificate of an accepted one.
+- Follow each request as pending, approved or rejected, and print the certificate of an approved one, from the list or the leave's page.
 - Dashboard with their requests, days taken this year, who is on leave today and a calendar.
 - Bell notification showing how many of their requests have been decided.
 - See their department and every leave type with its description.
@@ -125,8 +125,8 @@ erDiagram
 
 **Administrators**
 - Create, edit and delete employees, departments and leave types.
-- Review each request and accept or reject it, with remaining days recorded.
-- Dashboard with organisation totals, requests by status, accepted days by month and how many are out today.
+- Review each request and approve or reject it, with remaining days recorded.
+- Dashboard with organisation totals, requests by status, approved days by month and how many are out today.
 - Bell notification showing how many requests are waiting for a decision.
 - **Settings**: organisation name, address, contact details, logo, reference prefix and number length, certificate title and footer. Set once, used on every certificate.
 

@@ -69,7 +69,7 @@ $expired = $data->expired;
               <div class="col-md-6 mb-3">
                 <label>Status</label>
                 <input type="text" class="form-control" 
-                  value="<?= htmlspecialchars(ucfirst($appliedleave->status)); ?>" 
+                  value="<?= htmlspecialchars(\app\models\AppliedLeave::label($appliedleave->status)); ?>" 
                   disabled>
               </div>
               <?php if ($appliedleave->status === 'accepted'): ?>
