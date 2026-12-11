@@ -2,8 +2,7 @@
 
 use app\database\Seeder;
 
-// Autoload classes
-require_once __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../bootstrap/app.php';
 
 $seeder = new Seeder();
 // $seeder->seedAll();
