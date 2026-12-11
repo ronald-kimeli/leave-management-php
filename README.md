@@ -45,14 +45,14 @@ You need PHP 8.5 or newer, MySQL or MariaDB, and Composer. Email is optional. Th
 
    Fill in `host`, `from`, `username` and `password` for your SMTP provider.
 
-4. **Create the tables, then add demo data.** Press Enter to accept each prompt (the default answer is yes).
+4. **Create the tables, then add demo data.**
 
    ```bash
    php bin/migrate.php          # all tables, or: php bin/migrate.php users
    php bin/seed.php             # 20 fake records per table plus the demo accounts
    ```
 
-   > `bin/migrate.php` records what has run in a `migrations` table, so re-running only applies new entries. `php bin/migrate.php --fresh` drops every table in the database; never point it at a database that holds other data.
+   > `bin/migrate.php` records what has run in a `migrations` table, so re-running only applies new entries: run it again after pulling a change that adds one. `php bin/migrate.php --fresh` drops every table in the database; never point it at a database that holds other data.
 
 5. **Run it** from the project root.
 
@@ -83,9 +83,9 @@ flowchart LR
 ```
 
 1. **Apply.** The employee picks a leave type and dates and gives a reason.
-2. **Review.** The request reaches the administrator's bell and dashboard as *pending*.
-3. **Decide.** The administrator approves or rejects it. An approval records who approved it and when; the employee's bell tells them it was decided.
-4. **Print.** An approved leave has a certificate with the letterhead, reference number, approval stamp and signature blocks you set once under **Settings**. Nothing on it can be edited: every date and name comes from the saved record. A leave that was not accepted has no certificate.
+2. **Review.** The request reaches the administrator's bell and dashboard as *pending*; opening it takes it off the bell.
+3. **Decide.** The administrator approves or rejects it. An approval records who approved it and when; the employee's bell tells them it was decided, until they open their list.
+4. **Print.** An approved leave has a certificate, opened inside the dashboard, with the letterhead, reference number, approval stamp and signature blocks you set once under **Settings**. **Print** gives one A4 page with only the sheet on it. Nothing on it can be edited: every date and name comes from the saved record. A leave that was not accepted has no certificate.
 
 <details>
 <summary><b>Under the hood</b></summary>
@@ -94,7 +94,7 @@ flowchart LR
 - **MVC.** Controllers in `app/controllers` return `View::render('admin.employees.index', ...)`. Models in `app/models` extend a small query builder, `BaseModel`, over PDO. A controller can also return `View::json([...])` or an array, and any page answers `Accept: application/json` with JSON.
 - **Layouts and partials.** `views/layouts/` holds the page shells: `dashboard` (both panels), `auth` (sign-in, register, reset) and `landing` (the public home). Their fragments live in `views/partials/`. `Controller::shell()` supplies the menu (`config/menu.php`), bell counts and user name, so views never query the database.
 - **Lists.** Every list page is one config array handed to `views/partials/datatable.php`, which renders the search box, page-size picker, table and delete dialog. The rows come from the vendored ShimmerDataTable script and a JSON endpoint.
-- **Services.** `LeaveInsights` computes the dashboard figures, `LeaveDocument` reads the certificate in one query, and `Settings` holds the letterhead.
+- **Services.** `LeaveInsights` computes the dashboard figures, `LeaveDocument` reads the certificate in one query, and `Settings` holds the letterhead. The certificate is an ordinary dashboard page: `views/partials/certificate.php` and `public/assets/css/certificate.css`, shared by both panels.
 - **Database tooling.** `bin/migrate.php` builds tables from blueprints in `app/database`; `bin/seed.php` fills them with demo data.
 
 </details>
@@ -111,9 +111,9 @@ flowchart LR
 
 **Employees**
 - Apply for leave: choose a leave type and dates, add a reason.
-- Follow each request as pending, approved or rejected, and print the certificate of an approved one, from the list or the leave's page.
+- Follow each request as pending, approved or rejected in a searchable list, and print the certificate of an approved one from it.
 - Dashboard with their requests, days taken this year, who is on leave today and a calendar.
-- Bell notification showing how many of their requests have been decided.
+- Bell notification counting the decisions they have not looked at yet; opening **My leaves** clears it.
 - See their department and every leave type with its description.
 - Edit their profile.
 
@@ -121,7 +121,7 @@ flowchart LR
 - Create, edit and delete employees, departments and leave types.
 - Review each request and approve or reject it, with remaining days recorded.
 - Dashboard with organisation totals, requests by status, approved days by month and how many are out today.
-- Bell notification showing how many requests are waiting for a decision.
+- Bell notification counting the new requests they have not opened yet; opening one takes it off, and changing a request's status tells the employee again.
 - **Settings**: organisation name, address, contact details, logo, reference prefix and number length, certificate title and footer. Set once, used on every certificate.
 
 **For everyone**
@@ -271,6 +271,7 @@ erDiagram
         string status
         int approved_by FK
         datetime approved_at
+        datetime seen_at
     }
     leavetypes {
         int id PK
@@ -301,7 +302,7 @@ erDiagram
     }
 ```
 
-`settings` holds a single row: the letterhead and reference format used on every certificate. `remember_tokens` has one row per device that ticked **Remember Me**: only a hash of the cookie's secret is stored, and the rows go when the user is deleted.
+`appliedleaves.seen_at` is when the person the leave's current state is for last saw it: an administrator for a pending request, the employee for a decision. It is what the bell counts. `settings` holds a single row: the letterhead and reference format used on every certificate. `remember_tokens` has one row per device that ticked **Remember Me**: only a hash of the cookie's secret is stored, and the rows go when the user is deleted.
 
 </details>
 
@@ -323,7 +324,7 @@ app/
   database/          PDO wrapper, migrations, blueprints, seeder
   Responses/         View rendering, JSON responses and redirects
   messages/          Flash messages
-views/               admin/, employee/, frontend/ and print/ pages, layouts/ (page shells), partials/ (fragments, datatable.php), errors/
+views/               admin/, employee/ and frontend/ pages, layouts/ (page shells), partials/ (fragments, datatable.php, certificate.php), errors/
 bin/                 migrate.php, seed.php (command line only)
 src/                 Your local config: database.php, smtp.php
 logs/                Runtime logs and the database-error page
