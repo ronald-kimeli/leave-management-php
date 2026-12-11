@@ -107,13 +107,12 @@ One calm palette, small type (Inter, bundled), and a light and a dark theme that
 #### Applying for leave
 <img width="100%" alt="Apply for leave" src="public/images/employee_apply_leave.webp">
 
-#### Home and sign in
-| Home | Sign in |
-|---|---|
-| <img alt="Home" src="public/images/home.webp"> | <img alt="Sign in" src="public/images/login.webp"> |
-
-#### On a phone
-<img width="280" alt="Mobile" src="public/images/mobile_responsive.webp">
+#### Home, sign in and a phone
+<table><tr>
+<td width="40%" valign="top" align="center"><img alt="Home" src="public/images/home.webp" width="100%"><br><sub>Home</sub></td>
+<td width="40%" valign="top" align="center"><img alt="Sign in" src="public/images/login.webp" width="100%"><br><sub>Sign in</sub></td>
+<td width="20%" valign="top" align="center"><img alt="On a phone" src="public/images/mobile_responsive.webp" width="100%"><br><sub>On a phone</sub></td>
+</tr></table>
 
 </details>
 
