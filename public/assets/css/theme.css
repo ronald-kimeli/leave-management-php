@@ -549,3 +549,15 @@ textarea::placeholder {
   letter-spacing: 0.02em;
   user-select: none;
 }
+
+/* Dashboard: the month chart takes the height its row gives it (the donut sets it) instead of sitting small in a tall card */
+.chart-fill {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 15rem;
+}
+
+/* Dashboard tables: table-sm padding leaves the text on the cell edges; line it up with the card header (1rem) */
+.table.dash-table > :not(caption) > * > * {
+  padding: 0.65rem 1rem;
+}
