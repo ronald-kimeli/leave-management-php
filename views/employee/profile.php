@@ -32,10 +32,10 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <img src="/assets/img/avatar.webp" class="d-block img-fluid mb-3">
-            <button class="btn btn-primary btn-block">Update</button>
-            <button class="btn btn-danger btn-block">Delete</button>
+        <div class="col-md-3 text-center">
+            <?php $avatarName = $user->first_name . ' ' . $user->last_name; $avatarSize = 120; require __DIR__ . '/../partials/avatar.php'; ?>
+            <h5 class="mt-3 mb-0"><?= htmlspecialchars($avatarName) ?></h5>
+            <div class="text-muted small"><?= htmlspecialchars($user->email) ?></div>
         </div>
     </div>
 </div>

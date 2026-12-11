@@ -542,3 +542,21 @@ textarea::placeholder {
 .card a:not(.btn) {
   color: var(--app-primary);
 }
+
+/* Initials avatar: users have no photos, so there is nothing to store */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--avatar, 30px);
+  height: var(--avatar, 30px);
+  border-radius: 50%;
+  background-color: var(--app-btn);
+  color: #fff;
+  font-size: calc(var(--avatar, 30px) * 0.4);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
