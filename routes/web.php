@@ -16,8 +16,7 @@ use app\controllers\admin\DepartmentController;
 use app\controllers\employee\EmployeeController as EmployerController;
 use app\controllers\employee\DashboardController as EmployeeDashboardController;
 
-Route::group(function () {
-    Route::middleware(GuestMiddleware::class);
+Route::middleware(GuestMiddleware::class, function () {
     Route::get('/', ['controller' => FrontEndController::class, 'method' => 'index']);
     Route::get('/register', ['controller' => FrontEndController::class, 'method' => 'registerForm']);
     Route::get('/login', ['controller' => FrontEndController::class, 'method' => 'login']);
@@ -31,8 +30,7 @@ Route::get('/verify_email', ['controller' => FrontEndController::class, 'method'
 Route::post('/reset_password', ['controller' => FrontEndController::class, 'method' => 'resetPassword']);
 Route::post('/new_password', ['controller' => FrontEndController::class, 'method' => 'processPasswordReset']);
 
-Route::group(function () {
-    Route::middleware(SessionAuthMiddleware::class);
+Route::middleware(SessionAuthMiddleware::class, function () {
     Route::get('/session/ping', ['controller' => SessionController::class, 'method' => 'ping']);
     Route::get('/apply-leave', ['controller' => FrontEndController::class, 'method' => 'applyLeave']);
     Route::post('/allcode', ['controller' => FrontEndController::class, 'method' => 'allcode']);
