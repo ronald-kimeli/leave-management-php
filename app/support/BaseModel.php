@@ -5,12 +5,13 @@ namespace app\support;
 use PDO;
 use app\database\Database;
 
-class BaseModel
+class BaseModel implements \JsonSerializable
 {
     protected $db;
     protected $tableName;
     protected $attributes = [];
     protected $guarded = ['id'];
+    protected $hidden = [];
     protected $where = '';
     protected $whereLike = '';
     protected $params = [];
@@ -318,12 +319,23 @@ class BaseModel
 
     public function __toString()
     {
-        return json_encode($this->getAttributes());
+        return json_encode($this);
     }
 
     public function __debugInfo()
     {
-        return $this->getAttributes();
+        return $this->toArray();
+    }
+
+    /** The attributes that may leave the server: everything except $hidden. */
+    public function toArray(): array
+    {
+        return array_diff_key($this->attributes, array_flip($this->hidden));
+    }
+
+    public function jsonSerialize(): array
+    {
+        return $this->toArray();
     }
 
     public function hasOne($relatedModel, $foreignKey = null, $localKey = 'id')
