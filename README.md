@@ -12,19 +12,64 @@ Plain PHP 8.5, MySQL or MariaDB and a little JavaScript. No framework to learn, 
 - **Administrators** review requests, approve or reject them, and manage employees, departments, leave types and the letterhead.
 - **Everyone** gets search on every list, a light and a dark theme, Remember Me and an automatic idle sign-out.
 
-## Quick start
+## Installation
 
-You need PHP 8.5, MySQL or MariaDB and Composer. Email is optional.
+You need PHP 8.5 or newer, MySQL or MariaDB, and Composer. Email is optional. The full list is under **Setup** below.
 
-```bash
-git clone https://github.com/ronald-kimeli/leave-management-php.git && cd leave-management-php
-composer install
-cp src/database_sample.php src/database.php      # then put your database login in it
-php bin/migrate.php && php bin/seed.php          # tables, then demo data (Enter accepts each prompt)
-php -S localhost:8088 -t public public/index.php
-```
+1. **Get the code and install dependencies**
 
-Open <http://localhost:8088> and sign in as `admin@gmail.com` or `employee@gmail.com`, password `password123`. Everything else is below, folded away.
+   ```bash
+   git clone https://github.com/ronald-kimeli/leave-management-php.git
+   cd leave-management-php
+   composer install
+   ```
+
+2. **Point it at your database.** Copy the sample and edit it. Use a database of its own for this app.
+
+   ```bash
+   cp src/database_sample.php src/database.php
+   ```
+
+   ```php
+   'servername' => 'localhost',
+   'database'   => 'leave_management',
+   'username'   => 'your_db_user',
+   'password'   => 'your_db_password',
+   ```
+
+3. **Set up email** (registration and password reset):
+
+   ```bash
+   cp src/smtp_sample.php src/smtp.php
+   ```
+
+   Fill in `host`, `from`, `username` and `password` for your SMTP provider.
+
+4. **Create the tables, then add demo data.** Press Enter to accept each prompt (the default answer is yes).
+
+   ```bash
+   php bin/migrate.php          # all tables, or: php bin/migrate.php users
+   php bin/seed.php             # 20 fake records per table plus the demo accounts
+   ```
+
+   > `bin/migrate.php` records what has run in a `migrations` table, so re-running only applies new entries. `php bin/migrate.php --fresh` drops every table in the database; never point it at a database that holds other data.
+
+5. **Run it** from the project root.
+
+   ```bash
+   php -S localhost:8088 -t public public/index.php
+   ```
+
+   Open <http://localhost:8088>. For a real server, see **Setup** below.
+
+## Demo accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@gmail.com` | `password123` |
+| Employee | `employee@gmail.com` | `password123` |
+
+Change or delete these before the app is reachable by anyone else.
 
 <details>
 <summary><b>How it works</b> <sub>the flow, and how the code is laid out</sub></summary>
@@ -107,18 +152,17 @@ One calm palette, small type (Inter, bundled), and a light and a dark theme that
 #### Applying for leave
 <img width="100%" alt="Apply for leave" src="public/images/employee_apply_leave.webp">
 
-#### Home and sign in
-| Home | Sign in |
-|---|---|
-| <img alt="Home" src="public/images/home.webp"> | <img alt="Sign in" src="public/images/login.webp"> |
-
-#### On a phone
-<img width="280" alt="Mobile" src="public/images/mobile_responsive.webp">
+#### Home, sign in and a phone
+<table><tr>
+<td width="40%" valign="top" align="center"><img alt="Home" src="public/images/home.webp" width="100%"><br><sub>Home</sub></td>
+<td width="40%" valign="top" align="center"><img alt="Sign in" src="public/images/login.webp" width="100%"><br><sub>Sign in</sub></td>
+<td width="20%" valign="top" align="center"><img alt="On a phone" src="public/images/mobile_responsive.webp" width="100%"><br><sub>On a phone</sub></td>
+</tr></table>
 
 </details>
 
 <details>
-<summary><b>Setup</b> <sub>requirements, installation, a web server, troubleshooting</sub></summary>
+<summary><b>Setup</b> <sub>requirements, a web server, troubleshooting</sub></summary>
 
 <details>
 <summary><b>Requirements</b></summary>
@@ -145,69 +189,6 @@ mysql --version                           # or: mariadb --version
 ```
 
 Composer libraries (installed for you): `phpmailer/phpmailer` ^6.6 and `fakerphp/faker` ^1.23. Faker is only used to generate demo data.
-
-</details>
-
-<details>
-<summary><b>Installation</b></summary>
-
-1. **Get the code and install dependencies**
-
-   ```bash
-   git clone https://github.com/ronald-kimeli/leave-management-php.git
-   cd leave-management-php
-   composer install
-   ```
-
-2. **Point it at your database.** Copy the sample and edit it. Use a database of its own for this app.
-
-   ```bash
-   cp src/database_sample.php src/database.php
-   ```
-
-   ```php
-   'servername' => 'localhost',
-   'database'   => 'leave_management',
-   'username'   => 'your_db_user',
-   'password'   => 'your_db_password',
-   ```
-
-3. **Set up email** (registration and password reset):
-
-   ```bash
-   cp src/smtp_sample.php src/smtp.php
-   ```
-
-   Fill in `host`, `from`, `username` and `password` for your SMTP provider.
-
-4. **Create the tables, then add demo data.** Press Enter to accept each prompt (the default answer is yes).
-
-   ```bash
-   php bin/migrate.php          # all tables, or: php bin/migrate.php users
-   php bin/seed.php             # 20 fake records per table plus the demo accounts
-   ```
-
-   > `bin/migrate.php` records what has run in a `migrations` table, so re-running only applies new entries. `php bin/migrate.php --fresh` drops every table in the database; never point it at a database that holds other data.
-
-5. **Run it** from the project root.
-
-   ```bash
-   php -S localhost:8088 -t public public/index.php
-   ```
-
-   Open <http://localhost:8088>. For a real server, see **Web server setup** under Setup.
-
-</details>
-
-<details>
-<summary><b>Demo accounts</b></summary>
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@gmail.com` | `password123` |
-| Employee | `employee@gmail.com` | `password123` |
-
-Change or delete these before the app is reachable by anyone else.
 
 </details>
 
