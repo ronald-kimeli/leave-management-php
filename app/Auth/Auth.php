@@ -21,9 +21,13 @@ final class Auth
             'secure' => ($_SERVER['HTTPS'] ?? 'off') !== 'off',
         ]);
         session_start();
+
+        if (!self::check() && $user = RememberMe::user()) {
+            self::login($user['email'], $user['name'], $user['role'], remembered: true);
+        }
     }
 
-    public static function login(string $email, string $name, string $role): void
+    public static function login(string $email, string $name, string $role, bool $remembered = false): void
     {
         session_regenerate_id(true); // a planted session id is useless after sign-in
         $_SESSION = [
@@ -31,11 +35,13 @@ final class Auth
             'auth_role' => $role,
             'auth_user' => ['user_email' => $email, 'user_name' => $name],
             'last_activity' => time(),
+            'remembered' => $remembered,
         ];
     }
 
     public static function logout(): void
     {
+        RememberMe::forget();
         $_SESSION = [];
         session_regenerate_id(true);
     }
@@ -63,6 +69,12 @@ final class Auth
     public static function home(): string
     {
         return '/' . self::role() . '/dashboard';
+    }
+
+    /** Signed in through "remember me": such a session is not signed out for being idle. */
+    public static function remembered(): bool
+    {
+        return !empty($_SESSION['remembered']);
     }
 
     public static function idleFor(): int
