@@ -1,5 +1,5 @@
 <?php /** @var array $shell role, name and bell counts from the controller */ ?>
-<nav class="sb-topnav navbar navbar-expand navbar-dark text-white bg-primary">
+<nav class="sb-topnav navbar navbar-expand">
   <!-- Navbar Brand-->
   <a class="navbar-brand ps-3" href="/<?= $shell['role'] ?>/dashboard"><?= $shell['role'] === 'admin' ? 'Administrator' : 'Employee' ?></a>
   <!-- Sidebar Toggle-->
@@ -16,7 +16,7 @@
   <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4 ">
 
     <li class="nav-item mx-1 d-flex align-items-center">
-      <?php $themeToggleClass = 'text-white'; require __DIR__ . '/../theme-toggle.php'; ?>
+      <?php require __DIR__ . '/../theme-toggle.php'; ?>
     </li>
     <!-- Nav Item - Alerts -->
     <li class="nav-item dropdown no-arrow mx-1">
@@ -32,7 +32,7 @@
 
     <li class="nav-item dropdown pe-3">
       <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
-        <span class="mr-2 d-none d-lg-inline text-white small">
+        <span class="mr-2 d-none d-lg-inline small">
           <?= $shell['name'] ?>
         </span>
         <img class="img-profile rounded-circle" src="/assets/frontend/images/user2.webp" alt="Profile"

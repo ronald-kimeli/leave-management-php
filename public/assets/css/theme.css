@@ -33,6 +33,7 @@
   --app-btn: #4b6ed6;
   --app-btn-hover: #3d5cc0;
   --app-nav: #243a63;
+  --app-panel: #e3eaf8;
   --app-body: #fff;
   --app-surface: #fff;
   --app-surface-muted: #f8f9fa;
@@ -56,6 +57,7 @@
   --app-btn: #4b6ed6;
   --app-btn-hover: #3d5cc0;
   --app-nav: #1d2c4a;
+  --app-panel: #1d2c4a;
   --app-body: #0f1216;
   --app-surface: #1a1d21;
   --app-surface-muted: #15181c;
@@ -90,9 +92,45 @@ body {
 }
 
 /* Dashboard shell */
-.sb-topnav.navbar,
-.sb-topnav.bg-primary {
-  background-color: var(--app-nav) !important;
+.sb-topnav.navbar {
+  background-color: var(--app-surface-muted);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.sb-topnav .navbar-brand {
+  border-right: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+/* Everything on the right of the bar shares one centre line */
+.sb-topnav .navbar-nav {
+  align-items: center;
+}
+
+.sb-topnav .navbar-nav > .nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.sb-topnav .nav-link {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.sb-topnav .nav-link,
+.sb-topnav #sidebarToggle {
+  color: var(--app-text-muted);
+}
+
+.sb-topnav .nav-link:hover,
+.sb-topnav #sidebarToggle:hover {
+  color: var(--app-link);
+}
+
+.sb-topnav .nav-profile .small {
+  color: var(--app-text);
 }
 
 .sb-sidenav {
@@ -154,6 +192,11 @@ body {
 
 .shimmer-datatable-wrapper:has(.loading-overlay.show) table {
   opacity: 1;
+}
+
+/* Until the first rows arrive the card keeps its height, so the page does not collapse to a header and spring back */
+.shimmer-datatable-wrapper:not(:has(#dynamicTableBody > tr)) {
+  min-height: 60vh;
 }
 
 .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-info,
@@ -254,19 +297,24 @@ body {
 }
 
 .theme-switch .form-check-label {
+  display: flex;
+  margin: 0;
   color: inherit;
   cursor: pointer;
   line-height: 1;
 }
 
-.sb-topnav .theme-switch .form-check-input,
+.sb-topnav .theme-switch .form-check-input:checked {
+  background-color: var(--app-btn);
+  border-color: var(--app-btn);
+}
+
 #header .theme-switch .form-check-input {
   --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
   background-color: rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.7);
 }
 
-.sb-topnav .theme-switch .form-check-input:checked,
 #header .theme-switch .form-check-input:checked {
   background-color: rgba(255, 255, 255, 0.45);
 }
@@ -293,7 +341,26 @@ body {
 
 /* One shadow around both halves (image + form); the ring keeps the edge visible on dark backgrounds */
 .auth-card-col .card {
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.2), 0 0 0 1px var(--app-border);
+  box-shadow: 0 0.75rem 2rem rgba(31, 41, 55, 0.12), 0 0 0 1px var(--app-border);
+}
+
+[data-bs-theme="dark"] .auth-card-col .card {
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4), 0 0 0 1px var(--app-border);
+}
+
+/* Sign-in buttons: no light outline at rest, on hover or after a click; keyboard focus still gets a ring in the theme blue */
+.btn-user {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.btn-user:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(var(--app-link-rgb), 0.45) !important;
+}
+
+/* The illustration panel: a soft tint of the brand blue in light mode, deep navy in dark mode */
+.bg-blue {
+  background-color: var(--app-panel) !important;
 }
 
 /* No stray horizontal scroll from negative row gutters or 100vw elements */
@@ -366,12 +433,6 @@ textarea::placeholder {
 .sb-sidenav .sb-sidenav-menu .nav-link.active,
 .sb-sidenav .sb-sidenav-menu .nav-link.active .sb-nav-link-icon {
   color: var(--app-link);
-}
-
-.sb-topnav.navbar-dark #sidebarToggle,
-.sb-topnav .nav-link,
-.sb-topnav .navbar-brand {
-  color: #fff;
 }
 
 /* Public site: landing sections that hard-code light values. --app-nav is a dark navy in dark mode, so headings use --app-primary */
