@@ -33,7 +33,13 @@ final class LeaveDocument
         $day = fn(?string $when): string => date('Y-m-d', strtotime($when ?? 'now'));
 
         return [
-            'ref' => sprintf('LV-%05d', $row['id']),
+            'ref' => Settings::reference($row['id']),
+            'title' => Settings::get('doc_title'),
+            'footer' => Settings::get('doc_footer'),
+            'logo' => Settings::logoUrl(),
+            'org' => Settings::get('org_name'),
+            'tagline' => Settings::get('org_tagline'),
+            'contact' => implode(' · ', array_filter([Settings::get('org_address'), Settings::get('org_email'), Settings::get('org_phone')])),
             'employee' => $row['employee'],
             'email' => $row['email'],
             'department' => $row['department'],
