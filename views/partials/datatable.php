@@ -42,7 +42,7 @@ if (isset($links['delete'])) {
         </div>
         <?php if (!empty($table['add'])): ?>
           <div class="right">
-            <a class="btn btn-primary" href="<?= htmlspecialchars($table['add']) ?>">ADD</a>
+            <a class="btn btn-primary" href="<?= htmlspecialchars($table['add']) ?>" title="Add" aria-label="Add"><i class="bi bi-plus-lg"></i></a>
           </div>
         <?php endif; ?>
       </div>
