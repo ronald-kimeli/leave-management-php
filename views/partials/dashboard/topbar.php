@@ -32,11 +32,10 @@
 
     <li class="nav-item dropdown pe-3">
       <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
-        <span class="mr-2 d-none d-lg-inline small">
-          <?= $shell['name'] ?>
+        <span class="me-2 d-none d-lg-inline small">
+          <?= htmlspecialchars($shell['name']) ?>
         </span>
-        <img class="img-profile rounded-circle" src="/assets/frontend/images/user2.webp" alt="Profile"
-          style="height: 30px; width: 30px">
+        <?php $avatarName = $shell['name']; $avatarSize = 30; require __DIR__ . '/../avatar.php'; ?>
       </a>
       <!-- Dropdown - User Information -->
       <div class="dropdown-menu dropdown-menu-end shadow animated" aria-labelledby="userDropdown">
