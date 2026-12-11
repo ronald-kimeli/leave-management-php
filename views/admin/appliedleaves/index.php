@@ -9,9 +9,9 @@ $table = [
         ['key' => 'description', 'label' => 'Description', 'truncate' => true],
         ['key' => 'status', 'label' => 'Status', 'render' => 'status-pill'],
         ['key' => 'actions', 'label' => 'Actions', 'render' => 'row-actions', 'buttons' => [
+            ['icon' => 'printer', 'tone' => 'secondary', 'text' => 'Print', 'url' => '/admin/appliedleave/print/', 'only' => ['status' => 'accepted']],
             ['icon' => 'eye', 'tone' => 'info', 'text' => 'View', 'url' => '/admin/appliedleave/show/'],
             ['icon' => 'pencil-square', 'tone' => 'warning', 'text' => 'Edit', 'url' => '/admin/appliedleave/update/'],
-            ['icon' => 'printer', 'tone' => 'secondary', 'text' => 'Print', 'url' => '/admin/appliedleave/print/', 'only' => ['status' => 'accepted']],
         ]],
     ],
 ];
