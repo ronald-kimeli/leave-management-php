@@ -7,7 +7,7 @@ $table = [
         ['key1' => 'applied_by.first_name', 'key2' => 'applied_by.last_name', 'concat' => true, 'label' => 'Applied By'],
         ['key' => 'leavetype.name', 'label' => 'Leave Type'],
         ['key' => 'description', 'label' => 'Description', 'truncate' => true],
-        ['key' => 'status', 'label' => 'Status', 'render' => 'leave-status'],
+        ['key' => 'status', 'label' => 'Status', 'render' => 'status-pill'],
     ],
     'links' => ['show' => '/admin/appliedleave/show/', 'update' => '/admin/appliedleave/update/'],
 ];
