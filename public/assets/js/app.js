@@ -30,6 +30,11 @@ $(document).ready(function () {
         $('.nav-progress').prop('hidden', true);
       },
       success: function (response) {
+        // A standalone page (the printed certificate) has no #main to swap into: open it the normal way.
+        if (!$(response).find('#main').length) {
+          window.location.href = url;
+          return;
+        }
         const mainContent = $(response).find('#main').html();
         const sanitizedContent = DOMPurify.sanitize(mainContent, { USE_PROFILES: { html: true } });
 
