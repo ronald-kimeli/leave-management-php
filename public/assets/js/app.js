@@ -56,10 +56,10 @@ $(document).ready(function () {
         }
       },
       error: function (xhr) {
-        if (xhr.status === 404 && xhr.responseText.includes('id="main"')) {
+        if (xhr.responseText.includes('id="main"')) {
           request.success(xhr.responseText);
         } else {
-          window.location.href = '/';
+          window.location.href = url;
         }
       },
     };
