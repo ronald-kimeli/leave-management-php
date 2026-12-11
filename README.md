@@ -120,7 +120,7 @@ erDiagram
 ## Features
 
 **Public site**
-- Landing page with an about section and the leave policy highlights.
+- The site opens on the sign-in page; the landing page (about section and the leave policy highlights) stays at `/welcome` for anyone who goes there.
 - Registration with email verification, login, and password reset by email.
 - **Remember Me** keeps a device signed in for 30 days, even after the browser is closed and past the 15-minute idle sign-out. Signing out, or changing the password, ends it.
 

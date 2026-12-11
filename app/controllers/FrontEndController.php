@@ -20,7 +20,13 @@ class FrontEndController extends Controller
         }
     }
 
+    /** The site root is the sign-in page; the landing page stays at /welcome for anyone who types it. */
     public function index()
+    {
+        View::redirect('/login');
+    }
+
+    public function welcome()
     {
         $this->redirectIfSignedIn();
         $headerTitle = 'Home';

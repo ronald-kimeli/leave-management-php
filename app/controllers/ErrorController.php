@@ -27,7 +27,7 @@ class ErrorController extends Controller
     {
         $signedIn = Auth::check();
 
-        return View::render('errors.page', ['code' => $code, 'text' => $text, 'home' => $signedIn ? Auth::home() : '/'], $title, null, null, $code)
+        return View::render('errors.page', ['code' => $code, 'text' => $text, 'home' => $signedIn ? Auth::home() : '/login'], $title, null, null, $code)
             ->withLayout($signedIn ? 'dashboard' : 'auth');
     }
 }
