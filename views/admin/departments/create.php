@@ -12,7 +12,7 @@
       <div class="card">
         <div class="card-header">
           <h4>Create Department
-            <a href="/admin/departments" class="btn btn-danger float-end">Back</a>
+            <a href="/admin/departments" class="btn btn-danger float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
           </h4>
         </div>
         <div class="card-body">

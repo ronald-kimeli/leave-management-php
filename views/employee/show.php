@@ -16,7 +16,7 @@ $leavetype = $data ? $data->leavetype[0] : null;
             <div class="card">
                 <div class="card-header">
                     <h4>Leave Type Details
-                        <a href="/employee/leavetypes" class="btn btn-info float-end">Back</a>
+                        <a href="/employee/leavetypes" class="btn btn-danger float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
                     </h4>
                 </div>
                 <div class="card-body">

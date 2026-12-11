@@ -16,7 +16,7 @@ $user_id = $data ? $data->user_id : null;
       <div class="card">
         <div class="card-header">
           <h4>Application Form
-            <a href="/employee/appliedleaves" class="float-end mx-1"><i class="bi bi-arrow-left-circle-fill"></i></a>
+            <a href="/employee/appliedleaves" class="btn btn-danger float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
           </h4>
         </div>
         <div class="card-body">

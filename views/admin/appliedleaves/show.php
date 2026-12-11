@@ -41,8 +41,7 @@ if ($from_date && $to_date) {
       <div class="card">
         <div class="card-header">
           <h4>Details
-            <a href="/admin/appliedleaves" class="btn btn-danger float-end"><i
-                class="bi bi-arrow-left-circle-fill"></i></a>
+            <a href="/admin/appliedleaves" class="btn btn-danger float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
           </h4>
         </div>
         <div class="card-body">
