@@ -90,9 +90,29 @@ body {
 }
 
 /* Dashboard shell */
-.sb-topnav.navbar,
-.sb-topnav.bg-primary {
-  background-color: var(--app-nav) !important;
+.sb-topnav.navbar {
+  background-color: var(--app-surface-muted);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.sb-topnav .navbar-brand {
+  border-right: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.sb-topnav .nav-link,
+.sb-topnav #sidebarToggle {
+  color: var(--app-text-muted);
+}
+
+.sb-topnav .nav-link:hover,
+.sb-topnav #sidebarToggle:hover {
+  color: var(--app-link);
+}
+
+.sb-topnav .nav-profile .small {
+  color: var(--app-text);
 }
 
 .sb-sidenav {
@@ -264,14 +284,17 @@ body {
   line-height: 1;
 }
 
-.sb-topnav .theme-switch .form-check-input,
+.sb-topnav .theme-switch .form-check-input:checked {
+  background-color: var(--app-btn);
+  border-color: var(--app-btn);
+}
+
 #header .theme-switch .form-check-input {
   --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
   background-color: rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.7);
 }
 
-.sb-topnav .theme-switch .form-check-input:checked,
 #header .theme-switch .form-check-input:checked {
   background-color: rgba(255, 255, 255, 0.45);
 }
@@ -371,12 +394,6 @@ textarea::placeholder {
 .sb-sidenav .sb-sidenav-menu .nav-link.active,
 .sb-sidenav .sb-sidenav-menu .nav-link.active .sb-nav-link-icon {
   color: var(--app-link);
-}
-
-.sb-topnav.navbar-dark #sidebarToggle,
-.sb-topnav .nav-link,
-.sb-topnav .navbar-brand {
-  color: #fff;
 }
 
 /* Public site: landing sections that hard-code light values. --app-nav is a dark navy in dark mode, so headings use --app-primary */
