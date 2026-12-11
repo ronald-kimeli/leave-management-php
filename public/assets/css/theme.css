@@ -176,6 +176,13 @@ body {
   color: var(--app-text);
 }
 
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+  background-color: var(--app-surface-muted);
+  color: var(--app-text-muted);
+}
+
 .btn-primary {
   background-color: var(--app-btn);
   border-color: var(--app-btn);
