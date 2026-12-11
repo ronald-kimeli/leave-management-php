@@ -36,7 +36,7 @@ $(document).ready(function () {
           return;
         }
         const mainContent = $(response).find('#main').html();
-        const sanitizedContent = DOMPurify.sanitize(mainContent, { USE_PROFILES: { html: true } });
+        const sanitizedContent = DOMPurify.sanitize(mainContent, { USE_PROFILES: { html: true, svg: true } });
 
         const scrollTop = $(window).scrollTop();
         $('#main').html(sanitizedContent);
