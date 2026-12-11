@@ -103,6 +103,22 @@ body {
   font-weight: 600;
 }
 
+/* Everything on the right of the bar shares one centre line */
+.sb-topnav .navbar-nav {
+  align-items: center;
+}
+
+.sb-topnav .navbar-nav > .nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.sb-topnav .nav-link {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
 .sb-topnav .nav-link,
 .sb-topnav #sidebarToggle {
   color: var(--app-text-muted);
@@ -281,6 +297,8 @@ body {
 }
 
 .theme-switch .form-check-label {
+  display: flex;
+  margin: 0;
   color: inherit;
   cursor: pointer;
   line-height: 1;
