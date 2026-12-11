@@ -34,7 +34,7 @@
       });
     }
 
-    DonutChart.mount('#statusChart', { labels: ['Pending', 'Accepted', 'Rejected'], data: cfg.status, colors: ['#f0ad4e', '#198754', '#dc3545'], center: 'Requests' });
+    DonutChart.mount('#statusChart', { labels: ['Pending', 'Approved', 'Rejected'], data: cfg.status, colors: ['#f0ad4e', '#198754', '#dc3545'], center: 'Requests' });
     if (cfg.events) MiniCalendar.mount('#dashCalendar', { events: cfg.events });
   };
 

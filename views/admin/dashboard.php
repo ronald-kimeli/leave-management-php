@@ -33,7 +33,7 @@ $config = ['months' => $data->months, 'status' => array_values($data->status)] +
 
   <div class="row g-3 mb-3">
     <div class="col-12 col-md-4"><?php stat_card('Waiting for review', $data->status['pending'], $pct($data->status['pending']) . '% of all requests', $pct($data->status['pending']), 'warning'); ?></div>
-    <div class="col-12 col-md-4"><?php stat_card('Accepted', $data->status['accepted'], $pct($data->status['accepted']) . '% of all requests', $pct($data->status['accepted']), 'success'); ?></div>
+    <div class="col-12 col-md-4"><?php stat_card('Approved', $data->status['accepted'], $pct($data->status['accepted']) . '% of all requests', $pct($data->status['accepted']), 'success'); ?></div>
     <div class="col-12 col-md-4"><?php stat_card('On leave today', count($data->away), $data->away ? implode(', ', array_column(array_slice($data->away, 0, 3), 'name')) : 'Everyone is in'); ?></div>
   </div>
 
@@ -41,7 +41,7 @@ $config = ['months' => $data->months, 'status' => array_values($data->status)] +
     <div class="col-12 col-lg-8">
       <div class="card h-100 rounded-4 shadow-sm">
         <div class="card-header bg-transparent border-0 pt-3 pb-0">
-          <h6 class="fw-bold mb-1">Accepted leave in <?= $data->year ?></h6>
+          <h6 class="fw-bold mb-1">Approved leave in <?= $data->year ?></h6>
           <small class="text-muted">Days by month</small>
         </div>
         <div class="card-body"><div class="chart-box"><canvas id="monthChart"></canvas></div></div>

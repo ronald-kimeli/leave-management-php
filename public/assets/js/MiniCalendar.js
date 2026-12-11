@@ -36,7 +36,7 @@
             <button type="button" class="mc-nav" data-mc="1" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
           <div class="mc-grid mc-dow">${["M", "T", "W", "T", "F", "S", "S"].map((x) => `<span>${x}</span>`).join("")}</div>
           <div class="mc-grid">${cells}</div>
-          <div class="mc-legend"><span><i style="background:${COLORS.accepted}"></i>Accepted</span><span><i style="background:${COLORS.pending}"></i>Pending</span><span><i style="background:${COLORS.rejected}"></i>Rejected</span></div>
+          <div class="mc-legend"><span><i style="background:${COLORS.accepted}"></i>Approved</span><span><i style="background:${COLORS.pending}"></i>Pending</span><span><i style="background:${COLORS.rejected}"></i>Rejected</span></div>
         </div>`;
     };
 

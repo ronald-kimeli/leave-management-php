@@ -27,7 +27,7 @@ $config = ['months' => $data->months, 'status' => array_values($data->status)] +
   <div class="row g-3 mb-3">
     <div class="col-6 col-xl-3"><?php stat_card('Applied leaves', $data->apply_leave, $data->leave_type . ' leave types available'); ?></div>
     <div class="col-6 col-xl-3"><?php stat_card('Waiting for review', $data->status['pending'], '', $pct($data->status['pending']), 'warning'); ?></div>
-    <div class="col-6 col-xl-3"><?php stat_card('Days taken in ' . $data->year, array_sum($data->months), $data->status['accepted'] . ' accepted requests', null); ?></div>
+    <div class="col-6 col-xl-3"><?php stat_card('Days taken in ' . $data->year, array_sum($data->months), $data->status['accepted'] . ' approved requests', null); ?></div>
     <div class="col-6 col-xl-3"><?php stat_card('Colleagues on leave today', count($data->away), $data->away ? implode(', ', array_column(array_slice($data->away, 0, 3), 'name')) : 'Your team is in'); ?></div>
   </div>
 
@@ -36,7 +36,7 @@ $config = ['months' => $data->months, 'status' => array_values($data->status)] +
       <div class="card h-100 rounded-4 shadow-sm">
         <div class="card-header bg-transparent border-0 pt-3 pb-0">
           <h6 class="fw-bold mb-1">Leave taken in <?= $data->year ?></h6>
-          <small class="text-muted">Accepted days by month</small>
+          <small class="text-muted">Approved days by month</small>
         </div>
         <div class="card-body"><div class="chart-box"><canvas id="monthChart"></canvas></div></div>
       </div>
@@ -68,7 +68,7 @@ $config = ['months' => $data->months, 'status' => array_values($data->status)] +
                   <td><?= htmlspecialchars($row['type']) ?></td>
                   <td><?= $row['from_date'] ?></td>
                   <td><?= $row['to_date'] ?></td>
-                  <td><span class="badge <?= $badge[$row['status']] ?? 'bg-secondary' ?>"><?= ucfirst($row['status']) ?></span></td>
+                  <td><span class="badge <?= $badge[$row['status']] ?? 'bg-secondary' ?>"><?= \app\models\AppliedLeave::label($row['status']) ?></span></td>
                 </tr>
               <?php endforeach; ?>
               <?php if (!$data->recent): ?><tr><td colspan="4" class="text-center text-muted py-3">You have not applied for leave yet.</td></tr><?php endif; ?>

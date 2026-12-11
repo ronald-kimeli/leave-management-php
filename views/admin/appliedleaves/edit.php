@@ -68,7 +68,7 @@ $warning_message = $data->warning;
                   <select name="status" class="form-control">
                     <option value="pending" <?= ($appliedleave->status == 'pending') ? 'selected' : ''; ?>>Update status
                     </option>
-                    <option value="accepted" <?= ($appliedleave->status == 'accepted') ? 'selected' : ''; ?>>Accepted
+                    <option value="accepted" <?= ($appliedleave->status == 'accepted') ? 'selected' : ''; ?>>Approved
                     </option>
                     <option value="rejected" <?= ($appliedleave->status == 'rejected') ? 'selected' : ''; ?>>Rejected
                     </option>
