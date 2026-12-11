@@ -46,16 +46,12 @@ class Route
         return new static();
     }
 
-    public static function middleware($middleware): void
-    {
-        self::$middleware[] = $middleware;
-    }
-
-    /** Routes registered inside the callback also get any middleware added there; it is dropped again afterwards. */
-    public static function group(callable $callback)
+    /** Routes registered inside the callback run behind the middleware; it is dropped again afterwards. */
+    public static function middleware(string|object $middleware, callable $routes): void
     {
         $outer = self::$middleware;
-        $callback();
+        self::$middleware[] = $middleware;
+        $routes();
         self::$middleware = $outer;
     }
 
