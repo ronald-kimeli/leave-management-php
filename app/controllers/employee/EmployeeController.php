@@ -38,19 +38,40 @@ class EmployeeController extends Controller
 
     public function employeeAppliedleaves()
     {
-        $email = Auth::email();
-        $user_id = User::model()->where(['email' => $email])->get('id')[0]->id; 
-        $appliedleaves = AppliedLeave::model()->where(['applied_by' => $user_id])->get();
+        return View::render('employee.appliedleaves', null, 'Appliedleaves', $_SESSION['message'] ?? null, $_SESSION['message_code'] ?? null, 200);
+    }
 
-        $viewData = [
-            'appliedleaves' => $appliedleaves,
-        ];
+    // The data behind My leaves: only the signed-in employee's own applications
+    public function appliedleaves()
+    {
+        try {
+            $perPage = max(1, min(100, (int) ($_GET['perPage'] ?? 10)));
+            $search = $_GET['search'] ?? '';
+            $mine = AppliedLeave::model()->where(['applied_by' => User::model()->where(['email' => Auth::email()])->get('id')[0]->id]);
+            $query = ($search === '' ? $mine : $mine->whereLike(['description' => $search]))->paginate($perPage);
 
-        $headerTitle = 'Appliedleaves';
-        if (isset($_SESSION['message']) && isset($_SESSION['message_code'])) {
-            return View::render('employee.appliedleaves', $viewData,$headerTitle, $_SESSION['message'],  $_SESSION['message_code'], 200);
+            $types = array_column(array_map(fn($type) => $type->getAttributes(), LeaveType::model()->all()), 'name', 'id');
+            $query['data'] = array_map(function ($leave) use ($types) {
+                $row = $leave->getAttributes();
+
+                return [
+                    'id' => $row['id'],
+                    'description' => $row['description'],
+                    'from_date' => $row['from_date'],
+                    'to_date' => $row['to_date'],
+                    'status' => $row['status'],
+                    'leavetype' => ['name' => $types[$row['leavetype_id']] ?? ''],
+                ];
+            }, $query['data']);
+
+            header('Content-Type: application/json');
+            echo json_encode($query, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        } catch (\PDOException $e) {
+            header('Content-Type: application/json', true, 500);
+            echo json_encode(['error' => 'Your leaves could not be loaded']);
+        } finally {
+            exit;
         }
-        return View::render('employee.appliedleaves', $viewData,  $headerTitle, $message = null, $messageCode = null, 200);
     }
 
     public function employeeLeavetypes()

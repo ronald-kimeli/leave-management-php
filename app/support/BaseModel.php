@@ -413,7 +413,6 @@ class BaseModel implements \JsonSerializable
     public function whereLike(array $conditions)
     {
         $whereLikeClauses = [];
-        $this->params = [];
         foreach ($conditions as $column => $value) {
             $whereLikeClauses[] = "{$column} LIKE ?";
             $this->params[] = "%{$value}%";

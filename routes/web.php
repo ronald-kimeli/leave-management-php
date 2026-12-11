@@ -92,6 +92,7 @@ Route::middleware(SessionAuthMiddleware::class, function () {
     Route::get('/employee/profile', ['controller' => EmployerController::class, 'method' => 'employeeProfile']);
     Route::post('/employee/logout', ['controller' => EmployerController::class, 'method' => 'employeeLogout']);
     Route::get('/employee/appliedleaves', ['controller' => EmployerController::class, 'method' => 'employeeAppliedleaves']);
+    Route::get('/employee/appliedleaves/index', ['controller' => EmployerController::class, 'method' => 'appliedleaves']);
     Route::get('/employee/appliedleave/print/{id}', ['controller' => EmployerController::class, 'method' => 'printLeave']);
     Route::get('/employee/leavetypes', ['controller' => EmployerController::class, 'method' => 'employeeLeavetypes']);
     Route::get('/employee/leavetypes/index', ['controller' => EmployerController::class, 'method' => 'leavetypes']);
