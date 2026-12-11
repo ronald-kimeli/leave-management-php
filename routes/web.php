@@ -11,6 +11,7 @@ use app\controllers\admin\LeaveController;
 use app\controllers\admin\EmployeeController;
 use app\controllers\admin\DashboardController;
 use app\controllers\admin\LeaveTypeController;
+use app\controllers\admin\SettingsController;
 use app\controllers\admin\DepartmentController;
 use app\controllers\employee\EmployeeController as EmployerController;
 use app\controllers\employee\DashboardController as EmployeeDashboardController;
@@ -73,6 +74,10 @@ Route::group(function () {
     Route::get('/admin/appliedleave/update/{id}', ['controller' => LeaveController::class, 'method' => 'updateAppliedleaveForm']);
     Route::get('/admin/appliedleave/show/{id}', ['controller' => LeaveController::class, 'method' => 'show']);
     Route::put('/admin/appliedleave/update/{id}', ['controller' => LeaveController::class, 'method' => 'updateAppliedleave']);
+
+    // Settings
+    Route::get('/admin/settings', ['controller' => SettingsController::class, 'method' => 'index']);
+    Route::post('/admin/settings', ['controller' => SettingsController::class, 'method' => 'update']);
 
     // dashboard admin
     Route::get('/admin/profile', ['controller' => DashboardController::class, 'method' => 'profile']);
