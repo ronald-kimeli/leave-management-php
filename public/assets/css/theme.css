@@ -33,8 +33,6 @@
   --app-btn: #4b6ed6;
   --app-btn-hover: #3d5cc0;
   --app-nav: #243a63;
-  --app-sidebar: var(--app-nav);
-  --app-sidebar-footer: #1d2f52;
   --app-body: #fff;
   --app-surface: #fff;
   --app-surface-muted: #f8f9fa;
@@ -55,8 +53,6 @@
   --app-btn: #4b6ed6;
   --app-btn-hover: #3d5cc0;
   --app-nav: #1d2c4a;
-  --app-sidebar: var(--app-nav);
-  --app-sidebar-footer: #16233b;
   --app-body: #0f1216;
   --app-surface: #1a1d21;
   --app-surface-muted: #15181c;
@@ -93,12 +89,14 @@ body {
   background-color: var(--app-nav) !important;
 }
 
-.sb-sidenav-dark {
-  background-color: var(--app-sidebar);
+.sb-sidenav {
+  background-color: var(--app-surface-muted);
+  border-right: 1px solid var(--app-border);
+  color: var(--app-text);
 }
 
-.sb-sidenav-dark .sb-sidenav-footer {
-  background-color: var(--app-sidebar-footer);
+.sb-sidenav .sb-sidenav-footer {
+  border-top: 1px solid var(--app-border);
 }
 
 #layoutSidenav_content,
@@ -311,28 +309,19 @@ textarea::placeholder {
   color: var(--app-text-muted);
 }
 
-/* Sidebar and top bar: raise the faint white-on-dark values */
-.sb-sidenav-dark .sb-sidenav-menu .sb-sidenav-menu-heading {
-  color: rgba(255, 255, 255, 0.65);
+.sb-sidenav .sb-sidenav-menu .nav-link {
+  color: var(--app-text);
 }
 
-.sb-sidenav-dark .sb-sidenav-menu .nav-link {
-  color: rgba(255, 255, 255, 0.85);
+.sb-sidenav .sb-sidenav-menu .sb-sidenav-menu-heading,
+.sb-sidenav .sb-sidenav-menu .nav-link .sb-nav-link-icon {
+  color: var(--app-text-muted);
 }
 
-.sb-sidenav-dark .sb-sidenav-menu .nav-link .sb-nav-link-icon {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.sb-sidenav-dark .sb-sidenav-menu .nav-link:hover,
-.sb-sidenav-dark .sb-sidenav-menu .nav-link.active,
-.sb-sidenav-dark .sb-sidenav-menu .nav-link.active .sb-nav-link-icon {
-  color: #fff;
-}
-
-.sb-sidenav-dark,
-.sb-sidenav-dark .sb-sidenav-footer {
-  color: rgba(255, 255, 255, 0.85);
+.sb-sidenav .sb-sidenav-menu .nav-link:hover,
+.sb-sidenav .sb-sidenav-menu .nav-link.active,
+.sb-sidenav .sb-sidenav-menu .nav-link.active .sb-nav-link-icon {
+  color: var(--app-link);
 }
 
 .sb-topnav.navbar-dark #sidebarToggle,
