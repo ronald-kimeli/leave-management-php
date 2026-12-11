@@ -19,7 +19,7 @@ flowchart LR
 1. **Apply.** The employee picks a leave type and dates and gives a reason.
 2. **Review.** The request reaches the administrator's bell and dashboard as *pending*.
 3. **Decide.** The administrator accepts or rejects it. An acceptance records who approved it and when; the employee's bell tells them it was decided.
-4. **Print.** An accepted leave has a certificate with the letterhead, reference number, approval stamp and signature blocks you set once under **Settings**. Dates can be adjusted before printing. A leave that was not accepted has no certificate.
+4. **Print.** An accepted leave has a certificate with the letterhead, reference number, approval stamp and signature blocks you set once under **Settings**. Nothing on it can be edited: every date and name comes from the saved record. A leave that was not accepted has no certificate.
 
 Under the hood:
 
