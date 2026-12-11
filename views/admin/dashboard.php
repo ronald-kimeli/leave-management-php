@@ -44,7 +44,7 @@ $config = ['months' => $data->months, 'status' => array_values($data->status)] +
           <h6 class="fw-bold mb-1">Approved leave in <?= $data->year ?></h6>
           <small class="text-muted">Days by month</small>
         </div>
-        <div class="card-body"><div class="chart-box"><canvas id="monthChart"></canvas></div></div>
+        <div class="card-body d-flex flex-column"><div class="chart-box chart-fill"><canvas id="monthChart"></canvas></div></div>
       </div>
     </div>
     <div class="col-12 col-lg-4">
