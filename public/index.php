@@ -18,3 +18,6 @@ if (PHP_SAPI === 'cli-server') {
 }
 
 require dirname(__DIR__) . '/bootstrap/app.php';
+
+// Route::get() and friends answer the request as soon as the matching route is registered.
+require dirname(__DIR__) . '/routes/web.php';
