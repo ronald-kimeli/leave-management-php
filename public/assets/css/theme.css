@@ -146,6 +146,10 @@ body {
   border-color: var(--app-border);
 }
 
+.shimmer-datatable-wrapper:has(.loading-overlay.show) table {
+  opacity: 1;
+}
+
 .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-info,
 .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle).btn-warning {
   --pill: var(--app-link);
