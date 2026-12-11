@@ -42,6 +42,12 @@ $(document).ready(function () {
         $('#main').html(sanitizedContent);
         $(window).scrollTop(scrollTop);
 
+        // The top bar stays; its bell count is taken from the page that came back
+        const bell = $(response).find('#alertsDropdown');
+        if (bell.length) {
+          $('#alertsDropdown').attr('title', bell.attr('title')).html(DOMPurify.sanitize(bell.html(), { USE_PROFILES: { html: true } }));
+        }
+
         const title = $(response).filter('title').text();
         document.title = title;
 

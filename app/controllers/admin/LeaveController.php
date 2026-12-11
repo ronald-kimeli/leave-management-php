@@ -70,6 +70,7 @@ class LeaveController extends Controller
     public function updateAppliedleaveForm($id)
     {
         $leave = $this->findOrRedirect($id);
+        $this->seen($leave);
         $warning = $leave->status === 'pending' && $leave->hasEnded() ? 'The selected dates have passed and cannot be updated.' : '';
 
         return View::render('admin.appliedleaves.edit', [
@@ -82,6 +83,7 @@ class LeaveController extends Controller
     public function show($id)
     {
         $leave = $this->findOrRedirect($id);
+        $this->seen($leave);
 
         return View::render('admin.appliedleaves.show', [
             'appliedleave' => $leave,
@@ -89,6 +91,14 @@ class LeaveController extends Controller
             'expired' => $leave->hasEnded(),
             'remaining_days' => $leave->daysLeft(),
         ], 'Show appliedLeave', $_SESSION['message'] ?? null, $_SESSION['message_code'] ?? null, 200);
+    }
+
+    /** Opening a pending request takes it off the bell; a decided one is for the employee to see. */
+    private function seen(AppliedLeave $leave): void
+    {
+        if ($leave->status === 'pending' && $leave->seen_at === null) {
+            $leave->update(['seen_at' => date('Y-m-d H:i:s')]);
+        }
     }
 
     private function findOrRedirect($id): AppliedLeave
@@ -107,6 +117,9 @@ class LeaveController extends Controller
                 if (!$accepted || !$leave->approved_by) {
                     $leave->approved_by = $accepted ? User::model()->where(['email' => Auth::email()])->get('id')[0]->id : null;
                     $leave->approved_at = $accepted ? date('Y-m-d H:i:s') : null;
+                }
+                if ($leave->status !== $data['status']) {
+                    $leave->seen_at = null;
                 }
                 $leave->status = $data['status'];
                 $leave->from_date = $data['from_date'];

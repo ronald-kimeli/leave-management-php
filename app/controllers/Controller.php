@@ -22,16 +22,14 @@ class Controller
     {
         $role = Auth::role() ?? 'employee';
 
-        // Bell: admins are told about requests waiting for a decision, employees about requests that were decided.
+        // Bell: admins are told about new requests, employees about decisions on theirs, until they have looked at them.
         if ($role === 'admin') {
-            $alerts = AppliedLeave::model()->where(['status' => 'pending'])->count();
-            $alertTitle = "$alerts pending leave request(s)";
+            $alerts = AppliedLeave::unseen();
+            $alertTitle = "$alerts new leave request(s)";
         } else {
             $me = User::model()->where(['email' => Auth::email()])->get('id')[0] ?? null;
-            $alerts = $me
-                ? AppliedLeave::model()->where(['applied_by' => $me->id])->count() - AppliedLeave::model()->where(['applied_by' => $me->id, 'status' => 'pending'])->count()
-                : 0;
-            $alertTitle = "$alerts of your leave request(s) have been decided";
+            $alerts = $me ? AppliedLeave::unseen($me->id) : 0;
+            $alertTitle = "$alerts new decision(s) on your leave requests";
         }
 
         $menu = array_values(array_filter(
