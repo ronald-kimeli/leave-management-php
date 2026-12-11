@@ -1,154 +1,88 @@
-<?php /** @var object|null $data View data supplied by the controller. */ ?>
 <?php
-$employees = $data ? $data->employees : 0;
-$apply_leave = $data ? $data->apply_leave : 0;
-$leave_type = $data ? $data->leave_type : 0;
-$departments = $data ? $data->departments : 0;
+require_once __DIR__ . '/../partials/dashboard/stat-card.php';
+$hour = (int) date('G');
+$greeting = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening');
+$badge = ['pending' => 'bg-warning text-dark', 'accepted' => 'bg-success', 'rejected' => 'bg-danger'];
+$total = array_sum($data->status);
+$pct = fn(int $n) => $total ? (int) round($n / $total * 100) : 0;
+$config = ['months' => $data->months, 'status' => array_values($data->status)] + (isset($data->events) ? ['events' => $data->events] : []);
 ?>
-<div class="container-fluid px-4">
-  <h1 class="mt-4">ADMIN PANEL</h1>
-  <ol class="breadcrumb mb-4">
-    <li class="breadcrumb-item active">Admin Dashboard</li>
-  </ol>
+<div class="container-fluid px-3 px-lg-4 py-3" id="dash" data-config="<?= htmlspecialchars(json_encode($config)) ?>">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2 mb-3 border-bottom">
+    <div>
+      <h4 class="mb-1"><span id="greetWord"><?= $greeting ?></span>, <?= htmlspecialchars($data->name) ?></h4>
+      <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a href="/admin/dashboard" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item active">Overview</li>
+      </ol>
+    </div>
+    <div class="btn-group shadow-sm">
+      <a href="/admin/appliedleaves" class="btn btn-sm btn-outline-secondary"><i class="bi bi-person-check me-1"></i> Review requests</a>
+      <a href="/admin/employee/create" class="btn btn-sm btn-outline-secondary"><i class="bi bi-person-plus me-1"></i> Add employee</a>
+    </div>
+  </div>
+
   <?php \app\messages\AlertMessage::display(); ?>
-  <div class="row">
-    <div class="col-xl-3 col-md-6">
-      <div class="card bg-success text-white mb-4 ">
-        <div class="card-body">Employees</div>
-        <div class="card-footer">
-          <h1><?= $employees ?></h1>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-xl-3"><?php stat_card('Employees', $data->employees, 'across ' . $data->departments . ' departments'); ?></div>
+    <div class="col-6 col-xl-3"><?php stat_card('Departments', $data->departments); ?></div>
+    <div class="col-6 col-xl-3"><?php stat_card('Leave types', $data->leave_type); ?></div>
+    <div class="col-6 col-xl-3"><?php stat_card('Applied leaves', $data->apply_leave); ?></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-md-4"><?php stat_card('Waiting for review', $data->status['pending'], $pct($data->status['pending']) . '% of all requests', $pct($data->status['pending']), 'warning'); ?></div>
+    <div class="col-12 col-md-4"><?php stat_card('Accepted', $data->status['accepted'], $pct($data->status['accepted']) . '% of all requests', $pct($data->status['accepted']), 'success'); ?></div>
+    <div class="col-12 col-md-4"><?php stat_card('On leave today', count($data->away), $data->away ? implode(', ', array_column(array_slice($data->away, 0, 3), 'name')) : 'Everyone is in'); ?></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-lg-8">
+      <div class="card h-100 rounded-4 shadow-sm">
+        <div class="card-header bg-transparent border-0 pt-3 pb-0">
+          <h6 class="fw-bold mb-1">Accepted leave in <?= $data->year ?></h6>
+          <small class="text-muted">Days by month</small>
         </div>
+        <div class="card-body"><div class="chart-box"><canvas id="monthChart"></canvas></div></div>
       </div>
     </div>
-    <div class="col-xl-3 col-md-6">
-      <div class="card bg-primary text-white mb-4 ">
-        <div class="card-body">Departments</div>
-        <div class="card-footer">
-          <h1><?= $departments ?></h1>
+    <div class="col-12 col-lg-4">
+      <div class="card h-100 rounded-4 shadow-sm">
+        <div class="card-header bg-transparent border-0 pt-3 pb-0">
+          <h6 class="fw-bold mb-1">Requests by status</h6>
+          <small class="text-muted">All time</small>
         </div>
-      </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-      <div class="card bg-purple text-white mb-4 ">
-        <div class="card-body">Applied leaves</div>
-        <div class="card-footer">
-          <h1><?= $apply_leave ?></h1>
-        </div>
-      </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-      <div class="card bg-blue text-light mb-4 ">
-        <div class="card-body">Leave Types</div>
-        <div class="card-footer">
-          <h1><?= $leave_type ?></h1>
-        </div>
+        <div class="card-body"><div class="chart-box"><canvas id="statusChart"></canvas></div></div>
       </div>
     </div>
   </div>
 
-  <!-- Charts Section -->
-  <!-- <div class="row">
-    <div class="col-xl-3 col-md-6">
-      <div class="card mb-4 ">
-        <div class="card-header">Leave Types Distribution</div>
-        <div class="card-body">
-          <canvas id="leaveTypesChart"></canvas>
-        </div>
-      </div>
+  <div class="card rounded-4 shadow-sm mb-3">
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+      <strong>Waiting for review</strong>
+      <a href="/admin/appliedleaves" class="small text-decoration-none">All requests</a>
     </div>
-    <div class="col-lg-6">
-      <div class="card mb-4 ">
-        <div class="card-header">Employees and Departments</div>
-        <div class="card-body">
-          <canvas id="employeesDepartmentsChart"></canvas>
-        </div>
-      </div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0 dash-table">
+        <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th></th></tr></thead>
+        <tbody>
+          <?php foreach ($data->pending as $row): ?>
+            <tr>
+              <td><?= htmlspecialchars($row['name']) ?></td>
+              <td><?= htmlspecialchars($row['type']) ?></td>
+              <td><?= $row['from_date'] ?></td>
+              <td><?= $row['to_date'] ?></td>
+              <td class="text-end"><a href="/admin/appliedleave/update/<?= $row['id'] ?>" class="btn btn-sm btn-outline-primary">Review</a></td>
+            </tr>
+          <?php endforeach; ?>
+          <?php if (!$data->pending): ?><tr><td colspan="5" class="text-center text-muted py-3">Nothing is waiting for review.</td></tr><?php endif; ?>
+        </tbody>
+      </table>
     </div>
-  </div> -->
+  </div>
 </div>
 
-<!-- Scripts -->
-<!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-  var ctxLeaveTypes = document.getElementById('leaveTypesChart').getContext('2d');
-  var leaveTypesChart = new Chart(ctxLeaveTypes, {
-    type: 'pie',
-    data: {
-      labels: ['Sick Leave', 'Vacation Leave', 'Casual Leave', 'Other'],
-      datasets: [{
-        label: 'Leave Types',
-        data: [12, 19, 3, 5],
-        backgroundColor: [
-          'rgba(255, 99, 132, 0.2)',
-          'rgba(54, 162, 235, 0.2)',
-          'rgba(255, 206, 86, 0.2)',
-          'rgba(75, 192, 192, 0.2)'
-        ],
-        borderColor: [
-          'rgba(255, 99, 132, 1)',
-          'rgba(54, 162, 235, 1)',
-          'rgba(255, 206, 86, 1)',
-          'rgba(75, 192, 192, 1)'
-        ],
-        borderWidth: 1
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: {
-          position: 'top',
-        },
-        tooltip: {
-          callbacks: {
-            label: function (tooltipItem) {
-              return tooltipItem.label + ': ' + tooltipItem.raw;
-            }
-          }
-        }
-      }
-    }
-  });
-
-  // Employees and Departments Chart
-  var ctxEmployeesDepartments = document.getElementById('employeesDepartmentsChart').getContext('2d');
-  var employeesDepartmentsChart = new Chart(ctxEmployeesDepartments, {
-    type: 'bar',
-    data: {
-      labels: ['Employees', 'Departments'],
-      datasets: [{
-        label: 'Count',
-        data: [<?= $employees ?>, <?= $departments ?>],
-        backgroundColor: [
-          'rgba(255, 159, 64, 0.2)',
-          'rgba(153, 102, 255, 0.2)'
-        ],
-        borderColor: [
-          'rgba(255, 159, 64, 1)',
-          'rgba(153, 102, 255, 1)'
-        ],
-        borderWidth: 1
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: {
-          position: 'top',
-        },
-        tooltip: {
-          callbacks: {
-            label: function (tooltipItem) {
-              return tooltipItem.label + ': ' + tooltipItem.raw;
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          beginAtZero: true
-        }
-      }
-    }
-  });
-</script> -->
+<script src="/assets/js/chart.min.js"></script>
+<script src="/assets/js/DonutChart.js"></script>
+<script src="/assets/js/dashboard.js"></script>
