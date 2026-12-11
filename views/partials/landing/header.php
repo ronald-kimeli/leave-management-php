@@ -1,6 +1,6 @@
 <header id="header" class="fixed-top">
     <div class="container d-flex align-items-center">
-        <a href="/" class="logo me-auto"><img src="/assets/frontend/images/leave2-logo.webp" alt="leave-logo"
+        <a href="/welcome" class="logo me-auto"><img src="/assets/frontend/images/leave2-logo.webp" alt="leave-logo"
                 class="img-fluid"></a>
 
         <nav id="navbar" class="navbar">
