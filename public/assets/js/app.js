@@ -30,7 +30,7 @@ $(document).ready(function () {
         $('.nav-progress').prop('hidden', true);
       },
       success: function (response) {
-        // A standalone page (the printed certificate) has no #main to swap into: open it the normal way.
+        // A response without #main (a page outside the dashboard shell) has nothing to swap into: open it the normal way.
         if (!$(response).find('#main').length) {
           window.location.href = url;
           return;
@@ -94,6 +94,9 @@ $(document).ready(function () {
       history.pushState({ pageUrl: href }, '', href);
     });
   }
+
+  // Print buttons: a data attribute, because swapped-in content loses inline handlers
+  $('body').on('click', '[data-print]', () => window.print());
 
   // Event listener for clicks on anchor tags
   $('body').on('click', 'a', handleLinkClick);
