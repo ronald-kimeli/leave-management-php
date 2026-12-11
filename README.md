@@ -1,8 +1,140 @@
 # Leave Management System
 
-Leave requests without spreadsheets or email chains. Employees apply and follow their request; administrators review it and run the people, departments and leave types behind it.
+Leave requests without spreadsheets or email chains. An employee applies in a few clicks, an administrator decides in one, and every accepted leave becomes a printable certificate with your letterhead on it.
 
-Plain PHP 8.5 (OOP, MVC), MySQL/MariaDB through PDO, jQuery and Bootstrap. No framework to learn.
+<img width="100%" alt="Administrator dashboard" src="public/images/dashboard.webp">
+
+Plain PHP 8.5 (OOP, MVC), MySQL/MariaDB through PDO, jQuery and Bootstrap. No framework to learn, nothing to compile: `composer install`, migrate, run.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Employee applies] --> B{Pending}
+    B -->|Admin accepts| C[Accepted]
+    B -->|Admin rejects| D[Rejected]
+    C --> E[Certificate to print]
+```
+
+1. **Apply.** The employee picks a leave type and dates and gives a reason.
+2. **Review.** The request reaches the administrator's bell and dashboard as *pending*.
+3. **Decide.** The administrator accepts or rejects it. An acceptance records who approved it and when; the employee's bell tells them it was decided.
+4. **Print.** An accepted leave has a certificate with the letterhead, reference number, approval stamp and signature blocks you set once under **Settings**. Dates can be adjusted before printing. A leave that was not accepted has no certificate.
+
+Under the hood:
+
+- **One entry point.** Every request passes through `public/index.php`, the only PHP file inside the web root. It loads `bootstrap/app.php` (the autoloader, loaded here and nowhere else) and then `routes/web.php`, where all routes are declared (`Route::get`, `post`, `put`, `delete`). `Route::middleware(SessionAuthMiddleware::class, fn)` guards the signed-in area; `GuestMiddleware` keeps signed-in users off the login pages.
+- **MVC.** Controllers in `app/controllers` return `View::render('admin.employees.index', ...)`. Models in `app/models` extend a small query builder, `BaseModel`, over PDO. A controller can also return `View::json([...])` or an array, and any page answers `Accept: application/json` with JSON.
+- **Layouts and partials.** `views/layouts/` holds the page shells: `dashboard` (both panels), `auth` (sign-in, register, reset) and `landing` (the public home). Their fragments live in `views/partials/`. `Controller::shell()` supplies the menu (`config/menu.php`), bell counts and user name, so views never query the database.
+- **Lists.** Every list page is one config array handed to `views/partials/datatable.php`, which renders the search box, page-size picker, table and delete dialog. The rows come from the vendored ShimmerDataTable script and a JSON endpoint.
+- **Services.** `LeaveInsights` computes the dashboard figures, `LeaveDocument` reads the certificate in one query, and `Settings` holds the letterhead.
+- **Database tooling.** `bin/migrate.php` builds tables from blueprints in `app/database`; `bin/seed.php` fills them with demo data.
+
+## UI | UX
+
+One calm palette, small type (Inter, bundled), and a light and a dark theme that follow a switch in the top bar. The top bar stays navy; the sidebar follows the theme, so it is light in light mode and dark in dark mode.
+
+| Light | Dark |
+|---|---|
+| <img alt="Dashboard, light" src="public/images/dashboard.webp"> | <img alt="Dashboard, dark" src="public/images/dashboard_dark.webp"> |
+
+#### Lists that search as you type
+<img width="100%" alt="Applied leaves" src="public/images/applied_admin.webp">
+
+#### The leave certificate and the settings behind it
+| Certificate | Settings |
+|---|---|
+| <img alt="Leave certificate" src="public/images/leave_document.webp"> | <img alt="Settings" src="public/images/settings.webp"> |
+
+#### Applying for leave
+<img width="100%" alt="Apply for leave" src="public/images/employee_apply_leave.webp">
+
+#### Home and sign in
+| Home | Sign in |
+|---|---|
+| <img alt="Home" src="public/images/home.webp"> | <img alt="Sign in" src="public/images/login.webp"> |
+
+#### On a phone
+<img width="280" alt="Mobile" src="public/images/mobile_responsive.webp">
+
+#### Database design
+
+```mermaid
+erDiagram
+    roles ||--o{ users : "has"
+    departments ||--o{ users : "has"
+    users ||--o{ appliedleaves : "applies"
+    users |o--o{ appliedleaves : "approves"
+    leavetypes ||--o{ appliedleaves : "is of"
+    users {
+        int id PK
+        string first_name
+        string last_name
+        string email
+        string verify_status
+        int department_id FK
+        int role_id FK
+    }
+    appliedleaves {
+        int id PK
+        int applied_by FK
+        int leavetype_id FK
+        date from_date
+        date to_date
+        string status
+        int approved_by FK
+        datetime approved_at
+    }
+    leavetypes {
+        int id PK
+        string name
+        int minimum_period
+    }
+    departments {
+        int id PK
+        string name
+    }
+    roles {
+        int id PK
+        string name
+    }
+    settings {
+        int id PK
+        string org_name
+        string logo
+        string ref_prefix
+        string doc_title
+    }
+```
+
+`settings` holds a single row: the letterhead and reference format used on every certificate.
+
+## Features
+
+**Public site**
+- Landing page with an about section and the leave policy highlights.
+- Registration with email verification, login, and password reset by email.
+
+**Employees**
+- Apply for leave: choose a leave type and dates, add a reason.
+- Follow each request as pending, accepted or rejected, and print the certificate of an accepted one.
+- Dashboard with their requests, days taken this year, who is on leave today and a calendar.
+- Bell notification showing how many of their requests have been decided.
+- See their department and every leave type with its description.
+- Edit their profile.
+
+**Administrators**
+- Create, edit and delete employees, departments and leave types.
+- Review each request and accept or reject it, with remaining days recorded.
+- Dashboard with organisation totals, requests by status, accepted days by month and how many are out today.
+- Bell notification showing how many requests are waiting for a decision.
+- **Settings**: organisation name, address, contact details, logo, reference prefix and number length, certificate title and footer. Set once, used on every certificate.
+
+**For everyone**
+- Search, page size and paging on every list, without reloading the page.
+- A light and a dark theme. The choice is remembered per browser under `bsTheme` and applied before the first paint, so there is no flash. The palette and text colours live in `public/assets/css/theme.css`, which every layout loads last; text meets WCAG AA contrast in both themes.
+- Automatic sign-out after 15 minutes of inactivity, with a warning first (`Auth::IDLE_TIMEOUT`).
+- One design for both roles. The sidebar is built from the signed-in role, and each panel is closed to the other role: an employee who opens an admin URL is sent back to their own dashboard, and the other way round.
 
 ## Requirements
 
@@ -16,7 +148,7 @@ You need all of the following before installing.
 | **Composer** | 2.x | Installs PHPMailer and Faker. |
 | **Web server** | nginx + PHP-FPM, Apache (mod_rewrite), or PHP's built-in server for development | Must serve the `public/` folder. |
 | SMTP account | any provider | Needed for registration emails and password reset. The rest of the app works without it. |
-| Browser | any current Chrome, Firefox, Safari or Edge | The UI loads Bootstrap icons, Font Awesome and DOMPurify from public CDNs, so the browser needs internet access. |
+| Browser | any current Chrome, Firefox, Safari or Edge | jQuery, Bootstrap, Bootstrap Icons, Font Awesome and DOMPurify load from public CDNs, so the browser needs internet access. The Inter font is bundled. |
 
 Check your setup:
 
@@ -39,7 +171,7 @@ Composer libraries (installed for you): `phpmailer/phpmailer` ^6.6 and `fakerphp
    composer install
    ```
 
-2. **Point it at your database.** Copy the sample and edit it. Use a database dedicated to this app: the migration drops and recreates its tables.
+2. **Point it at your database.** Copy the sample and edit it. Use a database of its own for this app.
 
    ```bash
    cp src/database_sample.php src/database.php
@@ -86,51 +218,7 @@ Composer libraries (installed for you): `phpmailer/phpmailer` ^6.6 and `fakerphp
 
 Change or delete these before the app is reachable by anyone else.
 
-## Features
-
-**Public site**
-- Landing page with an about section and the leave policy highlights.
-- Registration with email verification, login, and password reset by email.
-
-**Employees**
-- Apply for leave: choose a leave type and dates, add a description.
-- Follow each request as pending, accepted or rejected.
-- Bell notification showing how many of their requests have been decided.
-- See their department and every leave type with its description.
-- Edit their profile.
-
-**Administrators**
-- Create, edit and delete employees, departments and leave types.
-- Review each request and accept or reject it, with remaining days recorded.
-- Bell notification showing how many requests are waiting for a decision.
-- Dashboard with organisation-wide totals.
-
-**Dark mode and auto-logout.** A switch in the top bar (inline in the landing header, top right on the sign-in pages) flips between light and dark. The choice is remembered per browser under `bsTheme` and applied before the first paint, so there is no flash. Both themes are driven by `public/assets/css/theme.css`, which every layout loads last; the palette (a calm indigo `#4b6ed6` on deep navy) and the text colours are defined there once, and every text meets WCAG AA contrast in both themes. After 15 minutes of inactivity users get a warning and are then logged out (`SessionAuthMiddleware::IDLE_TIMEOUT`).
-
-**One design, two roles.** Admins and employees share the same dashboard layout. The sidebar menu is built from the signed-in role, and each panel is closed to the other role: an employee who opens an admin URL is sent back to their own dashboard (and the other way round).
-
-## UI | UX
-
-#### Database Design
-<img width="100%" alt="Database Design" src="public/images/database_design.webp">
-
-#### Home Page
-<img width="100%" alt="Home Page" src="public/images/home.webp">
-
-#### Login
-<img width="100%" alt="Login" src="public/images/login.webp">
-
-#### Admin Applied Leaves
-<img width="100%" alt="Leaves" src="public/images/applied_admin.webp">
-
-#### Employee Applied Leaves
-<img width="100%" alt="Leaves" src="public/images/employee_apply_leave.webp">
-
-#### Mobile Responsive
-<img width="100%" alt="Leaves" src="public/images/mobile_responsive.webp">
-
 ## Web server setup
-
 **nginx + PHP-FPM**
 
 ```nginx
@@ -155,31 +243,26 @@ server {
 
 **Apache**: set `DocumentRoot` to `public/` and enable `mod_rewrite`. The bundled `public/.htaccess` sends every non-file request to `index.php`, redirects HTTP to HTTPS, and sets the Nairobi time zone.
 
-**Anything else**: keep `app/`, `bootstrap/`, `routes/`, `src/`, `views/`, `vendor/`, `logs/` and `bin/` outside the web root or unreachable. Only `public/` should be exposed, and `public/index.php` is the only PHP file that runs.
-
-## How it works
-
-- **One entry point.** Every request passes through `public/index.php`, the only PHP file inside the web root. It loads `bootstrap/app.php`, which loads the main router, `routes/web.php`, where routes are declared (`Route::get`, `post`, `put`, `delete`). Routes under the session group go through `SessionAuthMiddleware`.
-- **MVC.** Controllers in `app/controllers` return a `View::render('admin.employees.index', ...)` result. Models in `app/models` extend a small query-builder `BaseModel` (in `app/support`) over PDO. A controller can also return `View::json([...])` or a plain array, and any page returns JSON for a request with `Accept: application/json`.
-- **Layouts and partials.** `views/layouts/` holds only complete page shells: `dashboard` (admin and employee panels), `auth` (login, register, password reset) and `landing` (the public home page). Their fragments (top bar, sidebar, footer, flash message, head) live in `views/partials/`. A controller picks the layout (`View::render(...)->withLayout('auth')`); the default follows the view's folder. The role check is in `SessionAuthMiddleware`, and the menu, bell counts and user name are supplied by `Controller::shell()` (menu items in `config/menu.php`), so views never query the database.
-- **Database tooling.** `bin/migrate.php` builds tables from blueprints in `app/database`; `bin/seed.php` fills them.
-- **Leave statuses.** `pending` until an admin sets it to `accepted` or `rejected`.
+**Anything else**: keep `app/`, `bootstrap/`, `config/`, `routes/`, `src/`, `views/`, `vendor/`, `logs/` and `bin/` outside the web root or unreachable. Only `public/` should be exposed, and `public/index.php` is the only PHP file that runs.
 
 ## Project layout
 
 ```
-public/              The only web-facing folder: index.php (the one entry point), .htaccess, assets/, images/
-bootstrap/           app.php: autoload and load the router
+public/              The only web-facing folder: index.php (the one entry point), .htaccess, assets/ (css, js, fonts), images/, uploads/ (the logo)
+bootstrap/           app.php: loads the autoloader, for the web and for bin/
 routes/              web.php: the main router (all routes)
+config/              menu.php: the sidebar entries and the roles that see them
 app/
+  Auth/              Sign-in state, the signed-in role and the idle timeout
+  Middleware/        SessionAuthMiddleware (signed in, right panel, not idle) and GuestMiddleware
   controllers/       Controller base, FrontEnd, Session, admin/ and employee/ controllers
   models/            User, Role, Department, LeaveType, AppliedLeave
+  Services/          LeaveInsights (dashboard figures), LeaveDocument (the certificate), Settings (the letterhead)
   support/           Route and BaseModel (router and query builder)
   database/          PDO wrapper, migrations, blueprints, seeder
-  Middleware/        Session authentication
   Responses/         View rendering, JSON responses and redirects
-views/               Pages (admin/, employee/, frontend/), layouts/ (page shells), partials/ (fragments), errors/
-config/              menu.php: the sidebar entries and the roles that see them
+  messages/          Flash messages
+views/               admin/, employee/, frontend/ and print/ pages, layouts/ (page shells), partials/ (fragments, datatable.php), errors/
 bin/                 migrate.php, seed.php (command line only)
 src/                 Your local config: database.php, smtp.php
 logs/                Runtime logs and the database-error page
