@@ -24,7 +24,7 @@ $expired = $data->expired;
           <h4>Details
             <a href="/admin/appliedleaves" class="btn btn-danger btn-back float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left"></i></a>
             <?php if ($appliedleave?->status === 'accepted'): ?>
-            <a href="/admin/appliedleave/print/<?= $appliedleave->id; ?>" class="btn btn-secondary float-end me-1" title="Print"><i class="bi bi-printer"></i></a>
+            <a href="/admin/appliedleave/print/<?= $appliedleave->id; ?>" class="btn btn-secondary btn-print float-end me-1" title="Print" aria-label="Print"><i class="bi bi-printer"></i></a>
             <?php endif; ?>
           </h4>
         </div>
