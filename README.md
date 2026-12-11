@@ -1,6 +1,6 @@
 # Leave Management System
 
-Ask in a few clicks. Decide in one. Print a certificate with your own letterhead on it. No spreadsheets, no email chains.
+Apply in a few clicks. Decide in one. Print a certificate with your own letterhead on it. No spreadsheets, no email chains.
 
 Plain PHP 8.5, MySQL or MariaDB and a little JavaScript. No framework to learn, nothing to compile.
 
