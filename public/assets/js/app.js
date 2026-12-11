@@ -2,32 +2,7 @@ $(document).ready(function () {
   let sessionExpired = false;
   let oldUrl = window.location.pathname;
 
-  // Function to create spinner container
-  function createSpinnerContainer() {
-    const spinnerContainer = document.createElement('div');
-    spinnerContainer.style.position = 'fixed';
-    spinnerContainer.style.top = '50%';
-    spinnerContainer.style.left = '50%';
-    spinnerContainer.style.transform = 'translate(-50%, -50%)';
-    spinnerContainer.style.display = 'flex';
-    spinnerContainer.style.flexDirection = 'row';
-    spinnerContainer.style.justifyContent = 'center';
-    spinnerContainer.style.alignItems = 'center';
-    spinnerContainer.style.width = '100vw';
-    spinnerContainer.style.height = '100vh';
-    spinnerContainer.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
-    return spinnerContainer;
-  }
-
-  // Function to create spinner element
-  function createSpinnerElement(spinnerClass) {
-    const loadingSpinner = document.createElement('div');
-    loadingSpinner.classList.add('spinner-grow', spinnerClass);
-    loadingSpinner.setAttribute('role', 'status');
-    loadingSpinner.style.margin = '0 10px'; // Space between spinners
-    loadingSpinner.innerHTML = '<span class="visually-hidden">Loading...</span>';
-    return loadingSpinner;
-  }
+  $('<div class="nav-progress" hidden></div>').appendTo('body');
 
   // Function to execute any inline scripts in the loaded content
   function executeInlineScripts(response) {
@@ -42,22 +17,17 @@ $(document).ready(function () {
 
   // Function to update content based on URL
   function updateContent(url, callback) {
-    const spinnerClasses = ['text-primary', 'text-secondary', 'text-success', 'text-danger', 'text-warning', 'text-info', 'text-dark'];
-    const spinnerContainer = createSpinnerContainer();
-
-    spinnerClasses.forEach(spinnerClass => {
-      const loadingSpinner = createSpinnerElement(spinnerClass);
-      spinnerContainer.appendChild(loadingSpinner);
-    });
+    let slow;
 
     const request = {
       url: url,
       type: 'GET',
       beforeSend: () => {
-        $('#main').html('').append(spinnerContainer);
+        slow = setTimeout(() => $('.nav-progress').prop('hidden', false), 200);
       },
       complete: () => {
-        spinnerContainer.remove();
+        clearTimeout(slow);
+        $('.nav-progress').prop('hidden', true);
       },
       success: function (response) {
         const mainContent = $(response).find('#main').html();
