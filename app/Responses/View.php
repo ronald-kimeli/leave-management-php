@@ -172,12 +172,4 @@ class View
         header("Location: $redirectUrl", true, $statusCode);
         exit();
     }
-
-    /** Send a finished HTML page that has no dashboard around it (a printout) and stop. */
-    public static function standalone(string $template, array $data = []): never
-    {
-        extract($data);
-        require __DIR__ . '/../../views/' . str_replace('.', '/', $template) . '.php';
-        exit;
-    }
 }
