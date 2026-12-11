@@ -4,6 +4,21 @@ $e = fn(mixed $v): string => htmlspecialchars((string) $v, ENT_QUOTES);
 $nice = fn(string $ymd): string => date('j M Y', strtotime($ymd));
 $long = fn(string $ymd): string => date('l, j F Y', strtotime($ymd));
 $days = $doc['days'] . ($doc['days'] === 1 ? ' day' : ' days');
+
+// A rubber-stamp look: white nicks and scratches cut into the ink, the same for a given reference every time it is printed.
+$rng = new Random\Randomizer(new Random\Engine\Mt19937(crc32($doc['ref'])));
+$nicks = '';
+for ($i = 0; $i < 150; $i++) {
+    $edge = $i % 3 === 0;
+    [$x, $y] = $edge
+        ? ($rng->getInt(0, 1) ? [$rng->getInt(40, 1960) / 10, $rng->getInt(0, 1) ? 4 : 60] : [$rng->getInt(0, 1) ? 4 : 196, $rng->getInt(60, 580) / 10])
+        : [$rng->getInt(0, 2000) / 10, $rng->getInt(0, 640) / 10];
+    $nicks .= sprintf('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f"/>', $x, $y, $rng->getInt(3, $edge ? 30 : 12) / 10, $rng->getInt(3, $edge ? 18 : 9) / 10);
+}
+$scratches = '';
+for ($i = 0; $i < 8; $i++) {
+    $scratches .= sprintf('<path d="M%d %d l%d %d" stroke-width="%.1f"/>', $rng->getInt(0, 200), $rng->getInt(0, 64), $rng->getInt(-45, 45), $rng->getInt(-10, 10), $rng->getInt(4, 10) / 10);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,12 +58,12 @@ $days = $doc['days'] . ($doc['days'] === 1 ? ' day' : ' days');
     dd.wide, dt.wide { grid-column: 1 / -1; }
     .ok { color: var(--ok); }
 
-    .sign { display: grid; grid-template-columns: 1fr 32mm 1fr; align-items: end; gap: 1rem; margin-top: auto; padding-top: 1.6rem; }
+    .sign { display: grid; grid-template-columns: 1fr 46mm 1fr; align-items: end; gap: 1rem; margin-top: auto; padding-top: 1.6rem; }
     .sign .who { padding-top: .35rem; border-top: 1px solid var(--ink); }
     .sign .who b { display: block; }
     .sign .who span { display: block; color: var(--muted); font-size: 8pt; }
     .sign .pad { height: 20mm; }
-    .seal { width: 28mm; margin: 0 auto; color: var(--ok); transform: rotate(-8deg); }
+    .stamp { display: block; width: 44mm; margin: 0 auto; color: var(--ok); transform: rotate(-6deg); }
 
     .note { margin: 1.6rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 7.5pt; text-align: center; }
     .note b { color: var(--ink); }
@@ -115,11 +130,14 @@ $days = $doc['days'] . ($doc['days'] === 1 ? ' day' : ' days');
         <div class="pad"></div>
         <div class="who"><b><?= $e($doc['employee']) ?></b><span>Employee · signed <?= $nice($doc['issued']) ?></span></div>
       </div>
-      <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Approved">
-        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1"/>
-        <path d="M34 44l11 11 22-24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="50" y="73" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="currentColor">APPROVED</text>
+      <svg class="stamp" viewBox="0 0 200 64" role="img" aria-label="Approved">
+        <g fill="none" stroke="currentColor">
+          <rect x="4" y="4" width="192" height="56" rx="3" stroke-width="3.2"/>
+          <rect x="10" y="10" width="180" height="44" rx="1.5" stroke-width="1.2"/>
+        </g>
+        <text x="100" y="42.5" text-anchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs" font-size="27" font-weight="800" font-family="Inter, system-ui, sans-serif" fill="currentColor">APPROVED</text>
+        <g fill="#fff"><?= $nicks ?></g>
+        <g fill="none" stroke="#fff"><?= $scratches ?></g>
       </svg>
       <div>
         <div class="pad"></div>
