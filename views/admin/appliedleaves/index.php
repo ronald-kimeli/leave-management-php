@@ -57,7 +57,7 @@
 </div>
 
 <!-- Include jQuery and any necessary libraries -->
-<script src="/assets/frontend/js/jquery.min.js"></script>
+<script src="https://code.jquery.com/jquery-4.1.0.min.js" integrity="sha384-UGSi5euAzE1p4sK41+yKs3vtdPcidmaW6fY2NUITZkjIPyMVUUYB/BV4A5Oa8uu2" crossorigin="anonymous"></script>
 <script src="/assets/js/PaginationTable.js"></script>
 
 <script>

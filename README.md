@@ -105,7 +105,7 @@ Change or delete these before the app is reachable by anyone else.
 - Bell notification showing how many requests are waiting for a decision.
 - Dashboard with organisation-wide totals.
 
-**Dark mode and auto-logout.** A toggle in the top bar switches between light and dark (remembered per browser), both driven by `public/assets/css/theme.css`. After 15 minutes of inactivity users get a warning and are then logged out (`SessionAuthMiddleware::IDLE_TIMEOUT`).
+**Dark mode and auto-logout.** A switch in the top bar (inline in the landing header, top right on the sign-in pages) flips between light and dark. The choice is remembered per browser under `bsTheme` and applied before the first paint, so there is no flash. Both themes are driven by `public/assets/css/theme.css`, which every layout loads last; the palette (a calm indigo `#4b6ed6` on deep navy) and the text colours are defined there once, and every text meets WCAG AA contrast in both themes. After 15 minutes of inactivity users get a warning and are then logged out (`SessionAuthMiddleware::IDLE_TIMEOUT`).
 
 **One design, two roles.** Admins and employees share the same dashboard layout. The sidebar menu is built from the signed-in role, and each panel is closed to the other role: an employee who opens an admin URL is sent back to their own dashboard (and the other way round).
 

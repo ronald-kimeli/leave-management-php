@@ -19,6 +19,9 @@
 
 <body>
   <?php require __DIR__ . '/../partials/flash.php'; ?>
+  <div class="position-absolute top-0 end-0 m-3" style="z-index: 1030;">
+    <?php $themeToggleClass = ''; require __DIR__ . '/../partials/theme-toggle.php'; ?>
+  </div>
   <?= $content ?>
 
   <?php require __DIR__ . '/../partials/public/scripts.php'; ?>

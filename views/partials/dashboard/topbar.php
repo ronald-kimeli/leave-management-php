@@ -15,11 +15,8 @@
   <!-- Navbar-->
   <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4 ">
 
-    <li class="nav-item mx-1">
-      <button type="button" class="nav-link btn btn-link" data-theme-toggle title="Toggle dark mode" aria-label="Toggle dark mode">
-        <i class="fas fa-moon fa-fw theme-icon-light"></i>
-        <i class="fas fa-sun fa-fw theme-icon-dark"></i>
-      </button>
+    <li class="nav-item mx-1 d-flex align-items-center">
+      <?php $themeToggleClass = 'text-white'; require __DIR__ . '/../theme-toggle.php'; ?>
     </li>
     <!-- Nav Item - Alerts -->
     <li class="nav-item dropdown no-arrow mx-1">

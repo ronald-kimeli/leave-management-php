@@ -77,7 +77,7 @@ html body {
 
 .search-container .left button {
     padding: 8px 12px !important;
-    background-color: var(--app-primary) !important;
+    background-color: var(--app-btn) !important;
     color: #fff !important;
     border: none !important;
     border-radius: 4px !important;
