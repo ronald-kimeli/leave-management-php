@@ -65,6 +65,7 @@ erDiagram
     departments ||--o{ users : "has"
     users ||--o{ appliedleaves : "applies"
     users |o--o{ appliedleaves : "approves"
+    users ||--o{ remember_tokens : "stays signed in on"
     leavetypes ||--o{ appliedleaves : "is of"
     users {
         int id PK
@@ -98,6 +99,13 @@ erDiagram
         int id PK
         string name
     }
+    remember_tokens {
+        int id PK
+        int user_id FK
+        string selector
+        string token_hash
+        datetime expires_at
+    }
     settings {
         int id PK
         string org_name
@@ -107,13 +115,14 @@ erDiagram
     }
 ```
 
-`settings` holds a single row: the letterhead and reference format used on every certificate.
+`settings` holds a single row: the letterhead and reference format used on every certificate. `remember_tokens` has one row per device that ticked **Remember Me**: only a hash of the cookie's secret is stored, and the rows go when the user is deleted.
 
 ## Features
 
 **Public site**
 - Landing page with an about section and the leave policy highlights.
 - Registration with email verification, login, and password reset by email.
+- **Remember Me** keeps a device signed in for 30 days, even after the browser is closed and past the 15-minute idle sign-out. Signing out, or changing the password, ends it.
 
 **Employees**
 - Apply for leave: choose a leave type and dates, add a reason.

@@ -111,6 +111,18 @@ $migrations = [
             $table->datetime('approved_at')->nullable()->comments("When the leave was accepted");
         },
     ],
+    [
+        'id' => '2026_12_11_000001_create_remember_tokens_table',
+        'type' => 'create',
+        'table' => 'remember_tokens',
+        'up' => function ($table) {
+            $table->increments('id');
+            $table->foreign('user_id')->required()->comments("Foreign key to users table; one row per remembered device")->references('users', 'id');
+            $table->string('selector', 24)->required()->unique()->comments("Public half of the cookie token");
+            $table->string('token_hash', 64)->required()->comments("SHA-256 of the secret half; the secret itself is never stored");
+            $table->datetime('expires_at'); // last: the builder's date types take no modifiers; the code always sets it
+        },
+    ],
 ];
 
 $args = array_slice($argv, 1);

@@ -33,7 +33,7 @@
 
                                     <div class="form-group">
                                         <div class="custom-control custom-checkbox small">
-                                            <input type="checkbox" class="custom-control-input" id="customCheck">
+                                            <input type="checkbox" class="custom-control-input" id="customCheck" name="remember" value="1">
                                             <label class="custom-control-label" for="customCheck">
                                                 Remember Me
                                             </label>

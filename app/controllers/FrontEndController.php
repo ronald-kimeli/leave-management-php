@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use app\Auth\Auth;
+use app\Auth\RememberMe;
 use app\models\User;
 use app\Responses\View;
 use app\models\Department;
@@ -127,6 +128,7 @@ class FrontEndController extends Controller
                     $user->reset_token_expiration = null;
 
                     if ($user->update()) {
+                        RememberMe::revoke($user->id);
                         $_SESSION['message'] = "Password reset successfully.";
                         $_SESSION['message_code'] = "success";
                         return View::redirect('/login', "Password reset successfully. You can now log in.", "success", 302);
@@ -217,7 +219,9 @@ class FrontEndController extends Controller
                             return View::redirect('/login', "incorrect username or password!", "warning", 302);
                         }
 
-                        Auth::login($data->email, $data->first_name . ' ' . $data->last_name, $data->role->name);
+                        $remember = isset($request['remember']);
+                        Auth::login($data->email, $data->first_name . ' ' . $data->last_name, $data->role->name, $remember);
+                        $remember && RememberMe::issue($data->id);
 
                         if (Auth::role() === "admin") // admin
                         {
