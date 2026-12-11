@@ -159,6 +159,12 @@ body {
   --pill: var(--app-danger-text);
 }
 
+.shimmer-datatable-wrapper td .badge {
+  --bs-badge-font-size: 0.78rem;
+  --bs-badge-padding-x: 0.7em;
+  --bs-badge-padding-y: 0.35em;
+}
+
 [data-bs-theme="dark"] .shimmer-datatable-wrapper td .btn.btn-sm:not(.group-expand-toggle):hover {
   color: var(--app-body);
 }
@@ -168,6 +174,13 @@ body {
   background-color: var(--app-surface);
   border-color: var(--app-border);
   color: var(--app-text);
+}
+
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+  background-color: var(--app-surface-muted);
+  color: var(--app-text-muted);
 }
 
 .btn-primary {
