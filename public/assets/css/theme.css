@@ -560,3 +560,10 @@ textarea::placeholder {
 .table.dash-table > :not(caption) > * > * {
   padding: 0.65rem 1rem;
 }
+
+/* Back: the red button is wide with softly rounded corners, and the arrow is a plain one */
+.btn-back {
+  padding: 0.3rem 1.25rem;
+  border-radius: 0.4rem;
+  line-height: 1.4;
+}
