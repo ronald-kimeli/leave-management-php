@@ -16,7 +16,7 @@ final class SessionAuthMiddleware
         if (!Auth::check()) {
             View::redirect('/login', 'Unauthenticated! Please log in!', 'error');
         }
-        if (Auth::idleFor() > Auth::IDLE_TIMEOUT) {
+        if (!Auth::remembered() && Auth::idleFor() > Auth::IDLE_TIMEOUT) {
             Auth::logout();
             View::redirect('/login', 'Session expired! Please log in again.', 'error');
         }

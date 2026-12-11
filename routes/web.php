@@ -18,6 +18,7 @@ use app\controllers\employee\DashboardController as EmployeeDashboardController;
 
 Route::middleware(GuestMiddleware::class, function () {
     Route::get('/', ['controller' => FrontEndController::class, 'method' => 'index']);
+    Route::get('/welcome', ['controller' => FrontEndController::class, 'method' => 'welcome']);
     Route::get('/register', ['controller' => FrontEndController::class, 'method' => 'registerForm']);
     Route::get('/login', ['controller' => FrontEndController::class, 'method' => 'login']);
     Route::get('/forgot/password', ['controller' => FrontEndController::class, 'method' => 'forgotPassword']);

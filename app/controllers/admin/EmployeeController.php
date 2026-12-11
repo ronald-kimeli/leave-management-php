@@ -2,6 +2,7 @@
 
 namespace app\controllers\admin;
 
+use app\Auth\RememberMe;
 use app\models\Role;
 use app\models\User;
 use app\Responses\View;
@@ -168,6 +169,7 @@ class EmployeeController extends Controller
                 $password = $this->parseInput($request['password']);
                 if ($password !== '') {
                     $employee->password = $password;
+                    RememberMe::revoke($employee->id);
                 }
                 $employee->role_id = $this->parseInput($request['role_id']);
                 $employee->status = isset($request['status']) == true ? 'active' : 'disabled';
