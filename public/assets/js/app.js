@@ -101,7 +101,7 @@ $(document).ready(function () {
   // Function to handle link clicks
   function handleLinkClick(event) {
     var href = $(this).attr('href');
-    if (href.startsWith('mailto:')) {
+    if (href.startsWith('mailto:') || this.target === '_blank') {
       return;
     }
 
@@ -135,10 +135,14 @@ $(document).ready(function () {
     // Get the alert div
     var alertDiv = $('#alertMessage');
     var form = $(this);
+    var upload = form.attr('enctype') === 'multipart/form-data';
     $.ajax({
       url: form.attr('action'),
       type: form.attr('method') || 'POST',
-      data: form.serialize(),
+      // Forms that upload a file go as FormData; everything else stays url-encoded
+      data: upload ? new FormData(this) : form.serialize(),
+      processData: !upload,
+      contentType: upload ? false : undefined,
       success: function (response) {
         // console.log(response);
         // Parse the response

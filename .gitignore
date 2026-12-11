@@ -10,3 +10,6 @@ vendor
 global.php
 .idea/
 
+
+public/uploads/*
+!public/uploads/.gitkeep

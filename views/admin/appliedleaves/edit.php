@@ -1,25 +1,10 @@
 <?php /** @var object|null $data View data supplied by the controller. */ ?>
 <?php
-// Your PHP code to initialize $appliedleave and $total_days
-$appliedleave = $data ? $data->appliedleave[0] : null;
-$from_date = $appliedleave ? $appliedleave->from_date : '';
-$to_date = $appliedleave ? $appliedleave->to_date : '';
-
-$total_days = '';
-$warning_message = '';
-
-if ($from_date && $to_date) {
-    $date1 = new DateTime($from_date);
-    $date2 = new DateTime($to_date);
-    $interval = $date1->diff($date2);
-    $total_days = $interval->days + 1; // +1 to include the end date
-
-    // Check if the selected dates are in the past
-    $today = new DateTime();
-    if ($appliedleave->status === 'pending' && $today > $date2) {
-        $warning_message = 'The selected dates have passed and cannot be updated.';
-    }
-}
+$appliedleave = $data->appliedleave;
+$from_date = $appliedleave->from_date;
+$to_date = $appliedleave->to_date;
+$total_days = $data->total_days;
+$warning_message = $data->warning;
 ?>
 
 <div class="container-fluid px-4">
@@ -36,8 +21,7 @@ if ($from_date && $to_date) {
       <div class="card">
         <div class="card-header">
           <h4>Update
-            <a href="/admin/appliedleaves" class="btn btn-danger float-end"><i
-                class="bi bi-arrow-left-circle-fill"></i></a>
+            <a href="/admin/appliedleaves" class="btn btn-danger float-end" title="Back" aria-label="Back"><i class="bi bi-arrow-left-circle-fill"></i></a>
           </h4>
         </div>
         <div class="card-body">
@@ -132,7 +116,3 @@ if ($from_date && $to_date) {
 
   calculateDays();
 </script>
-
-<?php
-require __DIR__ . "/../../layouts/dashboard/footer.php";
-?>

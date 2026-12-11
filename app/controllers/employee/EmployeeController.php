@@ -2,6 +2,8 @@
 
 namespace app\controllers\employee;
 
+use app\Auth\Auth;
+use app\Services\LeaveDocument;
 use app\controllers\Controller;
 use app\models\AppliedLeave;
 use app\models\LeaveType;
@@ -12,7 +14,7 @@ class EmployeeController extends Controller
 {
     public function employeeProfile()
     {
-        $email = $_SESSION['auth_user']['user_email'];
+        $email = Auth::email();
         $user = User::model()->where(['email'=> $email])->get()[0]; 
         $viewData = [
             'user' => $user,
@@ -24,7 +26,7 @@ class EmployeeController extends Controller
 
     public function employeeDepartment()
     {
-        $email = $_SESSION['auth_user']['user_email'];
+        $email = Auth::email();
         $department = User::model()->where(['email' => $email])->get()[0]->department;   
         $viewData = [
             'department' => $department,
@@ -36,7 +38,7 @@ class EmployeeController extends Controller
 
     public function employeeAppliedleaves()
     {
-        $email = $_SESSION['auth_user']['user_email'];
+        $email = Auth::email();
         $user_id = User::model()->where(['email' => $email])->get('id')[0]->id; 
         $appliedleaves = AppliedLeave::model()->where(['applied_by' => $user_id])->get();
 
@@ -113,7 +115,7 @@ class EmployeeController extends Controller
 
     public function employeeApplyleaveForm()
     {
-        $email = $_SESSION['auth_user']['user_email'];
+        $email = Auth::email();
         $user_id = User::model()->where(['email' => $email])->get('id')[0]->id; 
         $leave_type = LeaveType::model()->orderBy('created_at')->all();
 
@@ -148,10 +150,18 @@ class EmployeeController extends Controller
         }
     }
 
+    public function printLeave($id)
+    {
+        $doc = LeaveDocument::for((int) $id, Auth::email())
+            ?? View::redirect('/employee/appliedleaves', 'Only your approved leaves have a document', 'warning', 302);
+
+        View::standalone('print.leave', ['doc' => $doc, 'backUrl' => '/employee/appliedleaves']);
+    }
+
     public function employeeLogout($data)
     {
-        if (isset($data['logout_btn']) && isset($_SESSION['auth_user']['user_email'])) {
-            $this->destroySession();
+        if (isset($data['logout_btn'])) {
+            Auth::logout();
             View::redirect("/", "Logged out successfully", "success", 302);
         }
     }

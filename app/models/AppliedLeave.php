@@ -8,7 +8,7 @@ use app\models\User;
 class AppliedLeave extends BaseModel
 {
     protected $tableName = 'appliedleaves';
-    protected $fillable = ['applied_by', 'leavetype_id', 'description', 'from_date', 'to_date', 'status', 'remaining_days'];
+    protected $fillable = ['applied_by', 'leavetype_id', 'description', 'from_date', 'to_date', 'status', 'remaining_days', 'approved_by', 'approved_at'];
 
     /**
      * Define the 'applied_by' relationship method to fetch the associated User.
@@ -30,5 +30,18 @@ class AppliedLeave extends BaseModel
         return $this->belongsTo(LeaveType::class, 'leavetype_id');
     }
 
-}
+    public function totalDays(): int
+    {
+        return (new \DateTime($this->from_date))->diff(new \DateTime($this->to_date))->days + 1;
+    }
 
+    public function hasEnded(): bool
+    {
+        return new \DateTime() > new \DateTime($this->to_date);
+    }
+
+    public function daysLeft(): int
+    {
+        return (new \DateTime())->diff(new \DateTime($this->to_date))->days;
+    }
+}

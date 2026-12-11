@@ -1,6 +1,7 @@
 {
     "name": "shimmerphp/shimmerphp",
     "description": "Slim ShimmerPHP",
+    "license": "MIT",
     "require": {
         "php": "^8.5",
         "phpmailer/phpmailer": "^6.6",

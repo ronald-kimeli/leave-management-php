@@ -2,58 +2,32 @@
 
 namespace app\Middleware;
 
-class SessionAuthMiddleware
+use app\Auth\Auth;
+use app\Responses\View;
+
+final class SessionAuthMiddleware
 {
-    /** Seconds of inactivity after which a signed-in user is logged out (also read by public/assets/js/autologout.js). */
-    public const IDLE_TIMEOUT = 15 * 60;
-
-    // Constructor to start the session if it is not already started
-    public function __construct()
+    public function handle(string $path, string $method = 'GET'): bool
     {
-        if (session_status() == PHP_SESSION_NONE) {
-            session_start();
+        Auth::start();
+
+        if (!Auth::check()) {
+            View::redirect('/login', 'Unauthenticated! Please log in!', 'error');
         }
-    }
-
-    public function destroySession()
-    {
-        session_destroy();
-    }
-
-    public function handle($request_uri)
-    {
-        // Define protected routes
-        $protectedRoutes = ['/admin', '/employee'];
-
-        // Check if user is authenticated
-        if (!isset($_SESSION["auth"]) && !in_array($request_uri, $protectedRoutes)) {
-            // User is not authenticated
-            if ($request_uri !== '/login') {
-                $_SESSION['message'] = "Unauthenticated! Please log in!";
-                $_SESSION['message_code'] = 'error';
-                header("Location: /login", true, 302);
-                exit();
-            }
+        if (Auth::idleFor() > Auth::IDLE_TIMEOUT) {
+            Auth::logout();
+            View::redirect('/login', 'Session expired! Please log in again.', 'error');
         }
+        Auth::touch();
 
-        // Idle timeout: any authenticated request pushes the deadline forward.
-        if (isset($_SESSION['auth'])) {
-            $lastActivity = $_SESSION['last_activity'] ?? $_SESSION['session_start_time'] ?? time();
-            if (time() - $lastActivity > self::IDLE_TIMEOUT) {
-                $this->destroySession();
-                session_start();
-                $_SESSION['message'] = "Session expired! Please log in again.";
-                $_SESSION['message_code'] = 'error';
-                header("Location: /login", true, 302);
-                exit();
-            }
-            $_SESSION['last_activity'] = time();
+        $area = preg_match('#^/(admin|employee)(/|$)#', $path, $m) ? $m[1] : null;
 
-            // Admin routes are restricted to the admin role.
-            if (str_starts_with($request_uri, '/admin') && ($_SESSION['auth_role'] ?? null) !== 'admin') {
-                http_response_code(403);
-                exit('Forbidden');
-            }
+        if ($area === 'admin' && Auth::role() !== 'admin') {
+            http_response_code(403);
+            exit('Forbidden');
+        }
+        if ($area && $area !== Auth::role()) {
+            View::redirect(Auth::home(), 'Already logged in', 'warning');
         }
 
         return true;

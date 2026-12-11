@@ -2,40 +2,43 @@
 
 namespace app\controllers\employee;
 
+use app\Auth\Auth;
 use app\Responses\View;
 use app\models\LeaveType;
 use app\models\Department;
 use app\models\AppliedLeave;
 use app\controllers\Controller;
 use app\models\User;
+use app\Services\LeaveInsights;
 
 class DashboardController extends Controller
 {
     public function employeeDashboard()
     {
+        $user = User::model()->where(['email' => Auth::email()])->get()[0];
+        $insights = new LeaveInsights($user->id);
+        $year = (int) date('Y');
+        $status = $insights->statusCounts();
 
-        $email = $_SESSION['auth_user']['user_email'];
-        $user = User::model()->where(['email' => $email])->get()[0];
-        $departments = Department::model()->where(['id' => $user->department_id])->count();        
-        $apply_leave = AppliedLeave::model()->where(['applied_by' => $user->id])->count();
-        $leave_type = LeaveType::model()->count();
         $viewData = [
-            'departments' => $departments,
-            'apply_leave' => $apply_leave,
-            'leave_type' => $leave_type,
+            'apply_leave' => array_sum($status),
+            'leave_type' => LeaveType::model()->count(),
+            'status' => $status,
+            'months' => $insights->daysByMonth($year),
+            'recent' => $insights->latest(5),
+            'events' => $insights->events(),
+            'away' => $insights->onLeaveToday($user->department_id),
+            'year' => $year,
+            'name' => $user->first_name,
         ];
 
-        $headerTitle = 'Dashboard';
-        $message = isset($_SESSION['message']) ? $_SESSION['message'] : null;
-        $messageCode = isset($_SESSION['message_code']) ? $_SESSION['message_code'] : null;
-
-        return View::render('employee.dashboard', $viewData, $headerTitle, $message, $messageCode, 200);
+        return View::render('employee.dashboard', $viewData, 'Dashboard', $_SESSION['message'] ?? null, $_SESSION['message_code'] ?? null, 200);
     }
 
     public function logout($data)
     {
-        if (isset($data['logout_btn']) && isset($_SESSION['auth_user']['user_email'])) {
-            $this->destroySession();
+        if (isset($data['logout_btn'])) {
+            Auth::logout();
             View::redirect("/", "Logged out successfully", "success", 302);
         }
     }

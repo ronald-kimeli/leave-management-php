@@ -1,14 +1,13 @@
 
 <main id="forgot-password" class="auth-page">
-    <?php require __DIR__ . "/messages/message.php"; ?>
     <div class="auth-wrap">
         <div class="auth-card-col">
-            <div class="card o-hidden border-0 shadow-lg my-5">
+            <div class="card o-hidden border-0">
                 <div class="card-body p-0">
                     <div class="row">
-                        <div class="col-md-12 col-lg-6 bg-password-image bg-blue" style="background-size: cover;"></div>
-                        <div class="col-md-12 col-lg-6">
-                            <div class="p-5">
+                        <div class="col-lg-6 d-none d-lg-block bg-password-image bg-blue"></div>
+                        <div class="col-lg-6">
+                            <div class="p-4">
                                 <div class="text-center">
                                     <h1 class="h4 text-gray-900 mb-4">Forgot Your Password?</h1>
                                     <p class="mb-4">Enter your email address below and we'll send you a link to reset
