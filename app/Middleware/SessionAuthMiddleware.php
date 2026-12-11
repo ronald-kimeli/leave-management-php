@@ -3,7 +3,9 @@
 namespace app\Middleware;
 
 use app\Auth\Auth;
+use app\controllers\ErrorController;
 use app\Responses\View;
+use app\support\Route;
 
 final class SessionAuthMiddleware
 {
@@ -22,12 +24,8 @@ final class SessionAuthMiddleware
 
         $area = preg_match('#^/(admin|employee)(/|$)#', $path, $m) ? $m[1] : null;
 
-        if ($area === 'admin' && Auth::role() !== 'admin') {
-            http_response_code(403);
-            exit('Forbidden');
-        }
         if ($area && $area !== Auth::role()) {
-            View::redirect(Auth::home(), 'Already logged in', 'warning');
+            Route::abort((new ErrorController())->forbidden());
         }
 
         return true;

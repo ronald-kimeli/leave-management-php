@@ -134,7 +134,7 @@ erDiagram
 - Search, page size and paging on every list, without reloading the page.
 - A light and a dark theme. The choice is remembered per browser under `bsTheme` and applied before the first paint, so there is no flash. The palette and text colours live in `public/assets/css/theme.css`, which every layout loads last; text meets WCAG AA contrast in both themes.
 - Automatic sign-out after 15 minutes of inactivity, with a warning first (`Auth::IDLE_TIMEOUT`).
-- One design for both roles. The sidebar is built from the signed-in role, and each panel is closed to the other role: an employee who opens an admin URL gets a 403, and an admin who opens an employee URL is sent to their own dashboard.
+- One design for both roles. The sidebar is built from the signed-in role, and each panel is closed to the other role: a signed-in user who opens the other role's URL gets a 403 page with a way back to their own dashboard.
 
 ## Requirements
 

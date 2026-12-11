@@ -55,8 +55,27 @@ class Route
         self::$middleware = $outer;
     }
 
-    /** Called once, after all routes are registered: runs the route that matches the request, or answers 404. */
+    /** Called once, after all routes are registered: runs the route that matches the request, or answers 404. A crash answers 500. */
     public static function dispatch(): void
+    {
+        try {
+            self::handle();
+        } catch (\Throwable $e) {
+            error_log((string) $e);
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+            self::abort((new ErrorController())->serverError());
+        }
+    }
+
+    /** Sends an error page (JSON for a client that asks for JSON) and stops. */
+    public static function abort(View $view): never
+    {
+        self::forwardViewToIndex($view, $_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
+    }
+
+    private static function handle(): void
     {
         $parsed_url = parse_url($_SERVER['REQUEST_URI']);
         $path = $parsed_url['path'];
@@ -85,7 +104,7 @@ class Route
 
     private static function notFound(): void
     {
-        self::forwardViewToIndex((new ErrorController())->notFound(), $_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
+        self::abort((new ErrorController())->notFound());
     }
 
     private static function runMiddleware(array $stack, string $path, string $method): void
