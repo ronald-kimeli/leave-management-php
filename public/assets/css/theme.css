@@ -435,6 +435,80 @@ textarea::placeholder {
   color: var(--app-link);
 }
 
+/* Sidebar levels: a row, a group (chevron, bold while open) and the rows nested under it on a guide line */
+.sb-sidenav .sb-sidenav-menu .sb-sidenav-menu-heading {
+  padding-left: 1.25rem;
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link {
+  margin: 1px 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  border-left: 0 !important; /* styles.css gives every a.active a blue 4px edge */
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link .sb-nav-link-icon {
+  display: inline-flex;
+  justify-content: center;
+  flex: none;
+  width: 1.25rem;
+  margin-right: 0.6rem;
+  font-size: 1rem;
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link:hover {
+  background-color: rgba(var(--app-link-rgb), 0.08);
+}
+
+.sb-sidenav .sb-sidenav-menu .nav .nav-link.active {
+  background-color: rgba(var(--app-link-rgb), 0.14);
+  font-weight: 600;
+}
+
+.sb-sidenav .sb-sidenav-menu .nav-link[aria-expanded="true"] {
+  font-weight: 600;
+}
+
+.sb-sidenav .sb-sidenav-menu .nav-link[aria-expanded="true"] .sb-nav-link-icon {
+  color: var(--app-link);
+}
+
+.sb-sidenav .sb-sidenav-collapse-arrow {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--app-text-muted);
+  transition: transform 0.2s;
+}
+
+.sb-sidenav .nav-link:not(.collapsed) > .sb-sidenav-collapse-arrow {
+  transform: rotate(180deg);
+}
+
+.sb-sidenav .sb-sidenav-menu-nested {
+  margin: 0.125rem 0 0.375rem 1.875rem; /* the line sits under the parent's icon */
+  border-left: 1px solid var(--app-border);
+}
+
+.sb-sidenav .sb-sidenav-menu .sb-sidenav-menu-nested .nav-link {
+  margin: 1px 0.5rem 1px 0;
+  padding: 0.4rem 0.75rem 0.4rem 1rem;
+}
+
+.sb-sidenav .sb-sidenav-menu .sb-sidenav-menu-nested .nav-link .sb-nav-link-icon {
+  font-size: 0.85rem;
+}
+
+.sb-sidenav .sb-sidenav-menu-nested .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--app-link);
+}
+
 /* Public site: landing sections that hard-code light values. --app-nav is a dark navy in dark mode, so headings use --app-primary */
 .section-bg {
   background-color: var(--app-surface-muted);
