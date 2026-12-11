@@ -8,6 +8,7 @@ class User extends BaseModel
 {
     protected $tableName = 'users';
     protected $fillable = ['name', 'email', 'password', 'role_id'];
+    protected $hidden = ['password', 'verify_token', 'reset_token', 'reset_token_expiration'];
 
     /**
      * Define the 'role' relationship method to fetch the associated role.
