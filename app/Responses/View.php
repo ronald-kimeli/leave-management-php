@@ -71,11 +71,8 @@ class View
 
         $views = __DIR__ . '/../../views';
         $page = "$views/{$this->viewPath->dir}/{$this->viewPath->viewPath}.php";
-        if (!is_file($page)) {
-            http_response_code(404);
-            $page = $this->getLayout() === 'dashboard' ? "$views/errors/404-dashboard.php" : "$views/errors/404.php";
-        }
 
+        http_response_code($this->statusCode);
         ob_start();
         require $page;
         $content = ob_get_clean();
